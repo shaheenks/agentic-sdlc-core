@@ -6,9 +6,10 @@ and plan them. Event-based agents then implement and review those changes, and d
 failed jobs in operation. Every stage ends with an artifact a person approves, and no agent approves or merges its own
 work.
 
-**Status:** phases 0 to 5 are done; phase 5 put the event path, implementation and security and quality reviews on
-ci_workflow_agent live on the development project. Phase 6 (operations_agent) is deployed to the development
-project, with its alerts on; its exit gate is in progress. Phase 7 (evaluation and hardening) is not started. See the
+**Status:** phases 0 to 6 are done. Phase 5 put the event path, implementation and security and quality reviews on
+ci_workflow_agent live on the development project; phase 6 added operations_agent there, with its alerts on: alert
+diagnoses, deployment checks, and incident and bug records that become Jira issues once a person approves them.
+Phase 7 (evaluation and hardening) is not started; its plan is proposed in DEC-0031. See the
 [implementation plan](docs/plans/implementation-plan.md).
 
 ## How it works

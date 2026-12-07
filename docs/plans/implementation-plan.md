@@ -477,6 +477,10 @@ changing it during a run needs the user's explicit confirmation in chat.
 - Jira is the only tracker; no runbook is pre-approved, so the agent diagnoses and reports only.
 - Exit gate: a failed deployment and a test alert in development each produce a diagnosis with evidence and
   one Jira record; starting features and stories from that record works.
+- Status (2026-12-08, done; exit gate met on development): a failed deployment and a test alert each produced a
+  diagnosis with evidence and a record; a team member confirmed each in chat, a person merged its pull request on the
+  control repository, and `incident_confirm` created its one Jira issue (2026-12-07); a feature with its stories was
+  started from a record ([DEC-0030](../../spec/decisions/DEC-0030.md)).
 
 ### Phase 7: Evaluation and hardening
 
