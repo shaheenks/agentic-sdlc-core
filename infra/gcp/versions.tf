@@ -11,3 +11,12 @@ provider "google" {
   project = var.project_id
   region  = var.region
 }
+
+# The Budgets API bills its calls to a quota project, which user credentials (ADC) do not carry (evaluation.tf).
+provider "google" {
+  alias                 = "billing"
+  project               = var.project_id
+  region                = var.region
+  user_project_override = true
+  billing_project       = var.project_id
+}

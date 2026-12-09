@@ -83,3 +83,13 @@ output "event_gateway_url" {
   description = "The event gateway's URL: user_agent requests runs at <url>/a2a (DEC-0018)."
   value       = local.event_gateway_url
 }
+
+output "evaluation_ci" {
+  description = "The repository secrets of the evaluation workflow (.github/workflows/evals.yml); empty without ci_github_repository."
+  value = local.evaluation_on ? {
+    GCP_EVAL_PROVIDER        = google_iam_workload_identity_pool_provider.github[0].name
+    GCP_EVAL_SERVICE_ACCOUNT = google_service_account.evaluation[0].email
+    GCP_EVAL_PROJECT         = var.project_id
+    GCP_EVAL_RESULTS         = "gs://${google_storage_bucket.artifacts.name}/${local.evaluations_prefix}"
+  } : {}
+}

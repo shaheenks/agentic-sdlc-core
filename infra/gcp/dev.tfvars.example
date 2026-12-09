@@ -39,3 +39,9 @@ a2a_router_image = "" # europe-west3-docker.pkg.dev/<project>/sdlc-dev/a2a-route
 
 # sdlc_ui's URL, for connection links (terraform output sdlc_ui_url after its first apply).
 sdlc_ui_url = ""
+
+# Phase 7: CI's evaluation identity (DEC-0031), the repository whose workflows run the recorded cases (owner/name),
+# and optionally the billing account for the Vertex AI budget alert.
+ci_github_repository     = ""
+billing_account          = ""
+vertex_ai_monthly_budget = 100

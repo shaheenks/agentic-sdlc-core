@@ -174,3 +174,21 @@ variable "a2a_router_image" {
   type        = string
   default     = ""
 }
+
+variable "ci_github_repository" {
+  description = "The GitHub repository (owner/name) whose workflows run the agents' recorded cases as the evaluation service account (DEC-0031). Empty: no CI identity."
+  type        = string
+  default     = ""
+}
+
+variable "billing_account" {
+  description = "Billing account id (XXXXXX-XXXXXX-XXXXXX) for the Vertex AI budget alert (DEC-0031). Empty: no budget."
+  type        = string
+  default     = ""
+}
+
+variable "vertex_ai_monthly_budget" {
+  description = "Monthly Vertex AI budget of the project, in the billing account's currency; alerts at 50, 90 and 100%."
+  type        = number
+  default     = 100
+}

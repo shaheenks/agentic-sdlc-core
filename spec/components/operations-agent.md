@@ -108,3 +108,6 @@ Handles deployment and platform events ([FR-TRIG-005](../requirements/functional
   for a model judge. Each case runs three times and passes on two; the agent passes at 90% of its cases.
   `tools/record_ops_case.py` records a case from a run's job file, reading through event_agent_mcp's read code with
   the developer's credentials and replacing the project, emails, addresses and tokens.
+  Milestone 2: CI runs them on every pull request that changes skills, configuration or agent code, as an evaluation
+  service account that can call the models and write results under the artifact bucket's `evaluations/`, nothing
+  else (`.github/workflows/evals.yml`, `infra/gcp/evaluation.tf`).

@@ -1,0 +1,60 @@
+# Evaluation (DEC-0031): each agent's recorded cases with the real model on Vertex AI, on every pull request that can
+# change an agent's behaviour. Each case runs three times and passes on two; a stage fails below 90% of its cases,
+# which blocks the merge once the check is required. Results go to evaluations/ of the development artifact bucket.
+#
+# CI reaches Google Cloud as the evaluation service account through Workload Identity Federation (infra/gcp/
+# evaluation.tf). Project-specific values are repository secrets, so they stay masked in this public repository's
+# logs, and a fork's pull request, which gets neither secrets nor an ID token, skips the cases.
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - skills/**
+      - config/**
+      - interactive_agents/**
+      - event_based_agents/**
+      - libs/sdlc_adk/**
+      - libs/sdlc_evals/**
+      - .github/workflows/evals.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_PYTHON_DOWNLOADS: automatic
+
+jobs:
+  recorded-cases:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        agent:
+          - event_based_agents/operations_agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-packages --frozen
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_EVAL_PROVIDER }}
+          service_account: ${{ secrets.GCP_EVAL_SERVICE_ACCOUNT }}
+      - name: Recorded cases of ${{ matrix.agent }}
+        env:
+          GOOGLE_CLOUD_PROJECT: ${{ secrets.GCP_EVAL_PROJECT }}
+          EVAL_RESULTS_URI: ${{ secrets.GCP_EVAL_RESULTS }}
+        run: |
+          set -o pipefail
+          uv run python ${{ matrix.agent }}/evals/run.py --judge gemini-3.8-flash --out .evals/results.json \
+            | tee -a "$GITHUB_STEP_SUMMARY"

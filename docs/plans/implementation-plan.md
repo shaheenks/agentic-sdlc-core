@@ -535,6 +535,13 @@ Accepted in [DEC-0031](../../spec/decisions/DEC-0031.md) (2026-12-08). In progre
   latency rise not tied to its revision; a diagnosis without a cited read). Found on the way: `ops_revisions`
   takes about a minute for a handful of revisions whose images are referenced by digest, searching Artifact
   Registry for each commit (milestone 5).
+- Status (2026-12-09, milestone 2 built): `infra/gcp/evaluation.tf`, applied on development: a Workload Identity pool
+  whose GitHub provider accepts only this repository's workflows, the evaluation service account with a custom role
+  holding `aiplatform.endpoints.predict` alone and create-only access to `evaluations/` of the artifact bucket (kept
+  90 days), and a monthly budget on the project's Vertex AI spend (a budget cannot filter by caller, so it covers
+  the agents too). `.github/workflows/evals.yml` runs the recorded cases on relevant pull requests and by hand,
+  with the project's values as repository secrets because the repository is public; forks skip it. To finish: the
+  repository secrets, a first run, and the check made required on main-v2.
 - Exit gate: the recorded cases pass at the agreed rate in CI (90% per stage, blocking a merge below it);
   the live tasks have run nightly for a week; every alert policy has fired once in a drill; the leaked-PAT
   rehearsal is recorded; the average response is under 5 s on development for a week; one run's trace is complete

@@ -1,5 +1,9 @@
 ## 2026-12-09
 
+* **Changed**: phase 7 milestone 2 ([DEC-0031](decisions/DEC-0031.md)): CI's evaluation identity in
+  `infra/gcp/evaluation.tf` (Workload Identity Federation for one repository, a model-caller role, create-only
+  results under `evaluations/`, a Vertex AI budget) and a workflow that runs the recorded cases on relevant pull
+  requests.
 * **Changed**: phase 7 milestone 1 ([DEC-0031](decisions/DEC-0031.md)): [operations_agent](components/operations-agent.md)'s
   recorded cases, one ADK eval set per workflow from phase 6's runs, replayed through the whole graph workflow with
   the real model, recorded tool results, writes never made and a frozen clock; checks on the skill's JSON, outcome,

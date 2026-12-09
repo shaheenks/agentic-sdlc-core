@@ -45,6 +45,15 @@ resource "google_storage_bucket" "artifacts" {
       type = "Delete"
     }
   }
+  lifecycle_rule {
+    condition {
+      age            = 90
+      matches_prefix = ["evaluations/"] # CI's evaluation results (DEC-0031)
+    }
+    action {
+      type = "Delete"
+    }
+  }
   depends_on = [google_project_service.apis]
 }
 

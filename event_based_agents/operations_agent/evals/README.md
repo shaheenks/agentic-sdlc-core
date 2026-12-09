@@ -34,8 +34,18 @@ uv run python event_based_agents/operations_agent/evals/run.py --project <projec
 uv run python event_based_agents/operations_agent/evals/run.py --project <project> --judge gemini-3.8-pro
 ```
 
-Vertex AI is reached with Application Default Credentials. Results go to `.evals/results/` (git-ignored). The exit
-status is 1 below the pass rate and 2 for a stale tape.
+Vertex AI is reached with Application Default Credentials. Results go to `.evals/results/` (git-ignored), and with
+`--upload gs://<bucket>/evaluations/` (or `EVAL_RESULTS_URI`) also to the bucket. The exit status is 1 below the pass
+rate and 2 for a stale tape.
+
+## In CI
+
+[`.github/workflows/evals.yml`](../../../.github/workflows/evals.yml) runs every case on each pull request that
+changes `skills/`, `config/`, an agent or `libs/sdlc_adk`/`libs/sdlc_evals`, and by hand. It signs in as the
+evaluation service account through Workload Identity Federation ([`infra/gcp/evaluation.tf`](../../../infra/gcp/evaluation.tf)),
+judges rubrics with `gemini-3.8-flash`, writes the results to `evaluations/operations_agent/` of the development
+artifact bucket (kept 90 days) and fails below 90% of the cases. The project-specific values are repository secrets
+(`terraform output evaluation_ci`), so they stay masked in the logs; a fork's pull request skips the job.
 
 Without a model, `uv run pytest` in `event_based_agents/operations_agent` replays every case with the answer recorded
 with it: a workflow change that makes a tape stale fails there first.

@@ -5,7 +5,9 @@
 
 Each case runs three times and passes when two runs pass every check; the agent passes when at least 90% of its cases
 pass. The results go to `.evals/results/` (git-ignored) or `--out`; the exit status is 1 below the pass rate and 2 when
-a tape is stale. Uses Application Default Credentials (gcloud) for Vertex AI; nothing else is called.
+a tape is stale. With `--upload gs://<bucket>/evaluations/` (or EVAL_RESULTS_URI) the file is also written there, as
+`<agent>/<time>-<commit>.json` (CI, DEC-0031). Uses Application Default Credentials (gcloud locally, Workload Identity
+Federation in CI) for Vertex AI and the upload; nothing else is called.
 """
 
 import argparse
@@ -37,6 +39,16 @@ def commit() -> str:
         return "unknown"
 
 
+def upload(uri: str, name: str, text: str) -> None:
+    """Writes the results under `uri` (gs://<bucket>/<prefix>/); create only, as the evaluation account may."""
+    from google.cloud import storage
+
+    bucket, _, prefix = uri.removeprefix("gs://").partition("/")
+    blob = storage.Client().bucket(bucket).blob(f"{prefix.rstrip('/')}/{name}".lstrip("/"))
+    blob.upload_from_string(text, content_type="application/json", if_generation_match=0)
+    print(f"uploaded {name}")
+
+
 async def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--project", default=os.environ.get("GOOGLE_CLOUD_PROJECT"), help="Vertex AI's project")
@@ -48,6 +60,7 @@ async def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--need", type=int, default=NEED)
     parser.add_argument("--pass-rate", type=float, default=PASS_RATE)
     parser.add_argument("--out", type=Path, help="the results file (default .evals/results/<agent>-<time>.json)")
+    parser.add_argument("--upload", default=os.environ.get("EVAL_RESULTS_URI"), help="gs://<bucket>/<prefix>/")
     args = parser.parse_args(argv)
     if not args.project:
         parser.error("--project or GOOGLE_CLOUD_PROJECT names Vertex AI's project")
