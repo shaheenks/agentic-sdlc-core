@@ -39,6 +39,8 @@ flowchart LR
   UI & RT --> UA[user_agent<br/>Agent Runtime]
   UI & UA --> UM[user_agent_mcp]
   UM --> KS[knowledge_search]
+  SRC[Team repositories<br/>declared sources] --> KI[knowledge_ingest<br/>scheduled job]
+  KI -- "publishes a store" --> KS
   UM --> SYS[GitHub · Bitbucket · Jira<br/>as the user]
   UA -- A2A --> GW[event_gateway]
   WH[Webhooks] --> GW
@@ -49,7 +51,7 @@ flowchart LR
   EM --> CW[code_workspace job]
   EM --> SYS2[GitHub · Jira<br/>as machine users]
   EM --> GCP[Cloud Logging · Monitoring<br/>Run · Trace, read only]
-  CFG[(config/<br/>active bundle)] -.-> UM & EM & GW & RT
+  CFG[(config/<br/>active bundle)] -.-> UM & EM & GW & RT & KI
 ```
 
 - **Surfaces:** sdlc_ui (Next.js with CopilotKit over AG-UI, behind IAP) and Gemini Enterprise through one A2A
@@ -62,7 +64,10 @@ flowchart LR
   and changes none of them.
 - **MCP servers:** exactly two. `user_agent_mcp` serves calls made as a user, and `event_agent_mcp` serves
   unattended runs. Both enforce the access declared in `config/`, deny by default, and audit every call.
-- **Knowledge:** one ingest pipeline and an internal search service, filtered by what each user may read.
+- **Knowledge:** knowledge_ingest, a Cloud Run job run on a schedule or by hand, reads the sources the active
+  configuration declares, builds a JSONL store (chunks, embeddings, entities and edges, each record tagged with its
+  source's tags) and publishes it to the knowledge bucket. knowledge_search, internal and called only by the MCP
+  servers, reloads the newest store and filters each query by the caller's readable knowledge tags.
 - **Hosting:** Google Cloud, in europe-west3. Locally, Docker Compose.
 
 The full picture is in [docs/architecture.md](docs/architecture.md).

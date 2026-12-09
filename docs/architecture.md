@@ -31,6 +31,11 @@ flowchart LR
     KS[knowledge_search<br/>Cloud Run, internal]
   end
 
+  subgraph Knowledge["Knowledge refresh"]
+    SCH[Cloud Scheduler<br/>daily, or by hand]
+    KI[knowledge_ingest<br/>Cloud Run job]
+  end
+
   subgraph Events["Unattended runs"]
     GW[event_gateway<br/>Cloud Run, public]
     RUN[event-runner<br/>Cloud Run job]
@@ -84,6 +89,11 @@ flowchart LR
   UMCP & EMCP & CW & GW & RT -.-> ART
   UMCP & EMCP & CW & GW -.-> SM
   KS -.-> KB
+  SCH -- "execute" --> KI
+  KI -- "git sources, read token" --> GH
+  KI -- "embeddings, extraction" --> VX[(Vertex AI)]
+  KI -- "publish stores/ID/, current.json" --> KB
+  KI -.-> CFG & SM
 ```
 
 Everything runs in one Google Cloud project per environment, in `europe-west3`; models run on Vertex AI in `eu`.
@@ -233,6 +243,35 @@ sequenceDiagram
 - operations_agent changes no service: it reads, diagnoses and reports
   ([DEC-0030](../spec/decisions/DEC-0030.md)). A repeated alert adds an occurrence to its record.
 - No Jira issue is written until a person has confirmed the record and merged its pull request.
+
+### Knowledge, from sources to search
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as Cloud Scheduler (or a person)
+  participant I as knowledge_ingest job
+  participant C as Configuration bucket
+  participant G as Sources (git, gs:// folders)
+  participant B as Knowledge bucket
+  participant K as knowledge_search
+  participant M as user_agent_mcp / event_agent_mcp
+  S->>I: execute
+  I->>C: active bundle: knowledge sources and their tags
+  I->>B: previous store (the one current.json names)
+  I->>G: read each source: a shallow clone at its ref with its read token, or a gs:// prefix
+  I->>I: chunk, embed and extract changed files only; reuse the rest
+  I->>B: stores/ID/, then current.json (only when every source succeeded)
+  K->>B: notices the new current.json within 5 min and reloads
+  M->>K: query, filtered by the caller's readable knowledge tags
+```
+
+- Each record carries its `source_id` and its source's `tags`; Knowledge Search knows no configuration and filters
+  only by the tags in each query ([DEC-0022](../spec/decisions/DEC-0022.md)). The MCP servers work out which tags a
+  user or a team run may read.
+- A run with a failed source publishes nothing, so the previous store stays live; the bucket keeps the newest three stores
+  ([DEC-0026](../spec/decisions/DEC-0026.md)). See [knowledge_ingest/](../knowledge_ingest/README.md) and
+  [knowledge_search/](../knowledge_search/README.md).
 
 ## Identity and access
 
