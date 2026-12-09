@@ -19,6 +19,7 @@ members = [
     "sdlc-connectors",
     "sdlc-control",
     "sdlc-directory",
+    "sdlc-evals",
     "sdlc-event-agent-mcp",
     "sdlc-event-gateway",
     "sdlc-identity",
@@ -2080,6 +2081,17 @@ requires-dist = [
 name = "sdlc-directory"
 version = "0.0.0"
 source = { editable = "libs/sdlc_directory" }
+
+[[package]]
+name = "sdlc-evals"
+version = "0.0.0"
+source = { editable = "libs/sdlc_evals" }
+dependencies = [
+    { name = "google-adk" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "google-adk", specifier = ">=2.10,<3" }]
 
 [[package]]
 name = "sdlc-event-agent-mcp"

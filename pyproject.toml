@@ -46,6 +46,7 @@ members = [
     "libs/sdlc_workspace",
     "libs/sdlc_adk",
     "libs/sdlc_artifacts",
+    "libs/sdlc_evals",
     "config",
 ]
 
@@ -72,6 +73,7 @@ sdlc-control = { workspace = true }
 sdlc-workspace = { workspace = true }
 sdlc-adk = { workspace = true }
 sdlc-artifacts = { workspace = true }
+sdlc-evals = { workspace = true }
 sdlc-config = { workspace = true }
 
 [tool.ruff]

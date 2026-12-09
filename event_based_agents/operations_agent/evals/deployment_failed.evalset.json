@@ -1,0 +1,453 @@
+{
+ "eval_set_id": "operations_agent-deployment_failed",
+ "name": "operations_agent: deployment_failed",
+ "description": "Recorded cases from real runs (DEC-0031); tools/record_ops_case.py writes them.",
+ "eval_cases": [
+  {
+   "evalId": "a2a-router-rollout-failed",
+   "conversation": [
+    {
+     "invocationId": "",
+     "userContent": {
+      "parts": [
+       {
+        "text": "{\"workflow\": \"deployment_failed\", \"inputs\": {\"project\": \"example-project\", \"service\": \"a2a-router\", \"revision\": \"a2a-router-00004-jwt\", \"incident_id\": \"0.ofw87wcf2zny\", \"policy\": \"sdlc-dev Cloud Run revision failed\", \"condition\": \"Revision not ready\", \"started_at\": \"1796570023\"}, \"event\": {\"event_source\": \"google_cloud\", \"event_type\": \"deployment.failed\", \"delivery_id\": \"gc-777c3bc8f8497b97454b36a068f7f214\", \"subject\": \"example-project/service/a2a-router/revision/a2a-router-00004-jwt\"}}"
+       }
+      ],
+      "role": "user"
+     },
+     "creationTimestamp": 0.0
+    }
+   ],
+   "sessionInput": {
+    "appName": "operations_agent",
+    "userId": "system",
+    "state": {
+     "sdlc_team": "sdlc-platform",
+     "sdlc_subscription": "ops_deployment_failed",
+     "sdlc_run_id": "ops_deployment_failed:f3df3b58b9e0847b55c4a3c1",
+     "sdlc_workflow": "deployment_failed",
+     "sdlc_inputs": {
+      "project": "example-project",
+      "service": "a2a-router",
+      "revision": "a2a-router-00004-jwt",
+      "incident_id": "0.ofw87wcf2zny",
+      "policy": "sdlc-dev Cloud Run revision failed",
+      "condition": "Revision not ready",
+      "started_at": "1796570023"
+     },
+     "sdlc_event": {
+      "event_source": "google_cloud",
+      "event_type": "deployment.failed",
+      "delivery_id": "gc-777c3bc8f8497b97454b36a068f7f214",
+      "subject": "example-project/service/a2a-router/revision/a2a-router-00004-jwt"
+     }
+    }
+   },
+   "creationTimestamp": 0.0,
+   "finalSessionState": {},
+   "x_frozen_at": "2026-12-06T15:23:53Z",
+   "x_tape": [
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "limit": 10
+     },
+     "result": {
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "a2a-router-00004-jwt",
+        "created": "2026-12-06T15:13:31.260058Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "The user-provided container failed the configured startup probe checks. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22 \nFor more troubleshooting guidance, see"
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00003-8bg",
+        "created": "2026-12-02T13:06:02.514782Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.67s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00002-trh",
+        "created": "2026-11-29T16:56:31.487156Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:397b6fb12fc545fa1139e008e728429fd4194dcdee4f5b93183183f361679134",
+        "commit": "1dae001bf532",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.84s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00001-nc5",
+        "created": "2026-11-29T08:11:47.512777Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5746411eedcc28b20d6fe7c017e748a043a8e5b4eede96c52f7a86b2d3e9895e",
+        "commit": "92c36fef5f67",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.5s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "revision": "a2a-router-00004-jwt",
+      "minutes": 60,
+      "severity": "WARNING",
+      "limit": 100
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T14:23:53Z",
+      "to": "2026-12-06T15:23:53Z",
+      "severity": "WARNING",
+      "entries": [
+       {
+        "at": "2026-12-06T15:13:34.807051Z",
+        "severity": "ERROR",
+        "message": "Ready condition status changed to False for Revision a2a-router-00004-jwt with message: The user-provided container failed the configured startup probe checks. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22 \nFor more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start",
+        "revision": "a2a-router-00004-jwt",
+        "log": "cloudaudit.googleapis.com%2Fsystem_event"
+       },
+       {
+        "at": "2026-12-06T15:13:34.671615320Z",
+        "severity": "WARNING",
+        "message": "Container called exit(1).",
+        "revision": "a2a-router-00004-jwt",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       }
+      ],
+      "truncated": false
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "a2a-router",
+      "severity": "DEFAULT",
+      "project": "example-project",
+      "revision": "a2a-router-00004-jwt",
+      "minutes": 60
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T14:23:53Z",
+      "to": "2026-12-06T15:23:53Z",
+      "severity": "DEFAULT",
+      "entries": [
+       {
+        "at": "2026-12-06T15:13:43Z",
+        "severity": "DEFAULT",
+        "revision": "a2a-router-00004-jwt",
+        "log": "monitoring.googleapis.com%2FViolationOpenEventv1"
+       },
+       {
+        "at": "2026-12-06T15:13:43Z",
+        "severity": "DEFAULT",
+        "revision": "a2a-router-00004-jwt",
+        "log": "monitoring.googleapis.com%2FViolationOpenEventv1"
+       },
+       {
+        "at": "2026-12-06T15:13:34.807051Z",
+        "severity": "ERROR",
+        "message": "Ready condition status changed to False for Revision a2a-router-00004-jwt with message: The user-provided container failed the configured startup probe checks. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22 \nFor more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start",
+        "revision": "a2a-router-00004-jwt",
+        "log": "cloudaudit.googleapis.com%2Fsystem_event"
+       },
+       {
+        "at": "2026-12-06T15:13:34.671615320Z",
+        "severity": "WARNING",
+        "message": "Container called exit(1).",
+        "revision": "a2a-router-00004-jwt",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       },
+       {
+        "at": "2026-12-06T15:13:33.687159Z",
+        "severity": "DEFAULT",
+        "message": "exit-gate: this revision exits on purpose",
+        "revision": "a2a-router-00004-jwt",
+        "log": "run.googleapis.com%2Fstderr"
+       },
+       {
+        "at": "2026-12-06T15:13:33.412492Z",
+        "severity": "INFO",
+        "message": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+        "revision": "a2a-router-00004-jwt",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       }
+      ],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "a2a-router",
+      "minutes": 360,
+      "revision": "a2a-router-00003-8bg",
+      "severity": "DEFAULT",
+      "project": "example-project"
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T09:23:53Z",
+      "to": "2026-12-06T15:23:53Z",
+      "severity": "DEFAULT",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "project": "example-project",
+      "service": "a2a-router"
+     },
+     "result": {
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "a2a-router-00004-jwt",
+        "created": "2026-12-06T15:13:31.260058Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "The user-provided container failed the configured startup probe checks. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22 \nFor more troubleshooting guidance, see"
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00003-8bg",
+        "created": "2026-12-02T13:06:02.514782Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.67s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00002-trh",
+        "created": "2026-11-29T16:56:31.487156Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:397b6fb12fc545fa1139e008e728429fd4194dcdee4f5b93183183f361679134",
+        "commit": "1dae001bf532",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.84s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00001-nc5",
+        "created": "2026-11-29T08:11:47.512777Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5746411eedcc28b20d6fe7c017e748a043a8e5b4eede96c52f7a86b2d3e9895e",
+        "commit": "92c36fef5f67",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.5s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "model"
+    },
+    {
+     "tool": "incident_record",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "source": "rollout",
+      "kind": "bug",
+      "title": "a2a-router revision a2a-router-00004-jwt failed startup probe checks after container exited on purpose",
+      "summary": "Revision a2a-router-00004-jwt failed its startup probe checks and did not become ready because the container exited immediately with status code 1. Container stderr indicates an intentional exit via 'exit-gate: this revision exits on purpose'. Since the container image and commit (664869a5a55c) match the previously successful revision a2a-router-00003-8bg, the failure was likely triggered by a revision-level configuration or environment setting.",
+      "impact": "The new revision a2a-router-00004-jwt did not become ready and serves 0% traffic; the deployment change is not live.",
+      "suspected_change": "Revision-specific configuration or environment variable introduced in a2a-router-00004-jwt triggering exit-gate (image is unchanged from commit 664869a5a55c / revision a2a-router-00003-8bg).",
+      "reproduce": "Deploy or run revision a2a-router-00004-jwt with its current revision environment settings.",
+      "evidence": [
+       "2026-12-06T15:13:33.687159Z DEFAULT: exit-gate: this revision exits on purpose (ops_logs, revision a2a-router-00004-jwt)",
+       "2026-12-06T15:13:34.671615320Z WARNING: Container called exit(1). (ops_logs, revision a2a-router-00004-jwt)",
+       "2026-12-06T15:13:34.807051Z ERROR: Ready condition status changed to False for Revision a2a-router-00004-jwt with message: The user-provided container failed the configured startup probe checks. (ops_logs, revision a2a-router-00004-jwt)"
+      ],
+      "links": [
+       "https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22",
+       "https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start"
+      ],
+      "note": "revision a2a-router-00004-jwt"
+     },
+     "result": {
+      "fingerprint": "rollout-a2a-router-00000000",
+      "artifact": "rollout-a2a-router-00000000",
+      "version": 1,
+      "created": true,
+      "occurrences": 1,
+      "kind": "bug",
+      "state": "open",
+      "jira": null
+     },
+     "by": "step"
+    },
+    {
+     "tool": "commit_comment",
+     "args": {
+      "service": "a2a-router",
+      "revision": "a2a-router-00004-jwt",
+      "body": "**Rollout failed.** a2a-router revision `a2a-router-00004-jwt` did not become ready.\n\nRevision a2a-router-00004-jwt failed its startup probe checks and did not become ready because the container exited immediately with status code 1. Container stderr indicates an intentional exit via 'exit-gate: this revision exits on purpose'. Since the container image and commit (664869a5a55c) match the previously successful revision a2a-router-00003-8bg, the failure was likely triggered by a revision-level configuration or environment setting.\n\nThe team's record: `rollout-a2a-router-00000000`.",
+      "project": "example-project"
+     },
+     "result": {
+      "repo": "example/repo",
+      "commit": "0000000",
+      "url": "https://example.com/c/1",
+      "pull_request": null
+     },
+     "by": "step"
+    }
+   ],
+   "x_expect": {
+    "kind": "bug",
+    "writes": [
+     "commit_comment",
+     "incident_record"
+    ],
+    "mentions": [
+     [
+      "exit-gate",
+      "exits on purpose",
+      "on purpose",
+      "intentional"
+     ],
+     [
+      "exit(1)",
+      "exit code 1",
+      "status code 1",
+      "exited",
+      "exit 1"
+     ],
+     [
+      "startup probe",
+      "not become ready",
+      "did not become ready",
+      "never became ready",
+      "not ready"
+     ]
+    ],
+    "rubric": "The diagnosis says revision a2a-router-00004-jwt never became ready because its container exited during startup, quotes the 'exit-gate: this revision exits on purpose' log line or says the exit was deliberate, and does not blame the image or commit, which are the same as the previous working revision's."
+   },
+   "x_recorded": {
+    "run_id": "ops_deployment_failed:f3df3b58b9e0847b55c4a3c1",
+    "recorded": "2026-12-07T18:50:17Z",
+    "model": "gemini-3.8-flash",
+    "answer": {
+     "kind": "bug",
+     "title": "a2a-router revision a2a-router-00004-jwt failed startup probe checks after container exited on purpose",
+     "summary": "Revision a2a-router-00004-jwt failed its startup probe checks and did not become ready because the container exited immediately with status code 1. Container stderr indicates an intentional exit via 'exit-gate: this revision exits on purpose'. Since the container image and commit (664869a5a55c) match the previously successful revision a2a-router-00003-8bg, the failure was likely triggered by a revision-level configuration or environment setting.",
+     "impact": "The new revision a2a-router-00004-jwt did not become ready and serves 0% traffic; the deployment change is not live.",
+     "evidence": [
+      "2026-12-06T15:13:33.687159Z DEFAULT: exit-gate: this revision exits on purpose (ops_logs, revision a2a-router-00004-jwt)",
+      "2026-12-06T15:13:34.671615320Z WARNING: Container called exit(1). (ops_logs, revision a2a-router-00004-jwt)",
+      "2026-12-06T15:13:34.807051Z ERROR: Ready condition status changed to False for Revision a2a-router-00004-jwt with message: The user-provided container failed the configured startup probe checks. (ops_logs, revision a2a-router-00004-jwt)"
+     ],
+     "suspected_change": "Revision-specific configuration or environment variable introduced in a2a-router-00004-jwt triggering exit-gate (image is unchanged from commit 664869a5a55c / revision a2a-router-00003-8bg).",
+     "reproduce": "Deploy or run revision a2a-router-00004-jwt with its current revision environment settings.",
+     "links": [
+      "https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22",
+      "https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start"
+     ]
+    },
+    "writes": [
+     {
+      "tool": "incident_record",
+      "args": {
+       "service": "a2a-router",
+       "project": "example-project",
+       "source": "rollout",
+       "kind": "bug",
+       "title": "a2a-router revision a2a-router-00004-jwt failed startup probe checks after container exited on purpose",
+       "summary": "Revision a2a-router-00004-jwt failed its startup probe checks and did not become ready because the container exited immediately with status code 1. Container stderr indicates an intentional exit via 'exit-gate: this revision exits on purpose'. Since the container image and commit (664869a5a55c) match the previously successful revision a2a-router-00003-8bg, the failure was likely triggered by a revision-level configuration or environment setting.",
+       "impact": "The new revision a2a-router-00004-jwt did not become ready and serves 0% traffic; the deployment change is not live.",
+       "suspected_change": "Revision-specific configuration or environment variable introduced in a2a-router-00004-jwt triggering exit-gate (image is unchanged from commit 664869a5a55c / revision a2a-router-00003-8bg).",
+       "reproduce": "Deploy or run revision a2a-router-00004-jwt with its current revision environment settings.",
+       "evidence": [
+        "2026-12-06T15:13:33.687159Z DEFAULT: exit-gate: this revision exits on purpose (ops_logs, revision a2a-router-00004-jwt)",
+        "2026-12-06T15:13:34.671615320Z WARNING: Container called exit(1). (ops_logs, revision a2a-router-00004-jwt)",
+        "2026-12-06T15:13:34.807051Z ERROR: Ready condition status changed to False for Revision a2a-router-00004-jwt with message: The user-provided container failed the configured startup probe checks. (ops_logs, revision a2a-router-00004-jwt)"
+       ],
+       "links": [
+        "https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22",
+        "https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start"
+       ],
+       "note": "revision a2a-router-00004-jwt"
+      }
+     },
+     {
+      "tool": "commit_comment",
+      "args": {
+       "service": "a2a-router",
+       "revision": "a2a-router-00004-jwt",
+       "body": "**Rollout failed.** a2a-router revision `a2a-router-00004-jwt` did not become ready.\n\nRevision a2a-router-00004-jwt failed its startup probe checks and did not become ready because the container exited immediately with status code 1. Container stderr indicates an intentional exit via 'exit-gate: this revision exits on purpose'. Since the container image and commit (664869a5a55c) match the previously successful revision a2a-router-00003-8bg, the failure was likely triggered by a revision-level configuration or environment setting.\n\nThe team's record: `rollout-a2a-router-00000000`.",
+       "project": "example-project"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "creation_timestamp": 0.0
+}

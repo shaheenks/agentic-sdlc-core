@@ -99,3 +99,12 @@ Handles deployment and platform events ([FR-TRIG-005](../requirements/functional
 - A Dockerfile in the same form as the other components, so [Build Packaging](build-packaging.md) packages it
   ([DEC-0025](../decisions/DEC-0025.md)); the image carries the skills and its `main()` says the agent runs on Agent
   Runtime. `deploy.py` stages and deploys the engine.
+- Phase 7 milestone 1 ([DEC-0031](../decisions/DEC-0031.md)): recorded cases in `evals/`, one ADK eval set per
+  workflow, from the development project's phase 6 runs. ADK runs the whole graph workflow, the same root and App as
+  on Agent Runtime, with the real model; the deterministic steps and the analysts' reads get the recorded results
+  (`libs/sdlc_evals`), writes are listed and never made, and the clock is frozen at the run's time. A step asking for
+  a call the recording does not hold stops the run as stale. Checks: the skill's JSON, the outcome and kind, exactly
+  the expected writes, cited evidence, the facts a right diagnosis names, no personal data, and an optional rubric
+  for a model judge. Each case runs three times and passes on two; the agent passes at 90% of its cases.
+  `tools/record_ops_case.py` records a case from a run's job file, reading through event_agent_mcp's read code with
+  the developer's credentials and replacing the project, emails, addresses and tokens.

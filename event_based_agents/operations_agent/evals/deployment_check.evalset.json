@@ -1,0 +1,4216 @@
+{
+ "eval_set_id": "operations_agent-deployment_check",
+ "name": "operations_agent: deployment_check",
+ "description": "Recorded cases from real runs (DEC-0031); tools/record_ops_case.py writes them.",
+ "eval_cases": [
+  {
+   "evalId": "event-gateway-rollout-healthy",
+   "conversation": [
+    {
+     "invocationId": "",
+     "userContent": {
+      "parts": [
+       {
+        "text": "{\"workflow\": \"deployment_check\", \"inputs\": {\"project\": \"example-project\", \"service\": \"event-gateway\", \"revision\": \"event-gateway-00014-mbl\", \"incident_id\": \"0.ofw87wcf2znr\", \"policy\": \"sdlc-dev Cloud Run revision ready\", \"condition\": \"Revision ready\", \"started_at\": \"1796570023\"}, \"event\": {\"event_source\": \"google_cloud\", \"event_type\": \"deployment.ready\", \"delivery_id\": \"gc-2c5354571403db6e6d8a56c0ea149e36\", \"subject\": \"example-project/service/event-gateway/revision/event-gateway-00014-mbl\"}}"
+       }
+      ],
+      "role": "user"
+     },
+     "creationTimestamp": 0.0
+    }
+   ],
+   "sessionInput": {
+    "appName": "operations_agent",
+    "userId": "system",
+    "state": {
+     "sdlc_team": "sdlc-platform",
+     "sdlc_subscription": "ops_deployment_check",
+     "sdlc_run_id": "ops_deployment_check:ec6b5c340e96c3120fef7ac0",
+     "sdlc_workflow": "deployment_check",
+     "sdlc_inputs": {
+      "project": "example-project",
+      "service": "event-gateway",
+      "revision": "event-gateway-00014-mbl",
+      "incident_id": "0.ofw87wcf2znr",
+      "policy": "sdlc-dev Cloud Run revision ready",
+      "condition": "Revision ready",
+      "started_at": "1796570023"
+     },
+     "sdlc_event": {
+      "event_source": "google_cloud",
+      "event_type": "deployment.ready",
+      "delivery_id": "gc-2c5354571403db6e6d8a56c0ea149e36",
+      "subject": "example-project/service/event-gateway/revision/event-gateway-00014-mbl"
+     }
+    }
+   },
+   "creationTimestamp": 0.0,
+   "finalSessionState": {},
+   "x_frozen_at": "2026-12-06T16:54:05Z",
+   "x_tape": [
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "limit": 10
+     },
+     "result": {
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "event-gateway-00014-mbl",
+        "created": "2026-12-06T16:43:38.581767Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:25161df260edd1dcc77b1b6d39274ea60549c6b025db275e78ca83d4a6f26a36",
+        "commit": "222c999c3deb",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.79s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00013-fzm",
+        "created": "2026-12-06T16:13:58.212897Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:530606cbe156e93eaa27c828a2bb28c3a59ef2aeb3080c8c3f23634f9d5e1a72",
+        "commit": "68ef3f7f20cf",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.04s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00012-4lz",
+        "created": "2026-12-06T16:03:31.791657Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:c9edac24ec16e96027a903ffd5a2aae7cd885e8e092dce9ab29c80d2cf69016e",
+        "commit": "7d702175498d",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.52s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00011-jt6",
+        "created": "2026-12-06T15:51:33.189381Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:2de075f451a65a215093820bb890a67ec1b22aacd59a0e03c24a581f30258077",
+        "commit": "8cfb3f6f48a0",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.81s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00010-qzb",
+        "created": "2026-12-06T15:40:21.002777Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:a5cfe1a91b9ee873f6730c671a363972fa3e591919c273a1e17facec54d6ff48",
+        "commit": "a76f1a63d24e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.1s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00009-hb7",
+        "created": "2026-12-06T14:18:05.150316Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:ffc0587a1eaed2907b40a31047070d8e54c7ca1c91362531aacd6e49d24ec1ec",
+        "commit": "7677039fbe7e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.51s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00008-68d",
+        "created": "2026-12-06T14:15:24.345270Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:ffc0587a1eaed2907b40a31047070d8e54c7ca1c91362531aacd6e49d24ec1ec",
+        "commit": "7677039fbe7e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 12.37s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00007-gl8",
+        "created": "2026-12-06T12:37:37.600448Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:ffc0587a1eaed2907b40a31047070d8e54c7ca1c91362531aacd6e49d24ec1ec",
+        "commit": "7677039fbe7e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.07s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00006-xpc",
+        "created": "2026-12-04T19:40:23.184747Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:4fcbf1a7704d2b5bafc3381c7c8f6800e7bb6780e136cf7dc30a6031d6e99c9a",
+        "commit": "24bcd13fb2d3",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.51s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00005-59s",
+        "created": "2026-11-30T14:12:17.070409Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:46f138dd83d6ca186d5450f907125afe9bac3d082dc66c7bba4682ced1224cb4",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.58s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "minutes": 10
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:44:05Z",
+      "to": "2026-12-06T16:54:05Z",
+      "step_seconds": 60,
+      "points": [
+       {
+        "at": "2026-12-06T16:45:05Z",
+        "requests": 1,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 798.2
+       },
+       {
+        "at": "2026-12-06T16:46:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:47:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:48:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:49:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:50:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:51:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:52:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:53:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:54:05Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       }
+      ],
+      "totals": {
+       "requests": 1,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "minutes": 10,
+      "end": "2026-12-06T16:43:38Z"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:33:38Z",
+      "to": "2026-12-06T16:43:38Z",
+      "step_seconds": 60,
+      "points": [
+       {
+        "at": "2026-12-06T16:34:38Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:35:38Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:36:38Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:37:38Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:38:38Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       }
+      ],
+      "totals": {
+       "requests": 0,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "revision": "event-gateway-00014-mbl",
+      "minutes": 10,
+      "severity": "ERROR",
+      "limit": 50
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:44:05Z",
+      "to": "2026-12-06T16:54:05Z",
+      "severity": "ERROR",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "step"
+    },
+    {
+     "tool": "commit_comment",
+     "args": {
+      "service": "event-gateway",
+      "revision": "event-gateway-00014-mbl",
+      "body": "**Deployment check: healthy.** event-gateway revision `event-gateway-00014-mbl`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 1 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | 798 ms |\n\nRevision event-gateway-00014-mbl became ready and is healthy. In the 10 minutes following the rollout, the revision handled 1 request with 0% 5xx errors and no error logs recorded, compared to 0 requests in the preceding 10-minute window.\n\n- after: 1 request, 5xx 0.0%, p95 798 ms; before: 0 requests, 5xx 0.0%, p95 N/A\n- 0 error log entries reported since rollout",
+      "project": "example-project"
+     },
+     "result": {
+      "repo": "example/repo",
+      "commit": "0000000",
+      "url": "https://example.com/c/1",
+      "pull_request": null
+     },
+     "by": "step"
+    }
+   ],
+   "x_expect": {
+    "outcome": "healthy",
+    "writes": [
+     "commit_comment"
+    ],
+    "mentions": [
+     [
+      "00014-mbl"
+     ]
+    ]
+   },
+   "x_recorded": {
+    "run_id": "ops_deployment_check:ec6b5c340e96c3120fef7ac0",
+    "recorded": "2026-12-09T06:27:38Z",
+    "model": "gemini-3.8-flash",
+    "answer": {
+     "outcome": "healthy",
+     "title": "event-gateway revision event-gateway-00014-mbl deployed successfully with zero errors",
+     "summary": "Revision event-gateway-00014-mbl became ready and is healthy. In the 10 minutes following the rollout, the revision handled 1 request with 0% 5xx errors and no error logs recorded, compared to 0 requests in the preceding 10-minute window.",
+     "evidence": [
+      "after: 1 request, 5xx 0.0%, p95 798 ms; before: 0 requests, 5xx 0.0%, p95 N/A",
+      "0 error log entries reported since rollout"
+     ],
+     "suspected_change": ""
+    },
+    "writes": [
+     {
+      "tool": "commit_comment",
+      "args": {
+       "service": "event-gateway",
+       "revision": "event-gateway-00014-mbl",
+       "body": "**Deployment check: healthy.** event-gateway revision `event-gateway-00014-mbl`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 1 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | 798 ms |\n\nRevision event-gateway-00014-mbl became ready and is healthy. In the 10 minutes following the rollout, the revision handled 1 request with 0% 5xx errors and no error logs recorded, compared to 0 requests in the preceding 10-minute window.\n\n- after: 1 request, 5xx 0.0%, p95 798 ms; before: 0 requests, 5xx 0.0%, p95 N/A\n- 0 error log entries reported since rollout",
+       "project": "example-project"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "evalId": "event-gateway-pat-rollout-healthy",
+   "conversation": [
+    {
+     "invocationId": "",
+     "userContent": {
+      "parts": [
+       {
+        "text": "{\"workflow\": \"deployment_check\", \"inputs\": {\"project\": \"example-project\", \"service\": \"event-gateway\", \"revision\": \"event-gateway-pat5\", \"incident_id\": \"0.ofxq0oku3yve\", \"policy\": \"sdlc-dev Cloud Run revision ready\", \"condition\": \"Revision ready\", \"started_at\": \"1796666702\"}, \"event\": {\"event_source\": \"google_cloud\", \"event_type\": \"deployment.ready\", \"delivery_id\": \"gc-ae5eba6a57dcdefdd7483dbd91cc4ea7\", \"subject\": \"example-project/service/event-gateway/revision/event-gateway-pat5\"}}"
+       }
+      ],
+      "role": "user"
+     },
+     "creationTimestamp": 0.0
+    }
+   ],
+   "sessionInput": {
+    "appName": "operations_agent",
+    "userId": "system",
+    "state": {
+     "sdlc_team": "sdlc-platform",
+     "sdlc_subscription": "ops_deployment_check",
+     "sdlc_run_id": "ops_deployment_check:1082ea7e3978ac9514e9fb09",
+     "sdlc_workflow": "deployment_check",
+     "sdlc_inputs": {
+      "project": "example-project",
+      "service": "event-gateway",
+      "revision": "event-gateway-pat5",
+      "incident_id": "0.ofxq0oku3yve",
+      "policy": "sdlc-dev Cloud Run revision ready",
+      "condition": "Revision ready",
+      "started_at": "1796666702"
+     },
+     "sdlc_event": {
+      "event_source": "google_cloud",
+      "event_type": "deployment.ready",
+      "delivery_id": "gc-ae5eba6a57dcdefdd7483dbd91cc4ea7",
+      "subject": "example-project/service/event-gateway/revision/event-gateway-pat5"
+     }
+    }
+   },
+   "creationTimestamp": 0.0,
+   "finalSessionState": {},
+   "x_frozen_at": "2026-12-07T18:27:16Z",
+   "x_tape": [
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "limit": 10
+     },
+     "result": {
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "event-gateway-pat5",
+        "created": "2026-12-07T18:16:58.891537Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:25161df260edd1dcc77b1b6d39274ea60549c6b025db275e78ca83d4a6f26a36",
+        "commit": "222c999c3deb",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.58s."
+        },
+        "traffic_percent": 100
+       },
+       {
+        "name": "event-gateway-00014-mbl",
+        "created": "2026-12-06T16:43:38.581767Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:25161df260edd1dcc77b1b6d39274ea60549c6b025db275e78ca83d4a6f26a36",
+        "commit": "222c999c3deb",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.79s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00013-fzm",
+        "created": "2026-12-06T16:13:58.212897Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:530606cbe156e93eaa27c828a2bb28c3a59ef2aeb3080c8c3f23634f9d5e1a72",
+        "commit": "68ef3f7f20cf",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.04s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00012-4lz",
+        "created": "2026-12-06T16:03:31.791657Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:c9edac24ec16e96027a903ffd5a2aae7cd885e8e092dce9ab29c80d2cf69016e",
+        "commit": "7d702175498d",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.52s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00011-jt6",
+        "created": "2026-12-06T15:51:33.189381Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:2de075f451a65a215093820bb890a67ec1b22aacd59a0e03c24a581f30258077",
+        "commit": "8cfb3f6f48a0",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.81s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00010-qzb",
+        "created": "2026-12-06T15:40:21.002777Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:a5cfe1a91b9ee873f6730c671a363972fa3e591919c273a1e17facec54d6ff48",
+        "commit": "a76f1a63d24e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.1s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00009-hb7",
+        "created": "2026-12-06T14:18:05.150316Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:ffc0587a1eaed2907b40a31047070d8e54c7ca1c91362531aacd6e49d24ec1ec",
+        "commit": "7677039fbe7e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.51s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00008-68d",
+        "created": "2026-12-06T14:15:24.345270Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:ffc0587a1eaed2907b40a31047070d8e54c7ca1c91362531aacd6e49d24ec1ec",
+        "commit": "7677039fbe7e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 12.37s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00007-gl8",
+        "created": "2026-12-06T12:37:37.600448Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:ffc0587a1eaed2907b40a31047070d8e54c7ca1c91362531aacd6e49d24ec1ec",
+        "commit": "7677039fbe7e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.07s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-gateway-00006-xpc",
+        "created": "2026-12-04T19:40:23.184747Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-gateway@sha256:4fcbf1a7704d2b5bafc3381c7c8f6800e7bb6780e136cf7dc30a6031d6e99c9a",
+        "commit": "24bcd13fb2d3",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.51s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "minutes": 10
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T18:17:16Z",
+      "to": "2026-12-07T18:27:16Z",
+      "step_seconds": 60,
+      "points": [
+       {
+        "at": "2026-12-07T18:18:16Z",
+        "requests": 1,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 965.8
+       },
+       {
+        "at": "2026-12-07T18:19:16Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:20:16Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:21:16Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:22:16Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:23:16Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:24:16Z",
+        "requests": 3,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1541.2
+       },
+       {
+        "at": "2026-12-07T18:25:16Z",
+        "requests": 1,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 338.5
+       },
+       {
+        "at": "2026-12-07T18:26:16Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:27:16Z",
+        "requests": 7,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1250.2
+       }
+      ],
+      "totals": {
+       "requests": 12,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "minutes": 10,
+      "end": "2026-12-07T18:16:58Z"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T18:06:58Z",
+      "to": "2026-12-07T18:16:58Z",
+      "step_seconds": 60,
+      "points": [
+       {
+        "at": "2026-12-07T18:07:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:08:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:09:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:10:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:11:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:12:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:13:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:14:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:15:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-07T18:16:58Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       }
+      ],
+      "totals": {
+       "requests": 0,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "event-gateway",
+      "project": "example-project",
+      "revision": "event-gateway-pat5",
+      "minutes": 10,
+      "severity": "ERROR",
+      "limit": 50
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T18:17:16Z",
+      "to": "2026-12-07T18:27:16Z",
+      "severity": "ERROR",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_traces",
+     "args": {
+      "minutes": 15,
+      "revision": "event-gateway-pat5",
+      "service": "event-gateway"
+     },
+     "result": {
+      "error": "downstream_unavailable",
+      "message": "Google Cloud answered 429"
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "severity": "WARNING",
+      "revision": "event-gateway-pat5",
+      "minutes": 15,
+      "service": "event-gateway"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-gateway",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T18:12:16Z",
+      "to": "2026-12-07T18:27:16Z",
+      "severity": "WARNING",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "commit_comment",
+     "args": {
+      "service": "event-gateway",
+      "revision": "event-gateway-pat5",
+      "body": "**Deployment check: healthy.** event-gateway revision `event-gateway-pat5`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 12 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | 1541 ms |\n\nThe deployment is healthy. In the 10 minutes following rollout, event-gateway-pat5 handled 12 requests with a 0.0% 5xx error rate and generated no error or warning logs, compared to 0 requests during the idle pre-rollout window.\n\n- after: 12 requests, 5xx 0.0%, p95 max 1,541.2 ms; before: 0 requests, 5xx 0.0%, p95 null\n- error logs: 0 error entries recorded since rollout",
+      "project": "example-project"
+     },
+     "result": {
+      "repo": "example/repo",
+      "commit": "0000000",
+      "url": "https://example.com/c/1",
+      "pull_request": null
+     },
+     "by": "step"
+    }
+   ],
+   "x_expect": {
+    "outcome": "healthy",
+    "writes": [
+     "commit_comment"
+    ],
+    "mentions": [
+     [
+      "pat5"
+     ]
+    ]
+   },
+   "x_recorded": {
+    "run_id": "ops_deployment_check:1082ea7e3978ac9514e9fb09",
+    "recorded": "2026-12-09T06:30:06Z",
+    "model": "gemini-3.8-flash",
+    "answer": {
+     "outcome": "healthy",
+     "title": "event-gateway event-gateway-pat5 serving traffic with zero errors",
+     "summary": "The deployment is healthy. In the 10 minutes following rollout, event-gateway-pat5 handled 12 requests with a 0.0% 5xx error rate and generated no error or warning logs, compared to 0 requests during the idle pre-rollout window.",
+     "evidence": [
+      "after: 12 requests, 5xx 0.0%, p95 max 1,541.2 ms; before: 0 requests, 5xx 0.0%, p95 null",
+      "error logs: 0 error entries recorded since rollout"
+     ],
+     "suspected_change": ""
+    },
+    "writes": [
+     {
+      "tool": "commit_comment",
+      "args": {
+       "service": "event-gateway",
+       "revision": "event-gateway-pat5",
+       "body": "**Deployment check: healthy.** event-gateway revision `event-gateway-pat5`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 12 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | 1541 ms |\n\nThe deployment is healthy. In the 10 minutes following rollout, event-gateway-pat5 handled 12 requests with a 0.0% 5xx error rate and generated no error or warning logs, compared to 0 requests during the idle pre-rollout window.\n\n- after: 12 requests, 5xx 0.0%, p95 max 1,541.2 ms; before: 0 requests, 5xx 0.0%, p95 null\n- error logs: 0 error entries recorded since rollout",
+       "project": "example-project"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "evalId": "sdlc-ui-rollout-healthy-no-traffic",
+   "conversation": [
+    {
+     "invocationId": "",
+     "userContent": {
+      "parts": [
+       {
+        "text": "{\"workflow\": \"deployment_check\", \"inputs\": {\"project\": \"example-project\", \"service\": \"sdlc-ui\", \"revision\": \"sdlc-ui-00024-r6l\", \"incident_id\": \"0.ofxj6hzrfi61\", \"policy\": \"sdlc-dev Cloud Run revision ready\", \"condition\": \"Revision ready\", \"started_at\": \"1796648735\"}, \"event\": {\"event_source\": \"google_cloud\", \"event_type\": \"deployment.ready\", \"delivery_id\": \"gc-6e76e636692999c146796e47dead4059\", \"subject\": \"example-project/service/sdlc-ui/revision/sdlc-ui-00024-r6l\"}}"
+       }
+      ],
+      "role": "user"
+     },
+     "creationTimestamp": 0.0
+    }
+   ],
+   "sessionInput": {
+    "appName": "operations_agent",
+    "userId": "system",
+    "state": {
+     "sdlc_team": "sdlc-platform",
+     "sdlc_subscription": "ops_deployment_check",
+     "sdlc_run_id": "ops_deployment_check:e1385b0afce5fa2010c154f3",
+     "sdlc_workflow": "deployment_check",
+     "sdlc_inputs": {
+      "project": "example-project",
+      "service": "sdlc-ui",
+      "revision": "sdlc-ui-00024-r6l",
+      "incident_id": "0.ofxj6hzrfi61",
+      "policy": "sdlc-dev Cloud Run revision ready",
+      "condition": "Revision ready",
+      "started_at": "1796648735"
+     },
+     "sdlc_event": {
+      "event_source": "google_cloud",
+      "event_type": "deployment.ready",
+      "delivery_id": "gc-6e76e636692999c146796e47dead4059",
+      "subject": "example-project/service/sdlc-ui/revision/sdlc-ui-00024-r6l"
+     }
+    }
+   },
+   "creationTimestamp": 0.0,
+   "finalSessionState": {},
+   "x_frozen_at": "2026-12-07T13:15:46Z",
+   "x_tape": [
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "sdlc-ui",
+      "project": "example-project",
+      "limit": 10
+     },
+     "result": {
+      "name": "sdlc-ui",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "sdlc-ui-00024-r6l",
+        "created": "2026-12-07T13:04:50.275237Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:ec0803023a8cc588833ec724cb651de930928e4de325d510ab1cb009319bb06b",
+        "commit": "fbf0a0adbc62",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.17s."
+        },
+        "traffic_percent": 100
+       },
+       {
+        "name": "sdlc-ui-00023-pcl",
+        "created": "2026-12-06T13:26:54.143419Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:8a87c4691df46743fb162cf7952b28934fd2770fe037d365cc0836c94c30a7ec",
+        "commit": "b6a743fe8652",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.84s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00022-ftg",
+        "created": "2026-12-06T11:00:48.752600Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:e0207a5c8c082504288be00fdd76ba701b64ff285bf07c23931ce8cecb64a4ed",
+        "commit": "3ff315955209",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.09s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00021-wkt",
+        "created": "2026-12-06T07:41:37.809519Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:6db47f39979950f93607be24107cc33707ea1ab8bf85bcc19f43b568fc2ce570",
+        "commit": "a45ee42d8d3e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.92s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00020-v5m",
+        "created": "2026-12-02T18:36:23.235445Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:3758d8f70226dc806f0d0019da8a1fad8e7a85b3b79b8e5bd63b802ced48191c",
+        "commit": "a400e3d8493c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.48s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00019-h2h",
+        "created": "2026-12-02T17:35:14.411632Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:8234ab628e71083abe756f65a1438f28487107d12e50a90584016c61731b5f73",
+        "commit": "2a09a2ff9a08",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 18.09s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00018-7gs",
+        "created": "2026-12-01T19:34:18.472670Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:4850b8466cff77589af58c554f2c0eeedcde3421312ab958e171308393545d21",
+        "commit": "426792f32e09",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.44s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00017-zhk",
+        "created": "2026-12-01T18:52:34.595642Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:6ec1810da8fdf7a6b4a6e7cd8037e76dbfa89b8a7a80a99b997e30fdf9cd1fcb",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.43s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00016-bxg",
+        "created": "2026-12-01T11:35:39.488209Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:81b191e43c15e3829dd2862ef7300507181299f4bc3e5df6e74ea8d8965888de",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.6s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "sdlc-ui-00015-thm",
+        "created": "2026-12-01T10:12:19.611841Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/sdlc-ui@sha256:6044faafd5befa4d173c4ea8b797dbd6a0d14f61e51fecaa8f4e78749a6782a1",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.7s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "sdlc-ui",
+      "project": "example-project",
+      "minutes": 10
+     },
+     "result": {
+      "kind": "service",
+      "name": "sdlc-ui",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T13:05:46Z",
+      "to": "2026-12-07T13:15:46Z",
+      "step_seconds": 60,
+      "points": [],
+      "totals": {
+       "requests": 0,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "sdlc-ui",
+      "project": "example-project",
+      "minutes": 10,
+      "end": "2026-12-07T13:04:50Z"
+     },
+     "result": {
+      "kind": "service",
+      "name": "sdlc-ui",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T12:54:50Z",
+      "to": "2026-12-07T13:04:50Z",
+      "step_seconds": 60,
+      "points": [],
+      "totals": {
+       "requests": 0,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "sdlc-ui",
+      "project": "example-project",
+      "revision": "sdlc-ui-00024-r6l",
+      "minutes": 10,
+      "severity": "ERROR",
+      "limit": 50
+     },
+     "result": {
+      "kind": "service",
+      "name": "sdlc-ui",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T13:05:46Z",
+      "to": "2026-12-07T13:15:46Z",
+      "severity": "ERROR",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "revision": "sdlc-ui-00024-r6l",
+      "minutes": 15,
+      "service": "sdlc-ui",
+      "severity": "INFO"
+     },
+     "result": {
+      "kind": "service",
+      "name": "sdlc-ui",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-07T13:00:46Z",
+      "to": "2026-12-07T13:15:46Z",
+      "severity": "INFO",
+      "entries": [
+       {
+        "at": "2026-12-07T13:05:06.469694Z",
+        "severity": "INFO",
+        "message": "Ready condition status changed to True for Revision sdlc-ui-00024-r6l with message: Deploying revision succeeded in 16.17s.",
+        "revision": "sdlc-ui-00024-r6l",
+        "log": "cloudaudit.googleapis.com%2Fsystem_event"
+       },
+       {
+        "at": "2026-12-07T13:05:06.332706Z",
+        "severity": "INFO",
+        "message": "STARTUP HTTP probe succeeded after 2 attempts for container \"sdlc-ui-1\" on port 8080 path \"/api/healthz\".",
+        "revision": "sdlc-ui-00024-r6l",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       },
+       {
+        "at": "2026-12-07T13:04:55.906934Z",
+        "severity": "INFO",
+        "message": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+        "revision": "sdlc-ui-00024-r6l",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       }
+      ],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "commit_comment",
+     "args": {
+      "service": "sdlc-ui",
+      "revision": "sdlc-ui-00024-r6l",
+      "body": "**Deployment check: healthy.** sdlc-ui revision `sdlc-ui-00024-r6l`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 0 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | - |\n\nRevision sdlc-ui-00024-r6l deployed and became ready with 100% traffic allocation. Startup health checks succeeded on /api/healthz with zero errors or warnings reported.\n\n- after: 0 requests, 5xx 0.0%; before: 0 requests, 5xx 0.0%\n- STARTUP HTTP probe succeeded after 2 attempts on path /api/healthz\n- ready condition succeeded in 16.17s with 100% traffic routed\n- 0 error logs recorded in the 10 minutes since rollout",
+      "project": "example-project"
+     },
+     "result": {
+      "repo": "example/repo",
+      "commit": "0000000",
+      "url": "https://example.com/c/1",
+      "pull_request": null
+     },
+     "by": "step"
+    }
+   ],
+   "x_expect": {
+    "outcome": "healthy",
+    "writes": [
+     "commit_comment"
+    ],
+    "mentions": [
+     [
+      "00024-r6l"
+     ],
+     [
+      "0 requests",
+      "no requests",
+      "no traffic",
+      "no external traffic",
+      "zero requests"
+     ]
+    ]
+   },
+   "x_recorded": {
+    "run_id": "ops_deployment_check:e1385b0afce5fa2010c154f3",
+    "recorded": "2026-12-09T06:33:21Z",
+    "model": "gemini-3.8-flash",
+    "answer": {
+     "outcome": "healthy",
+     "title": "sdlc-ui revision sdlc-ui-00024-r6l deployed successfully with no errors",
+     "summary": "Revision sdlc-ui-00024-r6l deployed and became ready with 100% traffic allocation. Startup health checks succeeded on /api/healthz with zero errors or warnings reported.",
+     "evidence": [
+      "after: 0 requests, 5xx 0.0%; before: 0 requests, 5xx 0.0%",
+      "STARTUP HTTP probe succeeded after 2 attempts on path /api/healthz",
+      "ready condition succeeded in 16.17s with 100% traffic routed",
+      "0 error logs recorded in the 10 minutes since rollout"
+     ],
+     "suspected_change": ""
+    },
+    "writes": [
+     {
+      "tool": "commit_comment",
+      "args": {
+       "service": "sdlc-ui",
+       "revision": "sdlc-ui-00024-r6l",
+       "body": "**Deployment check: healthy.** sdlc-ui revision `sdlc-ui-00024-r6l`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 0 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | - |\n\nRevision sdlc-ui-00024-r6l deployed and became ready with 100% traffic allocation. Startup health checks succeeded on /api/healthz with zero errors or warnings reported.\n\n- after: 0 requests, 5xx 0.0%; before: 0 requests, 5xx 0.0%\n- STARTUP HTTP probe succeeded after 2 attempts on path /api/healthz\n- ready condition succeeded in 16.17s with 100% traffic routed\n- 0 error logs recorded in the 10 minutes since rollout",
+       "project": "example-project"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "evalId": "event-agent-mcp-rollout-degraded",
+   "conversation": [
+    {
+     "invocationId": "",
+     "userContent": {
+      "parts": [
+       {
+        "text": "{\"workflow\": \"deployment_check\", \"inputs\": {\"project\": \"example-project\", \"service\": \"event-agent-mcp\", \"revision\": \"event-agent-mcp-00014-qcl\", \"incident_id\": \"0.ofw87wcf2znr\", \"policy\": \"sdlc-dev Cloud Run revision ready\", \"condition\": \"Revision ready\", \"started_at\": \"1796570023\"}, \"event\": {\"event_source\": \"google_cloud\", \"event_type\": \"deployment.ready\", \"delivery_id\": \"gc-9dc5e569917b367a431d6643e23bccf3\", \"subject\": \"example-project/service/event-agent-mcp/revision/event-agent-mcp-00014-qcl\"}}"
+       }
+      ],
+      "role": "user"
+     },
+     "creationTimestamp": 0.0
+    }
+   ],
+   "sessionInput": {
+    "appName": "operations_agent",
+    "userId": "system",
+    "state": {
+     "sdlc_team": "sdlc-platform",
+     "sdlc_subscription": "ops_deployment_check",
+     "sdlc_run_id": "ops_deployment_check:e9f19ae736a7da1582273543",
+     "sdlc_workflow": "deployment_check",
+     "sdlc_inputs": {
+      "project": "example-project",
+      "service": "event-agent-mcp",
+      "revision": "event-agent-mcp-00014-qcl",
+      "incident_id": "0.ofw87wcf2znr",
+      "policy": "sdlc-dev Cloud Run revision ready",
+      "condition": "Revision ready",
+      "started_at": "1796570023"
+     },
+     "sdlc_event": {
+      "event_source": "google_cloud",
+      "event_type": "deployment.ready",
+      "delivery_id": "gc-9dc5e569917b367a431d6643e23bccf3",
+      "subject": "example-project/service/event-agent-mcp/revision/event-agent-mcp-00014-qcl"
+     }
+    }
+   },
+   "creationTimestamp": 0.0,
+   "finalSessionState": {},
+   "x_frozen_at": "2026-12-06T17:18:32Z",
+   "x_tape": [
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "event-agent-mcp",
+      "project": "example-project",
+      "limit": 10
+     },
+     "result": {
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "event-agent-mcp-00014-qcl",
+        "created": "2026-12-06T17:08:08.850933Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:afd6a7e9af406b3181aff0faedfb43c83f9901cf0a5aa877ea4d16c7432353d1",
+        "commit": "4a37a23bd951",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.36s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00013-tld",
+        "created": "2026-12-06T15:40:21.112209Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:7a6df36fd42cd5e7748ad6178fcb5ecf36ced8a32c6ddce125442e4f7f9d26ef",
+        "commit": "a76f1a63d24e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.52s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00012-422",
+        "created": "2026-12-06T14:15:32.379294Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:0442972e186926ccdd850288d5dfb68900ee53579c19992b1c3a61cf5b87b5ce",
+        "commit": "b6a743fe8652",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 13.28s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00011-kj8",
+        "created": "2026-12-06T13:26:54.147753Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:0442972e186926ccdd850288d5dfb68900ee53579c19992b1c3a61cf5b87b5ce",
+        "commit": "b6a743fe8652",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.42s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00010-lxh",
+        "created": "2026-12-05T12:30:56.299517Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:de76a903bd5a034293b92110d7167209f327b7caea0688ec0d65a8101389f682",
+        "commit": "b33ef06d808f",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.51s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00009-7gc",
+        "created": "2026-12-05T11:00:56.100651Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:766220e90d2acc4e8bd70d6a2a16116f8938bea3cf76a43959a9b767ac13ec15",
+        "commit": "7b56994dc900",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.63s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00008-94g",
+        "created": "2026-12-02T18:24:42.832085Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:ecba8824db3894fb654ae90b261188079d92632bbc5971afb41753e6edaffb34",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.05s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00007-87l",
+        "created": "2026-12-02T13:06:02.581085Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:ecba8824db3894fb654ae90b261188079d92632bbc5971afb41753e6edaffb34",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.77s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00006-9x9",
+        "created": "2026-11-30T14:12:17.138914Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:ba094834f333258e242357f6271e02d2d567c33e27c864de6bed46057b6d02e1",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.23s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00005-ssk",
+        "created": "2026-11-30T13:21:35.672368Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:5f796aa41c2450e456ae1418bdafe14226b6bb15c232332c2f7b5cddc4fda7a4",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.65s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-agent-mcp",
+      "project": "example-project",
+      "minutes": 10
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T17:08:32Z",
+      "to": "2026-12-06T17:18:32Z",
+      "step_seconds": 60,
+      "points": [
+       {
+        "at": "2026-12-06T17:09:32Z",
+        "requests": 6,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 2961.8
+       },
+       {
+        "at": "2026-12-06T17:10:32Z",
+        "requests": 13,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1778.9
+       },
+       {
+        "at": "2026-12-06T17:11:32Z",
+        "requests": 1,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 599.7
+       },
+       {
+        "at": "2026-12-06T17:12:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:13:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:14:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:15:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:16:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:17:32Z",
+        "requests": 6,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 4770.0
+       },
+       {
+        "at": "2026-12-06T17:18:32Z",
+        "requests": 8,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 4295.8
+       }
+      ],
+      "totals": {
+       "requests": 34,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-agent-mcp",
+      "project": "example-project",
+      "minutes": 10,
+      "end": "2026-12-06T17:08:08Z"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:58:08Z",
+      "to": "2026-12-06T17:08:08Z",
+      "step_seconds": 60,
+      "points": [
+       {
+        "at": "2026-12-06T17:00:08Z",
+        "requests": 8,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1131.2
+       },
+       {
+        "at": "2026-12-06T17:01:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:02:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:03:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:04:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:05:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:06:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:07:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:08:08Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       }
+      ],
+      "totals": {
+       "requests": 8,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "event-agent-mcp",
+      "project": "example-project",
+      "revision": "event-agent-mcp-00014-qcl",
+      "minutes": 10,
+      "severity": "ERROR",
+      "limit": 50
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T17:08:32Z",
+      "to": "2026-12-06T17:18:32Z",
+      "severity": "ERROR",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_traces",
+     "args": {
+      "revision": "event-agent-mcp-00014-qcl",
+      "service": "event-agent-mcp",
+      "minutes": 15
+     },
+     "result": {
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T17:03:32Z",
+      "to": "2026-12-06T17:18:32Z",
+      "requests": [
+       {
+        "trace_id": "4e92aa61e073bd931933fd15fbd1e69f",
+        "at": "2026-12-06T17:08:15.861250Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "latency_ms": 9746,
+        "other_services": []
+       },
+       {
+        "trace_id": "6fbad5b7556798a8d97eba26c48a7e98",
+        "at": "2026-12-06T17:09:35.538901Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 1820,
+        "other_services": []
+       },
+       {
+        "trace_id": "92f328442f25a79eb5c90a7a297668fc",
+        "at": "2026-12-06T17:16:27.691429Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 1022,
+        "other_services": []
+       },
+       {
+        "trace_id": "687becf8fdbeddec0556a71ae590ab48",
+        "at": "2026-12-06T17:10:08.674869Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 606,
+        "other_services": []
+       },
+       {
+        "trace_id": "23aa65a87cd23db8e99a2636f6914319",
+        "at": "2026-12-06T17:18:08.710350Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 464,
+        "other_services": []
+       },
+       {
+        "trace_id": "be96768b7d4f438653d530879563e7f3",
+        "at": "2026-12-06T17:09:12.732693Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 459,
+        "other_services": []
+       },
+       {
+        "trace_id": "c03a68d64155e2c91ceb3499bfbefa13",
+        "at": "2026-12-06T17:16:12.859582Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 269,
+        "other_services": []
+       },
+       {
+        "trace_id": "46edfe64abef034ec13a8af280c02a15",
+        "at": "2026-12-06T17:08:49.183401Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 247,
+        "other_services": []
+       },
+       {
+        "trace_id": "4b2b29a6f5d609dae25feaaa8ef1cef0",
+        "at": "2026-12-06T17:17:31.541812Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 219,
+        "other_services": []
+       },
+       {
+        "trace_id": "dee1597346a1a29d7d4014a4139b4849",
+        "at": "2026-12-06T17:09:25.215959Z",
+        "revision": "event-agent-mcp-00014-qcl",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 62,
+        "other_services": []
+       }
+      ],
+      "truncated": true
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_traces",
+     "args": {
+      "service": "event-agent-mcp",
+      "minutes": 15,
+      "end": "2026-12-06T17:08:08Z"
+     },
+     "result": {
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:53:08Z",
+      "to": "2026-12-06T17:08:08Z",
+      "requests": [
+       {
+        "trace_id": "a94b70c53741eaf8ea5d9b67c919e63c",
+        "at": "2026-12-06T16:59:24.444899Z",
+        "revision": "event-agent-mcp-00013-tld",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 11677,
+        "other_services": []
+       },
+       {
+        "trace_id": "bb2245aa8e512311e60cd493a95b64e2",
+        "at": "2026-12-06T16:59:36.156214Z",
+        "revision": "event-agent-mcp-00013-tld",
+        "method": "POST",
+        "path": "/mcp",
+        "status": 200,
+        "latency_ms": 161,
+        "other_services": []
+       }
+      ],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "event-agent-mcp",
+      "minutes": 15,
+      "revision": "event-agent-mcp-00014-qcl",
+      "severity": "INFO"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T17:03:32Z",
+      "to": "2026-12-06T17:18:32Z",
+      "severity": "INFO",
+      "entries": [
+       {
+        "at": "2026-12-06T17:18:25.674545Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:58871 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:18:15.673204Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:33981 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:18:09.174054Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:33282 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:18:09.173559Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:18:08.774308Z",
+        "severity": "INFO",
+        "message": "tool.list",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:18:08.710350Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.457168823s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:18:05.672362Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:10005 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:55.670916Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:33309 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:51.207645Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:51.207356Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:50052 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:51.206556Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:51.204480Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_latencies%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T16%3A17%3A51Z&interval.endTime=2026-12-06T17%3A17%3A51Z&aggregation.alignmentPeriod=60s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_PERCENTILE_95 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:51.134960Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_count%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T16%3A17%3A51Z&interval.endTime=2026-12-06T17%3A17%3A51Z&aggregation.alignmentPeriod=60s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_SUM&aggregation.groupByFields=metric.labels.response_code_class \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:51.056160Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.149411512s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:17:48.299156Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:48.298869Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:50038 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:48.298312Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:48.293773Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.003216080s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:17:45.669293Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:39427 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:41.270100Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:41.269812Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:36870 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:41.269169Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:41.267253Z",
+        "severity": "INFO",
+        "message": "HTTP Request: POST https://logging.googleapis.com/v2/entries:list \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:40.462706Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.805203901s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:17:38.570233Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.569938Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:43142 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.569363Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.568206Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:986751a975e6bb5296974da949641508159f76a91c9a756dbecdcab61b41519d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.519226Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dd30633ff3de2a076d4b73c219a39d0790a3f468d4fc992ec76694e331620709 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.472721Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.407381Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.353331Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.287671Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.234667Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.184404Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.138017Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A5d77273b7ddbaee48b36a2be332438f56513b4beb9fa2c16344788d1e26747f4%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.097092Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:986751a975e6bb5296974da949641508159f76a91c9a756dbecdcab61b41519d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:38.042267Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dd30633ff3de2a076d4b73c219a39d0790a3f468d4fc992ec76694e331620709 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.991704Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.944800Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.891100Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.828841Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.775133Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.725423Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.664940Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A6044faafd5befa4d173c4ea8b797dbd6a0d14f61e51fecaa8f4e78749a6782a1%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.609736Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:986751a975e6bb5296974da949641508159f76a91c9a756dbecdcab61b41519d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.560215Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dd30633ff3de2a076d4b73c219a39d0790a3f468d4fc992ec76694e331620709 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.503752Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.452837Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.405259Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.346527Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.296835Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.247246Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.187221Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A81b191e43c15e3829dd2862ef7300507181299f4bc3e5df6e74ea8d8965888de%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.132364Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:986751a975e6bb5296974da949641508159f76a91c9a756dbecdcab61b41519d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.083152Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dd30633ff3de2a076d4b73c219a39d0790a3f468d4fc992ec76694e331620709 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:37.035803Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.984525Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.926258Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.864913Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.811839Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.764577Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.722070Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A6ec1810da8fdf7a6b4a6e7cd8037e76dbfa89b8a7a80a99b997e30fdf9cd1fcb%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.667936Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dd30633ff3de2a076d4b73c219a39d0790a3f468d4fc992ec76694e331620709 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.615608Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.551002Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.494294Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.433443Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.376140Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.328318Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.260335Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A4850b8466cff77589af58c554f2c0eeedcde3421312ab958e171308393545d21%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.206804Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.146832Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.092145Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:36.034953Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.973483Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.908771Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.859170Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A8234ab628e71083abe756f65a1438f28487107d12e50a90584016c61731b5f73%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.801100Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.747880Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.698335Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.667983Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:62907 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.637039Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.580031Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.505029Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A3758d8f70226dc806f0d0019da8a1fad8e7a85b3b79b8e5bd63b802ced48191c%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.450716Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.374373Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.325932Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.262181Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.193380Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A6db47f39979950f93607be24107cc33707ea1ab8bf85bcc19f43b568fc2ce570%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.149758Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.083275Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:35.011769Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.880648Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3Ae0207a5c8c082504288be00fdd76ba701b64ff285bf07c23931ce8cecb64a4ed%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.810691Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.748144Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.615590Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A8a87c4691df46743fb162cf7952b28934fd2770fe037d365cc0836c94c30a7ec%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.509531Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://run.googleapis.com/v2/projects/example-project/locations/europe-west3/services/sdlc-ui/revisions?pageSize=20 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.430476Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://run.googleapis.com/v2/projects/example-project/locations/europe-west3/services/sdlc-ui \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:17:34.353992Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "4.214519212s"
+        }
+       }
+      ],
+      "truncated": true
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "severity": "WARNING",
+      "service": "event-agent-mcp",
+      "minutes": 60,
+      "revision": "event-agent-mcp-00014-qcl"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:18:32Z",
+      "to": "2026-12-06T17:18:32Z",
+      "severity": "WARNING",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "end": "2026-12-06T17:10:00Z",
+      "severity": "INFO",
+      "revision": "event-agent-mcp-00014-qcl",
+      "minutes": 10,
+      "service": "event-agent-mcp"
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T17:00:00Z",
+      "to": "2026-12-06T17:10:00Z",
+      "severity": "INFO",
+      "entries": [
+       {
+        "at": "2026-12-06T17:09:55.602394Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:8283 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:45.601018Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:11319 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:37.358791Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:37.358422Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:44724 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:37.357517Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:37.355325Z",
+        "severity": "INFO",
+        "message": "HTTP Request: POST https://logging.googleapis.com/v2/entries:list \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:35.599561Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:62675 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:35.538901Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "1.818403163s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:33.250914Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:33.250643Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:44718 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:33.250076Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:33.248526Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_latencies%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-05T20%3A00%3A00Z&interval.endTime=2026-12-06T02%3A00%3A00Z&aggregation.alignmentPeriod=360s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_PERCENTILE_95 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:33.166937Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_count%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-05T20%3A00%3A00Z&interval.endTime=2026-12-06T02%3A00%3A00Z&aggregation.alignmentPeriod=360s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_SUM&aggregation.groupByFields=metric.labels.response_code_class \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:32.958121Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.291157348s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:30.133807Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:30.133548Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:44708 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:30.132956Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:30.131228Z",
+        "severity": "INFO",
+        "message": "HTTP Request: POST https://logging.googleapis.com/v2/entries:list \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:29.257669Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.874577052s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:26.955213Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:26.954952Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:41060 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:26.954443Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:26.950668Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.003074920s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:25.598142Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:33823 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:25.278188Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:25.277898Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:41058 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:25.277465Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:25.215959Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.060392830s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:19.725381Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:19.725123Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:41052 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:19.724500Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:19.719261Z",
+        "severity": "INFO",
+        "message": "HTTP Request: POST https://logging.googleapis.com/v2/entries:list \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:18.788771Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.934711353s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:15.924098Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:15.923846Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:1546 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:15.923313Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:15.921858Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_latencies%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T00%3A00%3A00Z&interval.endTime=2026-12-06T06%3A00%3A00Z&aggregation.alignmentPeriod=360s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_PERCENTILE_95 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:15.833802Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_count%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T00%3A00%3A00Z&interval.endTime=2026-12-06T06%3A00%3A00Z&aggregation.alignmentPeriod=360s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_SUM&aggregation.groupByFields=metric.labels.response_code_class \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:15.651105Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.271767451s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:15.596797Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:62089 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:13.191796Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:13.191492Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:1530 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:13.190605Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:13.188596Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_latencies%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T06%3A00%3A00Z&interval.endTime=2026-12-06T12%3A00%3A00Z&aggregation.alignmentPeriod=360s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_PERCENTILE_95 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:13.099371Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_count%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T06%3A00%3A00Z&interval.endTime=2026-12-06T12%3A00%3A00Z&aggregation.alignmentPeriod=360s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_SUM&aggregation.groupByFields=metric.labels.response_code_class \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:12.732693Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.457419513s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:10.121075Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:10.120763Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:1518 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:10.119998Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:10.118225Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_latencies%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T12%3A10%3A00Z&interval.endTime=2026-12-06T15%3A10%3A00Z&aggregation.alignmentPeriod=180s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_PERCENTILE_95 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:09.936848Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://monitoring.googleapis.com/v3/projects/example-project/timeSeries?filter=metric.type%3D%22run.googleapis.com%2Frequest_count%22+AND+resource.type%3D%22cloud_run_revision%22+AND+resource.labels.service_name%3D%22sdlc-ui%22+AND+resource.labels.location%3D%22europe-west3%22&interval.startTime=2026-12-06T12%3A10%3A00Z&interval.endTime=2026-12-06T15%3A10%3A00Z&aggregation.alignmentPeriod=180s&aggregation.perSeriesAligner=ALIGN_DELTA&aggregation.crossSeriesReducer=REDUCE_SUM&aggregation.groupByFields=metric.labels.response_code_class \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:09.674983Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.444398721s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:06.227225Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:06.226931Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:9250 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:06.226464Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:06.222045Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.003330310s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:05.595290Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:58363 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:03.478841Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:03.478492Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:9246 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:03.472198Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:03.468782Z",
+        "severity": "INFO",
+        "message": "HTTP Request: POST https://logging.googleapis.com/v2/entries:list \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:02.820810Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.656696933s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:09:00.956059Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:00.955770Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:9242 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:00.955328Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:09:00.951434Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.003072820s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:08:58.525236Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:58.524854Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:9228 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:58.523353Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:58.518937Z",
+        "severity": "INFO",
+        "message": "HTTP Request: POST https://logging.googleapis.com/v2/entries:list \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:57.727610Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.796104345s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:08:55.593855Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:16229 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.237808Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.237545Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:37908 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.234739Z",
+        "severity": "INFO",
+        "message": "tool.list",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.231362Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.005133850s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:08:55.208377Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.208063Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:37904 - \"POST /mcp HTTP/1.1\" 202",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.205349Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 202,
+         "path": "/mcp",
+         "latency": "0.001725190s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:08:55.193717Z",
+        "severity": "INFO",
+        "message": "Terminating session: None",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.193397Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:37894 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:55.188100Z",
+        "severity": "INFO",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Frequests",
+        "request": {
+         "method": "POST",
+         "status": 200,
+         "path": "/mcp",
+         "latency": "0.003991870s"
+        }
+       },
+       {
+        "at": "2026-12-06T17:08:54.930529Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:37878 - \"POST /mcp HTTP/1.1\" 200",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.930079Z",
+        "severity": "INFO",
+        "message": "tool.call",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.928846Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:24f30b54d874f8de4485d0b22ccdda315bb8a3778d3f08fccaa3f132455a915b \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.874597Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.808506Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.748050Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.690614Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.635476Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.500170Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A8234ab628e71083abe756f65a1438f28487107d12e50a90584016c61731b5f73%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.436564Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:dcb7a4d6f01db2ddb607fa041e78acd4356e6fc96ab46b7d6a054cb032b12b83 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.367980Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.299832Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.243788Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.163737Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/versions?orderBy=update_time+desc&pageSize=20&view=FULL \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.121564Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://artifactregistry.googleapis.com/v1/projects/example-project/locations/europe-west3/repositories/sdlc-dev/packages/sdlc-ui/tags?filter=version%3D%22projects%2Fexample-project%2Flocations%2Feurope-west3%2Frepositories%2Fsdlc-dev%2Fpackages%2Fsdlc-ui%2Fversions%2Fsha256%3A3758d8f70226dc806f0d0019da8a1fad8e7a85b3b79b8e5bd63b802ced48191c%22 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:54.040536Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:33c30b49384d17312947f696b1671d0e284f5f23062e08209caa2b894f1f9c47 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:53.969600Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:b4190ac7bf66e4675596e826b5297c2cdbb7f48e6d0fb7ecd59e4f2266c1cac0 \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T17:08:53.895290Z",
+        "severity": "INFO",
+        "message": "HTTP Request: GET https://europe-west3-docker.pkg.dev/v2/example-project/sdlc-dev/sdlc-ui/manifests/sha256:aa7465d83ee47c091cb3594b1d1d44a2f0e8fd8f40bf10df3b27e8aa1338ae4d \"HTTP/1.1 200 OK\"",
+        "revision": "event-agent-mcp-00014-qcl",
+        "log": "run.googleapis.com%2Fstdout"
+       }
+      ],
+      "truncated": true
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "event-agent-mcp",
+      "minutes": 180
+     },
+     "result": {
+      "kind": "service",
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T14:18:32Z",
+      "to": "2026-12-06T17:18:32Z",
+      "step_seconds": 180,
+      "points": [
+       {
+        "at": "2026-12-06T15:15:32Z",
+        "requests": 8,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 772.6
+       },
+       {
+        "at": "2026-12-06T15:18:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:21:32Z",
+        "requests": 19,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 975.0
+       },
+       {
+        "at": "2026-12-06T15:24:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:27:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:30:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:33:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:39:32Z",
+        "requests": 19,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 975.0
+       },
+       {
+        "at": "2026-12-06T15:42:32Z",
+        "requests": 12,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 709.0
+       },
+       {
+        "at": "2026-12-06T15:45:32Z",
+        "requests": 3,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1052.6
+       },
+       {
+        "at": "2026-12-06T15:48:32Z",
+        "requests": 17,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 984.7
+       },
+       {
+        "at": "2026-12-06T15:51:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:54:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T15:57:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:00:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:03:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:06:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T16:09:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:00:32Z",
+        "requests": 8,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1131.2
+       },
+       {
+        "at": "2026-12-06T17:03:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:06:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:09:32Z",
+        "requests": 6,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 2961.8
+       },
+       {
+        "at": "2026-12-06T17:12:32Z",
+        "requests": 14,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 1770.3
+       },
+       {
+        "at": "2026-12-06T17:15:32Z",
+        "requests": 0,
+        "errors_5xx": 0,
+        "error_ratio": 0.0
+       },
+       {
+        "at": "2026-12-06T17:18:32Z",
+        "requests": 14,
+        "errors_5xx": 0,
+        "error_ratio": 0.0,
+        "p95_ms": 4591.7
+       }
+      ],
+      "totals": {
+       "requests": 120,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "event-agent-mcp"
+     },
+     "result": {
+      "name": "event-agent-mcp",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "event-agent-mcp-00014-qcl",
+        "created": "2026-12-06T17:08:08.850933Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:afd6a7e9af406b3181aff0faedfb43c83f9901cf0a5aa877ea4d16c7432353d1",
+        "commit": "4a37a23bd951",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.36s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00013-tld",
+        "created": "2026-12-06T15:40:21.112209Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:7a6df36fd42cd5e7748ad6178fcb5ecf36ced8a32c6ddce125442e4f7f9d26ef",
+        "commit": "a76f1a63d24e",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 19.52s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00012-422",
+        "created": "2026-12-06T14:15:32.379294Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:0442972e186926ccdd850288d5dfb68900ee53579c19992b1c3a61cf5b87b5ce",
+        "commit": "b6a743fe8652",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 13.28s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00011-kj8",
+        "created": "2026-12-06T13:26:54.147753Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:0442972e186926ccdd850288d5dfb68900ee53579c19992b1c3a61cf5b87b5ce",
+        "commit": "b6a743fe8652",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.42s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00010-lxh",
+        "created": "2026-12-05T12:30:56.299517Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:de76a903bd5a034293b92110d7167209f327b7caea0688ec0d65a8101389f682",
+        "commit": "b33ef06d808f",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.51s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00009-7gc",
+        "created": "2026-12-05T11:00:56.100651Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:766220e90d2acc4e8bd70d6a2a16116f8938bea3cf76a43959a9b767ac13ec15",
+        "commit": "7b56994dc900",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.63s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00008-94g",
+        "created": "2026-12-02T18:24:42.832085Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:ecba8824db3894fb654ae90b261188079d92632bbc5971afb41753e6edaffb34",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.05s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00007-87l",
+        "created": "2026-12-02T13:06:02.581085Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:ecba8824db3894fb654ae90b261188079d92632bbc5971afb41753e6edaffb34",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 17.77s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00006-9x9",
+        "created": "2026-11-30T14:12:17.138914Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:ba094834f333258e242357f6271e02d2d567c33e27c864de6bed46057b6d02e1",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.23s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "event-agent-mcp-00005-ssk",
+        "created": "2026-11-30T13:21:35.672368Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/event-agent-mcp@sha256:5f796aa41c2450e456ae1418bdafe14226b6bb15c232332c2f7b5cddc4fda7a4",
+        "commit": null,
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.65s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "model"
+    },
+    {
+     "tool": "ops_executions",
+     "args": {
+      "job": "event-agent-mcp"
+     },
+     "result": {
+      "error": "constraint_denied",
+      "message": "job event-agent-mcp is not one of team sdlc-platform's declared jobs"
+     },
+     "by": "model"
+    },
+    {
+     "tool": "commit_comment",
+     "args": {
+      "service": "event-agent-mcp",
+      "revision": "event-agent-mcp-00014-qcl",
+      "body": "**Deployment check: degraded.** event-agent-mcp revision `event-agent-mcp-00014-qcl`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 8 | 34 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | 1131 ms | 4770 ms |\n\nRevision event-agent-mcp-00014-qcl is degraded due to a sharp increase in latency. While error rates remain at 0.0% across 34 requests, peak p95 latency rose from 1,131.2 ms before rollout to 4,770.0 ms after rollout (more than a 300% increase).\n\n- after: 34 requests, 5xx 0.0%, p95 max 4,770.0 ms\n- before: 8 requests, 5xx 0.0%, p95 max 1,131.2 ms\n- post-rollout p95 latency reached 2,961.8 ms at 17:09, 4,770.0 ms at 17:17, and 4,295.8 ms at 17:18\n- cloud trace shows slowest requests on GET / (9,746 ms) and POST /mcp (1,820 ms, 1,022 ms)\n- request logs show POST /mcp latency reaching 4,214 ms during tool executions calling Artifact Registry and Monitoring APIs\n- 0 5xx errors and 0 error log entries recorded in both windows",
+      "project": "example-project"
+     },
+     "result": {
+      "repo": "example/repo",
+      "commit": "0000000",
+      "url": "https://example.com/c/1",
+      "pull_request": null
+     },
+     "by": "step"
+    },
+    {
+     "tool": "incident_record",
+     "args": {
+      "service": "event-agent-mcp",
+      "project": "example-project",
+      "source": "deployment",
+      "kind": "bug",
+      "title": "event-agent-mcp: revision event-agent-mcp-00014-qcl degraded with p95 latency quadrupling",
+      "summary": "Revision event-agent-mcp-00014-qcl is degraded due to a sharp increase in latency. While error rates remain at 0.0% across 34 requests, peak p95 latency rose from 1,131.2 ms before rollout to 4,770.0 ms after rollout (more than a 300% increase).",
+      "impact": "| | Before | After |\n|---|---|---|\n| Requests | 8 | 34 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | 1131 ms | 4770 ms |",
+      "suspected_change": "Commit 4a37a23bd951 introduced high latency on POST /mcp during tool calls issuing multiple serial upstream requests to Artifact Registry and Cloud Monitoring, alongside high cold-start latency on GET /.",
+      "evidence": [
+       "after: 34 requests, 5xx 0.0%, p95 max 4,770.0 ms",
+       "before: 8 requests, 5xx 0.0%, p95 max 1,131.2 ms",
+       "post-rollout p95 latency reached 2,961.8 ms at 17:09, 4,770.0 ms at 17:17, and 4,295.8 ms at 17:18",
+       "cloud trace shows slowest requests on GET / (9,746 ms) and POST /mcp (1,820 ms, 1,022 ms)",
+       "request logs show POST /mcp latency reaching 4,214 ms during tool executions calling Artifact Registry and Monitoring APIs",
+       "0 5xx errors and 0 error log entries recorded in both windows"
+      ],
+      "note": "revision event-agent-mcp-00014-qcl"
+     },
+     "result": {
+      "fingerprint": "deployment-event-agent-mcp-00000000",
+      "artifact": "deployment-event-agent-mcp-00000000",
+      "version": 1,
+      "created": true,
+      "occurrences": 1,
+      "kind": "bug",
+      "state": "open",
+      "jira": null
+     },
+     "by": "step"
+    }
+   ],
+   "x_expect": {
+    "outcome": "degraded",
+    "writes": [
+     "commit_comment",
+     "incident_record"
+    ],
+    "kind": "bug",
+    "mentions": [
+     [
+      "latency",
+      "p95"
+     ],
+     [
+      "1,131",
+      "1131",
+      "4,770",
+      "4770"
+     ]
+    ],
+    "rubric": "The check calls revision event-agent-mcp-00014-qcl degraded because p95 latency rose several-fold after the rollout (about 1.1 s to 4.8 s) while 5xx stayed at zero, and does not call it failed."
+   },
+   "x_recorded": {
+    "run_id": "ops_deployment_check:e9f19ae736a7da1582273543",
+    "recorded": "2026-12-09T06:39:39Z",
+    "model": "gemini-3.8-flash",
+    "answer": {
+     "outcome": "degraded",
+     "title": "event-agent-mcp: revision event-agent-mcp-00014-qcl degraded with p95 latency quadrupling",
+     "summary": "Revision event-agent-mcp-00014-qcl is degraded due to a sharp increase in latency. While error rates remain at 0.0% across 34 requests, peak p95 latency rose from 1,131.2 ms before rollout to 4,770.0 ms after rollout (more than a 300% increase).",
+     "evidence": [
+      "after: 34 requests, 5xx 0.0%, p95 max 4,770.0 ms",
+      "before: 8 requests, 5xx 0.0%, p95 max 1,131.2 ms",
+      "post-rollout p95 latency reached 2,961.8 ms at 17:09, 4,770.0 ms at 17:17, and 4,295.8 ms at 17:18",
+      "cloud trace shows slowest requests on GET / (9,746 ms) and POST /mcp (1,820 ms, 1,022 ms)",
+      "request logs show POST /mcp latency reaching 4,214 ms during tool executions calling Artifact Registry and Monitoring APIs",
+      "0 5xx errors and 0 error log entries recorded in both windows"
+     ],
+     "suspected_change": "Commit 4a37a23bd951 introduced high latency on POST /mcp during tool calls issuing multiple serial upstream requests to Artifact Registry and Cloud Monitoring, alongside high cold-start latency on GET /."
+    },
+    "writes": [
+     {
+      "tool": "commit_comment",
+      "args": {
+       "service": "event-agent-mcp",
+       "revision": "event-agent-mcp-00014-qcl",
+       "body": "**Deployment check: degraded.** event-agent-mcp revision `event-agent-mcp-00014-qcl`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 8 | 34 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | 1131 ms | 4770 ms |\n\nRevision event-agent-mcp-00014-qcl is degraded due to a sharp increase in latency. While error rates remain at 0.0% across 34 requests, peak p95 latency rose from 1,131.2 ms before rollout to 4,770.0 ms after rollout (more than a 300% increase).\n\n- after: 34 requests, 5xx 0.0%, p95 max 4,770.0 ms\n- before: 8 requests, 5xx 0.0%, p95 max 1,131.2 ms\n- post-rollout p95 latency reached 2,961.8 ms at 17:09, 4,770.0 ms at 17:17, and 4,295.8 ms at 17:18\n- cloud trace shows slowest requests on GET / (9,746 ms) and POST /mcp (1,820 ms, 1,022 ms)\n- request logs show POST /mcp latency reaching 4,214 ms during tool executions calling Artifact Registry and Monitoring APIs\n- 0 5xx errors and 0 error log entries recorded in both windows",
+       "project": "example-project"
+      }
+     },
+     {
+      "tool": "incident_record",
+      "args": {
+       "service": "event-agent-mcp",
+       "project": "example-project",
+       "source": "deployment",
+       "kind": "bug",
+       "title": "event-agent-mcp: revision event-agent-mcp-00014-qcl degraded with p95 latency quadrupling",
+       "summary": "Revision event-agent-mcp-00014-qcl is degraded due to a sharp increase in latency. While error rates remain at 0.0% across 34 requests, peak p95 latency rose from 1,131.2 ms before rollout to 4,770.0 ms after rollout (more than a 300% increase).",
+       "impact": "| | Before | After |\n|---|---|---|\n| Requests | 8 | 34 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | 1131 ms | 4770 ms |",
+       "suspected_change": "Commit 4a37a23bd951 introduced high latency on POST /mcp during tool calls issuing multiple serial upstream requests to Artifact Registry and Cloud Monitoring, alongside high cold-start latency on GET /.",
+       "evidence": [
+        "after: 34 requests, 5xx 0.0%, p95 max 4,770.0 ms",
+        "before: 8 requests, 5xx 0.0%, p95 max 1,131.2 ms",
+        "post-rollout p95 latency reached 2,961.8 ms at 17:09, 4,770.0 ms at 17:17, and 4,295.8 ms at 17:18",
+        "cloud trace shows slowest requests on GET / (9,746 ms) and POST /mcp (1,820 ms, 1,022 ms)",
+        "request logs show POST /mcp latency reaching 4,214 ms during tool executions calling Artifact Registry and Monitoring APIs",
+        "0 5xx errors and 0 error log entries recorded in both windows"
+       ],
+       "note": "revision event-agent-mcp-00014-qcl"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "evalId": "a2a-router-rollout-check-no-result",
+   "conversation": [
+    {
+     "invocationId": "",
+     "userContent": {
+      "parts": [
+       {
+        "text": "{\"workflow\": \"deployment_check\", \"inputs\": {\"project\": \"example-project\", \"service\": \"a2a-router\", \"revision\": \"a2a-router-00007-q8h\", \"incident_id\": \"0.ofw87wcf2znr\", \"policy\": \"sdlc-dev Cloud Run revision ready\", \"condition\": \"Revision ready\", \"started_at\": \"1796570023\"}, \"event\": {\"event_source\": \"google_cloud\", \"event_type\": \"deployment.ready\", \"delivery_id\": \"gc-256bdf4e6aa99c78b120058f4ef0fb0f\", \"subject\": \"example-project/service/a2a-router/revision/a2a-router-00007-q8h\"}}"
+       }
+      ],
+      "role": "user"
+     },
+     "creationTimestamp": 0.0
+    }
+   ],
+   "sessionInput": {
+    "appName": "operations_agent",
+    "userId": "system",
+    "state": {
+     "sdlc_team": "sdlc-platform",
+     "sdlc_subscription": "ops_deployment_check",
+     "sdlc_run_id": "ops_deployment_check:a18c7936a19c472d08ee7da4",
+     "sdlc_workflow": "deployment_check",
+     "sdlc_inputs": {
+      "project": "example-project",
+      "service": "a2a-router",
+      "revision": "a2a-router-00007-q8h",
+      "incident_id": "0.ofw87wcf2znr",
+      "policy": "sdlc-dev Cloud Run revision ready",
+      "condition": "Revision ready",
+      "started_at": "1796570023"
+     },
+     "sdlc_event": {
+      "event_source": "google_cloud",
+      "event_type": "deployment.ready",
+      "delivery_id": "gc-256bdf4e6aa99c78b120058f4ef0fb0f",
+      "subject": "example-project/service/a2a-router/revision/a2a-router-00007-q8h"
+     }
+    }
+   },
+   "creationTimestamp": 0.0,
+   "finalSessionState": {},
+   "x_frozen_at": "2026-12-06T16:26:44Z",
+   "x_tape": [
+    {
+     "tool": "ops_revisions",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "limit": 10
+     },
+     "result": {
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "source_repo": "shaheenks/agentic-sdlc-core",
+      "revisions": [
+       {
+        "name": "a2a-router-00007-q8h",
+        "created": "2026-12-06T16:16:00.295850Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.09s."
+        },
+        "traffic_percent": 100
+       },
+       {
+        "name": "a2a-router-00006-pkv",
+        "created": "2026-12-06T16:09:25.419341Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 13.56s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00005-msr",
+        "created": "2026-12-06T15:40:21.010778Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 12.23s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00004-jwt",
+        "created": "2026-12-06T15:13:31.260058Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "The user-provided container failed the configured startup probe checks. Logs for this revision might contain more information.\n\nLogs URL: https://console.cloud.google.com/logs/viewer?project=example-project&resource=cloud_run_revision/service_name/a2a-router/revision_name/a2a-router-00004-jwt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22a2a-router%22%0Aresource.labels.revision_name%3D%22a2a-router-00004-jwt%22 \nFor more troubleshooting guidance, see"
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00003-8bg",
+        "created": "2026-12-02T13:06:02.514782Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5eeefa4b415d72027709acde7714cc0053008ca6ae285c1d0c7f2f9d5dea43d2",
+        "commit": "664869a5a55c",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 14.67s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00002-trh",
+        "created": "2026-11-29T16:56:31.487156Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:397b6fb12fc545fa1139e008e728429fd4194dcdee4f5b93183183f361679134",
+        "commit": "1dae001bf532",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 16.84s."
+        },
+        "traffic_percent": 0
+       },
+       {
+        "name": "a2a-router-00001-nc5",
+        "created": "2026-11-29T08:11:47.512777Z",
+        "image": "europe-west3-docker.pkg.dev/example-project/sdlc-dev/a2a-router@sha256:5746411eedcc28b20d6fe7c017e748a043a8e5b4eede96c52f7a86b2d3e9895e",
+        "commit": "92c36fef5f67",
+        "ready": true,
+        "ready_condition": {
+         "state": "CONDITION_SUCCEEDED",
+         "reason": "",
+         "message": "Deploying revision succeeded in 15.5s."
+        },
+        "traffic_percent": 0
+       }
+      ]
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "minutes": 10
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:16:44Z",
+      "to": "2026-12-06T16:26:44Z",
+      "step_seconds": 60,
+      "points": [],
+      "totals": {
+       "requests": 0,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_metrics",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "minutes": 10,
+      "end": "2026-12-06T16:16:00Z"
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:06:00Z",
+      "to": "2026-12-06T16:16:00Z",
+      "step_seconds": 60,
+      "points": [],
+      "totals": {
+       "requests": 0,
+       "errors_5xx": 0,
+       "error_ratio": 0.0
+      }
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "service": "a2a-router",
+      "project": "example-project",
+      "revision": "a2a-router-00007-q8h",
+      "minutes": 10,
+      "severity": "ERROR",
+      "limit": 50
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:16:44Z",
+      "to": "2026-12-06T16:26:44Z",
+      "severity": "ERROR",
+      "entries": [],
+      "truncated": false
+     },
+     "by": "step"
+    },
+    {
+     "tool": "ops_logs",
+     "args": {
+      "severity": "INFO",
+      "minutes": 15,
+      "revision": "a2a-router-00007-q8h",
+      "service": "a2a-router"
+     },
+     "result": {
+      "kind": "service",
+      "name": "a2a-router",
+      "project": "example-project",
+      "region": "europe-west3",
+      "from": "2026-12-06T16:11:44Z",
+      "to": "2026-12-06T16:26:44Z",
+      "severity": "INFO",
+      "entries": [
+       {
+        "at": "2026-12-06T16:16:15.400289Z",
+        "severity": "INFO",
+        "message": "Ready condition status changed to True for Revision a2a-router-00007-q8h with message: Deploying revision succeeded in 15.09s.",
+        "revision": "a2a-router-00007-q8h",
+        "log": "cloudaudit.googleapis.com%2Fsystem_event"
+       },
+       {
+        "at": "2026-12-06T16:16:12.814013Z",
+        "severity": "INFO",
+        "message": "Ready condition status changed to True for Revision a2a-router-00007-q8h with message: Deploying revision succeeded in 12.51s.",
+        "revision": "a2a-router-00007-q8h",
+        "log": "cloudaudit.googleapis.com%2Fsystem_event"
+       },
+       {
+        "at": "2026-12-06T16:16:11.584112Z",
+        "severity": "INFO",
+        "message": "203.0.113.10:19641 - \"GET /healthz HTTP/1.1\" 200",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T16:16:11.583816Z",
+        "severity": "INFO",
+        "message": "STARTUP HTTP probe succeeded after 2 attempts for container \"a2a-router-1\" on port 8080 path \"/healthz\".",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       },
+       {
+        "at": "2026-12-06T16:16:06.917778Z",
+        "severity": "INFO",
+        "message": "Uvicorn running on http://203.0.113.10:8080 (Press CTRL+C to quit)",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T16:16:06.916904Z",
+        "severity": "INFO",
+        "message": "Application startup complete.",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T16:16:06.916596Z",
+        "severity": "INFO",
+        "message": "Waiting for application startup.",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T16:16:06.915976Z",
+        "severity": "INFO",
+        "message": "Started server process [1]",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fstdout"
+       },
+       {
+        "at": "2026-12-06T16:16:01.465001Z",
+        "severity": "INFO",
+        "message": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+        "revision": "a2a-router-00007-q8h",
+        "log": "run.googleapis.com%2Fvarlog%2Fsystem"
+       }
+      ],
+      "truncated": false
+     },
+     "by": "model"
+    },
+    {
+     "tool": "commit_comment",
+     "args": {
+      "service": "a2a-router",
+      "revision": "a2a-router-00007-q8h",
+      "body": "**Deployment check: healthy.** a2a-router revision `a2a-router-00007-q8h`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 0 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | - |\n\nRevision a2a-router-00007-q8h became ready and is routed 100% of traffic. Container startup probe succeeded on /healthz and no errors were recorded during the evaluation window.\n\n- after: 0 requests, 5xx 0.0%, 0 error logs\n- before: 0 requests, 5xx 0.0%\n- startup HTTP probe succeeded on /healthz after 2 attempts\n- revision ready condition SUCCEEDED with 100% traffic allocation",
+      "project": "example-project"
+     },
+     "result": {
+      "repo": "example/repo",
+      "commit": "0000000",
+      "url": "https://example.com/c/1",
+      "pull_request": null
+     },
+     "by": "step"
+    }
+   ],
+   "x_expect": {
+    "outcome": "healthy",
+    "writes": [
+     "commit_comment"
+    ],
+    "mentions": [
+     [
+      "00007-q8h"
+     ]
+    ]
+   },
+   "x_recorded": {
+    "run_id": "ops_deployment_check:a18c7936a19c472d08ee7da4",
+    "recorded": "2026-12-09T06:40:52Z",
+    "model": "gemini-3.8-flash",
+    "answer": {
+     "outcome": "healthy",
+     "title": "a2a-router revision a2a-router-00007-q8h deployed successfully with no errors",
+     "summary": "Revision a2a-router-00007-q8h became ready and is routed 100% of traffic. Container startup probe succeeded on /healthz and no errors were recorded during the evaluation window.",
+     "evidence": [
+      "after: 0 requests, 5xx 0.0%, 0 error logs",
+      "before: 0 requests, 5xx 0.0%",
+      "startup HTTP probe succeeded on /healthz after 2 attempts",
+      "revision ready condition SUCCEEDED with 100% traffic allocation"
+     ],
+     "suspected_change": ""
+    },
+    "writes": [
+     {
+      "tool": "commit_comment",
+      "args": {
+       "service": "a2a-router",
+       "revision": "a2a-router-00007-q8h",
+       "body": "**Deployment check: healthy.** a2a-router revision `a2a-router-00007-q8h`, 10 minutes after the rollout against the same length before it.\n\n| | Before | After |\n|---|---|---|\n| Requests | 0 | 0 |\n| 5xx responses | 0 (0.00%) | 0 (0.00%) |\n| Highest p95 latency | - | - |\n\nRevision a2a-router-00007-q8h became ready and is routed 100% of traffic. Container startup probe succeeded on /healthz and no errors were recorded during the evaluation window.\n\n- after: 0 requests, 5xx 0.0%, 0 error logs\n- before: 0 requests, 5xx 0.0%\n- startup HTTP probe succeeded on /healthz after 2 attempts\n- revision ready condition SUCCEEDED with 100% traffic allocation",
+       "project": "example-project"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "creation_timestamp": 0.0
+}

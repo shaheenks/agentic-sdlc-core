@@ -15,3 +15,5 @@ infra/**/*.tfplan
 infra/**/*.tfstate*
 # Agent Runtime deploy staging (interactive_agents/user_agent/deploy.py)
 .build/
+# Evaluation results and downloaded job files (DEC-0031)
+.evals/

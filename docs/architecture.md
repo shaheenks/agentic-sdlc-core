@@ -124,6 +124,7 @@ Shared Python libraries in [libs/](../libs/) are used by the services above and 
 | [sdlc_artifacts](../libs/sdlc_artifacts/README.md) | user_agent_mcp (reads); event_agent_mcp (writes, phase 6) | Team artifacts under `artifacts/teams/<team>/` (DEC-0030) |
 | [sdlc_knowledge](../libs/sdlc_knowledge/README.md) | knowledge_ingest, knowledge_search | The JSONL store format and embedders |
 | [sdlc_adk](../libs/sdlc_adk/README.md) | user_agent, ci_workflow_agent, operations_agent, a2a_router | Shared ADK pieces: MCP calls, workflow steps, the A2A client |
+| [sdlc_evals](../libs/sdlc_evals/README.md) | The agents' `evals/` (never at runtime) | Recorded eval cases replayed with the real model: tapes, a frozen clock, runs and checks (DEC-0031) |
 
 ## How work flows
 

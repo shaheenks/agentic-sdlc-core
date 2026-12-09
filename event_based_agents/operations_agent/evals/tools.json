@@ -1,0 +1,203 @@
+[
+ {
+  "name": "ops_logs",
+  "description": "Log entries of one of the team's declared Cloud Run services or jobs: a window of at most 6 hours, severity at least a level (default WARNING), newest first, at most 200; optionally one revision or execution, or entries containing a text. Request bodies are left out.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "service": {
+     "type": "string",
+     "description": "A Cloud Run service the team declares."
+    },
+    "job": {
+     "type": "string",
+     "description": "A Cloud Run job the team declares."
+    },
+    "project": {
+     "type": "string",
+     "description": "Its project, when several of the team's projects have the name."
+    },
+    "revision": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "execution": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "minutes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 360,
+     "description": "Default 60."
+    },
+    "end": {
+     "type": "string",
+     "description": "RFC 3339 end of the window; default now."
+    },
+    "severity": {
+     "enum": [
+      "DEFAULT",
+      "DEBUG",
+      "INFO",
+      "NOTICE",
+      "WARNING",
+      "ERROR",
+      "CRITICAL",
+      "ALERT",
+      "EMERGENCY"
+     ]
+    },
+    "contains": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200,
+     "description": "Default 100."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ops_metrics",
+  "description": "Per step over a window of at most 6 hours: a service's requests, 5xx responses, 5xx ratio and p95 latency, or a job's executions by outcome; with totals. Compare a window after a change with one before.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "service": {
+     "type": "string",
+     "description": "A Cloud Run service the team declares."
+    },
+    "job": {
+     "type": "string",
+     "description": "A Cloud Run job the team declares."
+    },
+    "project": {
+     "type": "string",
+     "description": "Its project, when several of the team's projects have the name."
+    },
+    "minutes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 360,
+     "description": "Default 60."
+    },
+    "end": {
+     "type": "string",
+     "description": "RFC 3339 end of the window; default now."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ops_traces",
+  "description": "A declared service's requests from Cloud Trace over a window of at most 6 hours, slowest first, at most 20: path, method, status, latency and revision, with the other Cloud Run services each request passed through. Optionally one revision, a status class (5xx, 4xx) or a least latency.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "service": {
+     "type": "string",
+     "description": "A Cloud Run service the team declares."
+    },
+    "project": {
+     "type": "string",
+     "description": "Its project, when several of the team's projects have the name."
+    },
+    "revision": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "status": {
+     "enum": [
+      "5xx",
+      "4xx"
+     ]
+    },
+    "min_latency_ms": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 600000
+    },
+    "minutes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 360,
+     "description": "Default 60."
+    },
+    "end": {
+     "type": "string",
+     "description": "RFC 3339 end of the window; default now."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20,
+     "description": "Default 10."
+    }
+   },
+   "required": [
+    "service"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ops_revisions",
+  "description": "A declared service's recent revisions, newest first: image, the commit its tag names, created, ready (with the condition's reason) and traffic.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "service": {
+     "type": "string",
+     "description": "A Cloud Run service the team declares."
+    },
+    "project": {
+     "type": "string",
+     "description": "Its project, when several of the team's projects have the name."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    }
+   },
+   "required": [
+    "service"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "ops_executions",
+  "description": "A declared job's recent executions and their outcomes.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "job": {
+     "type": "string",
+     "description": "A Cloud Run job the team declares."
+    },
+    "project": {
+     "type": "string",
+     "description": "Its project, when several of the team's projects have the name."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    }
+   },
+   "required": [
+    "job"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

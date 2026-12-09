@@ -1,3 +1,18 @@
+## 2026-12-09
+
+* **Changed**: phase 7 milestone 1 ([DEC-0031](decisions/DEC-0031.md)): [operations_agent](components/operations-agent.md)'s
+  recorded cases, one ADK eval set per workflow from phase 6's runs, replayed through the whole graph workflow with
+  the real model, recorded tool results, writes never made and a frozen clock; checks on the skill's JSON, outcome,
+  kind, writes, cited evidence, the facts a right diagnosis names, personal data and a rubric; three runs a case,
+  passing on two.
+
+## 2026-12-08
+
+* **Changed**: [DEC-0031](decisions/DEC-0031.md) accepted by the user: recorded cases with the real model on every
+  pull request that can change an agent's behaviour and live tasks nightly in development, results under
+  `evaluations/` with a dashboard, the hardening as proposed, and a pass rate of 90% of recorded cases per stage,
+  blocking a merge below it.
+
 ## 2026-12-07
 
 * **Added**: [DEC-0031](decisions/DEC-0031.md), proposed: phase 7 evaluates the agents in two layers (recorded cases

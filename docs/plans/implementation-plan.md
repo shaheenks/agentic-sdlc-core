@@ -484,7 +484,7 @@ changing it during a run needs the user's explicit confirmation in chat.
 
 ### Phase 7: Evaluation and hardening
 
-Proposed in [DEC-0031](../../spec/decisions/DEC-0031.md) (awaiting the user's decision).
+Accepted in [DEC-0031](../../spec/decisions/DEC-0031.md) (2026-12-08). In progress.
 
 - **Evaluation in two layers**, per stage, in ADK's evaluation format:
   - recorded cases (fixed inputs and recorded tool results, the real model, checks on the output, each case run three
@@ -525,7 +525,17 @@ Proposed in [DEC-0031](../../spec/decisions/DEC-0031.md) (awaiting the user's de
   7. Images built in CI, and the drift check.
   8. Alert fire drills, the leaked-PAT rehearsal, and the review of DEC-0006.
   9. Dashboards, then the exit gate.
-- Exit gate: the recorded cases pass at the agreed rate in CI (proposed: 90% per stage, blocking a merge below it);
+- Status (2026-12-09, milestone 1 done): `libs/sdlc_evals` and operations_agent's `evals/`. ADK runs the whole graph
+  workflow with the real model; the deterministic steps and the analysts' reads get recorded results, writes are
+  listed, never made, and the clock is frozen at the recorded run's time, so no per-step harness is needed. 13 cases
+  from phase 6's runs (7 alert triages, 5 deployment checks, 1 failed rollout; no job failed in phase 6), recorded
+  with `tools/record_ops_case.py`; every case also replays offline in operations_agent's tests, so a stale recording
+  fails in CI without a model. First run with `gemini-3.8-flash`, judged by `gemini-3.8-flash` (no Pro model is
+  served in `eu`): 13 of 13 cases, 37 of 39 runs, about a minute a run; the two failed runs missed the rubric (a
+  latency rise not tied to its revision; a diagnosis without a cited read). Found on the way: `ops_revisions`
+  takes about a minute for a handful of revisions whose images are referenced by digest, searching Artifact
+  Registry for each commit (milestone 5).
+- Exit gate: the recorded cases pass at the agreed rate in CI (90% per stage, blocking a merge below it);
   the live tasks have run nightly for a week; every alert policy has fired once in a drill; the leaked-PAT
   rehearsal is recorded; the average response is under 5 s on development for a week; one run's trace is complete
   from event to result.
@@ -545,9 +555,7 @@ Each speed measure is paired with a rework or quality measure, as the playbook r
 
 ## Decisions needed, by phase
 
-- **Phase 7 ([DEC-0031](../../spec/decisions/DEC-0031.md), proposed):** the evaluation approach (recorded cases on
-  relevant pull requests with CI reaching Vertex AI through Workload Identity Federation, live tasks nightly) and
-  the pass rate per stage.
+- None open: phase 7's approach and pass rate were decided in [DEC-0031](../../spec/decisions/DEC-0031.md).
 
 Parked and deferred items are listed in the spec.
 

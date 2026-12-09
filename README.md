@@ -9,7 +9,7 @@ work.
 **Status:** phases 0 to 6 are done. Phase 5 put the event path, implementation and security and quality reviews on
 ci_workflow_agent live on the development project; phase 6 added operations_agent there, with its alerts on: alert
 diagnoses, deployment checks, and incident and bug records that become Jira issues once a person approves them.
-Phase 7 (evaluation and hardening) is not started; its plan is proposed in DEC-0031. See the
+Phase 7 (evaluation and hardening, DEC-0031) is in progress. See the
 [implementation plan](docs/plans/implementation-plan.md).
 
 ## How it works
