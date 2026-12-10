@@ -7,19 +7,17 @@ COPY package.json package-lock.json ./
 ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
 RUN npm ci
 COPY . .
-# The build, without its cache and traces (not needed to serve).
-RUN npm run build && rm -rf dist/cache dist/trace dist/trace-build dist/diagnostics
-# The runtime's packages: production dependencies only.
-RUN npm ci --omit=dev
+RUN npm run build
 
 FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080 BIND_HOST=0.0.0.0
-# index.js (CommonJS, no Next.js CLI) serves /app/dist.
-# next.config.ts too: Next's router reads it (distDir) whatever index.js passes as conf.
-COPY --from=build /app/package.json /app/index.js /app/next.config.ts ./
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
+# The server's build (dist/standalone/dist) and its traced node_modules to /app, the browser assets to
+# /app/dist/static, and index.js (CommonJS, no Next.js CLI) to /app/index.js.
+COPY --from=build /app/dist/standalone/dist ./dist
+COPY --from=build /app/dist/standalone/node_modules ./node_modules
+COPY --from=build /app/dist/standalone/package.json /app/index.js ./
+COPY --from=build /app/dist/static ./dist/static
 USER node
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \

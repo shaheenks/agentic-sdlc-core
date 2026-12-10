@@ -88,10 +88,10 @@ docker build -t sdlc-ui .        # this folder is the build context
 ```
 
 No Next.js CLI outside `npm run dev`: [index.js](index.js) (CommonJS, the package's `main`) builds with Next's build
-function when run (`npm run build` is `node index.js`, output in `dist/`) and exports `start()`, a server through
-Next's `next()` API (`npm start` and the image run `node -e "require('./index.js').start()"`). The image holds
-`/app/index.js`, `/app/dist`, `/app/next.config.ts` (Next's router reads `distDir` from it) and the production
-`node_modules`.
+function when run (`npm run build` is `node index.js`, output in `dist/`) and exports `start()`, Next's standalone
+server (`npm start` and the image run `node -e "require('./index.js').start()"`). The image holds
+`/app/index.js`, `/app/dist` and the standalone output's traced `node_modules` (`output: "standalone"`); `start()`
+runs Next's standalone server with the configuration the build saved in `dist/required-server-files.json`.
 
 ## Run locally
 
