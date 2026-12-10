@@ -21,6 +21,10 @@ output "artifact_bucket" {
   value = google_storage_bucket.artifacts.name
 }
 
+output "events_bucket" {
+  value = google_storage_bucket.events.name
+}
+
 output "knowledge_bucket" {
   value = google_storage_bucket.knowledge.name
 }

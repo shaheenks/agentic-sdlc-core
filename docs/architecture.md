@@ -190,7 +190,7 @@ sequenceDiagram
 sequenceDiagram
   participant S as Webhook / sdlc_ui / user_agent
   participant GW as event_gateway
-  participant B as Artifact bucket (events/)
+  participant B as Events bucket (events/)
   participant J as event-runner job
   participant AR as ci_workflow_agent engine
   S->>GW: delivery, simulation or A2A request
@@ -312,14 +312,16 @@ flowchart TB
 | Store | Contents | Written by |
 |---|---|---|
 | Configuration bucket `<project>-<prefix>-config` | Published bundles `bundles/<version>.json` (immutable), `active.json` (the active version), `activations/<time>.json` (who activated what) | `sdlc-config publish`, `activate` |
-| Artifact bucket `<project>-<prefix>-artifacts` | `artifacts/users/<id>/` (users' artifacts), `secrets/users/<id>/` (encrypted connections), `artifacts/system/runs/` (Code Workspace requests and results), `artifacts/teams/<team>/` (incident and bug records, read by the team's members), `events/` (deliveries, claims, jobs, runs, active, A2A tasks), `a2a/` (router tasks) | user_agent_mcp, event_agent_mcp, code_workspace, event_gateway, a2a_router |
+| Artifact bucket `<project>-<prefix>-artifacts` | `artifacts/users/<id>/` (users' artifacts), `secrets/users/<id>/` (encrypted connections), `artifacts/system/runs/` (Code Workspace requests and results), `artifacts/teams/<team>/` (incident and bug records, read by the team's members), `a2a/` (router tasks) | user_agent_mcp, event_agent_mcp, code_workspace, a2a_router |
+| Events bucket `<project>-<prefix>-events` | `events/`: deliveries, claims, jobs, run records, runs in progress, A2A tasks | event_gateway (service and event runner) |
 | Knowledge bucket `<project>-<prefix>-knowledge` | Published knowledge stores `stores/<id>/` (the newest three), `current.json` (the one Knowledge Search serves) | knowledge_ingest (job) |
 | Secret Manager `<prefix>-*` | Encryption key, OAuth client, webhook secrets, machine users' tokens | People, by hand |
 | Agent Runtime sessions | Chats (user_agent) and runs (ci_workflow_agent, operations_agent) | The engines |
 | Team control repository | `features/<control-id>/` feature, design, plans, `links.yaml`; `records/`; `incidents/` and `bugs/` (confirmed records) | user_agent_mcp (as the user), event_agent_mcp (machine user) |
 
-`artifacts/`, `events/` and `a2a/` are deleted after `artifact_retention_days` (7), and team artifacts after
-`team_artifact_retention_days` (30). Each MCP server reaches only its own prefixes through IAM conditions.
+`artifacts/`, `a2a/` and the events bucket are deleted after `artifact_retention_days` (7), and team artifacts after
+`team_artifact_retention_days` (30). Each MCP server reaches only its own prefixes through IAM conditions; the event
+gateway alone writes its bucket, and the live tasks read `events/runs/` there.
 
 ## Observability
 

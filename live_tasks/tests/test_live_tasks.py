@@ -144,7 +144,8 @@ def night(*tasks, seed=None, user_agent=None):
         engines={"ci_workflow_agent": engine, "operations_agent": engine},
         gateway=FakeGateway(engine),
         github=FakeGitHub(),
-        bucket=FakeBucket(),
+        bucket=None,  # results are written by __main__; the night reads run records from events only
+        events=FakeBucket(),
         cloud_run=None,
         jira=FakeJira(),
     )

@@ -114,6 +114,7 @@ async def run(argv: list[str]) -> int:
             ),
             github=GitHub(http, need("LIVE_GITHUB_TOKEN")),
             bucket=Bucket(http, need("ARTIFACT_BUCKET"), tokens.access),
+            events=Bucket(http, need("EVENTS_BUCKET"), tokens.access),
             cloud_run=CloudRun(http, tokens.access),
             jira=jira,
             hit=hit if target_url else None,

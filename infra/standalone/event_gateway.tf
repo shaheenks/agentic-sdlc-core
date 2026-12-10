@@ -17,7 +17,7 @@ locals {
     SDLC_ENV      = var.env
     CONFIG_SOURCE = local.config_source
     PUBLIC_URL    = local.event_gateway_url
-    EVENTS_BUCKET = google_storage_bucket.artifacts.name
+    EVENTS_BUCKET = google_storage_bucket.events.name
     RUNNER_JOB    = local.event_runner_job
     AGENT_URL     = "${local.agent_api}/${local.ci_workflow_agent_name}"
     # One engine per agent (DEC-0030); AGENT_URL stays ci_workflow_agent's.
@@ -40,19 +40,11 @@ resource "google_storage_bucket_iam_member" "event_gateway_config" {
   member = "serviceAccount:${local.sa["event_gateway"]}"
 }
 
-# Deliveries and runs under events/ of the artifact bucket.
+# Deliveries and runs in the event gateway's own bucket: the whole bucket, which it lists for the runs in progress.
 resource "google_storage_bucket_iam_member" "event_gateway_events" {
-  bucket = google_storage_bucket.artifacts.name
+  bucket = google_storage_bucket.events.name
   role   = "roles/storage.objectUser"
   member = "serviceAccount:${local.sa["event_gateway"]}"
-  condition {
-    title       = "event-gateway-events"
-    description = "Only the objects under events/"
-    expression = join(" || ", [
-      "resource.type == \"storage.googleapis.com/Bucket\"", # listing the runs in progress (DEC-0019)
-      "resource.name.startsWith(\"${local.artifact_objects}/events/\")",
-    ])
-  }
 }
 
 # The gateway starts executions of the event runner, which runs as the gateway's own account.

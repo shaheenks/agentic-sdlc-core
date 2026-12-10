@@ -52,19 +52,12 @@ resource "google_storage_bucket_iam_member" "event_gateway_config" {
   member = "serviceAccount:${google_service_account.component["event_gateway"].email}"
 }
 
-# Deliveries and runs under events/ of the artifact bucket (create-if-absent objects), deleted after 7 days.
+# Deliveries and runs in the event gateway's own bucket (create-if-absent objects), deleted after 7 days. The
+# whole bucket: it lists the runs in progress (DEC-0019), and nothing else is kept there.
 resource "google_storage_bucket_iam_member" "event_gateway_events" {
-  bucket = google_storage_bucket.artifacts.name
+  bucket = google_storage_bucket.events.name
   role   = "roles/storage.objectUser"
   member = "serviceAccount:${google_service_account.component["event_gateway"].email}"
-  condition {
-    title       = "event-gateway-events"
-    description = "Only the objects under events/"
-    expression = join(" || ", [
-      "resource.type == \"storage.googleapis.com/Bucket\"", # listing the runs in progress (DEC-0019)
-      "resource.name.startsWith(\"${local.artifact_objects}/events/\")",
-    ])
-  }
 }
 
 # The gateway starts executions of the event runner, which runs as the gateway's own account (DEC-0019).
@@ -353,7 +346,7 @@ resource "google_cloud_run_v2_service" "event_gateway" {
       }
       env {
         name  = "EVENTS_BUCKET"
-        value = google_storage_bucket.artifacts.name
+        value = google_storage_bucket.events.name
       }
       env {
         name  = "RUNNER_JOB"
@@ -458,7 +451,7 @@ resource "google_cloud_run_v2_job" "event_runner" {
         }
         env {
           name  = "EVENTS_BUCKET"
-          value = google_storage_bucket.artifacts.name
+          value = google_storage_bucket.events.name
         }
         env {
           name  = "RUNNER_JOB"

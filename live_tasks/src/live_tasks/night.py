@@ -37,7 +37,8 @@ class Clients:
     engines: dict[str, Engine]  # by agent: ci_workflow_agent, operations_agent
     gateway: Gateway
     github: GitHub
-    bucket: Bucket
+    bucket: Bucket  # the artifact bucket: results under evaluations/live/
+    events: Bucket  # the event gateway's bucket: run records under events/runs/
     cloud_run: CloudRun
     jira: Jira | None = None
     hit: Callable[[str], Awaitable[int]] | None = None  # GET <target><path> with the job's ID token -> status
@@ -66,7 +67,7 @@ class TaskResult:
 
 
 def record_of(run_id: str) -> str:
-    """The event runner's record of a run (event_gateway.runs.record_of), under events/ of the artifact bucket."""
+    """The event runner's record of a run (event_gateway.runs.record_of), in the event gateway's bucket."""
     return "events/runs/" + re.sub(r"[^A-Za-z0-9_-]", "-", f"{run_id}-run")[:400] + ".json"
 
 
@@ -275,7 +276,7 @@ class Night:
                 if state.get("sdlc_team") != self.team or state.get("sdlc_subscription") != sub or not match(subject):
                     continue
                 run_id = str(state.get("sdlc_run_id") or "")
-                record = await self.c.bucket.read(record_of(run_id)) if run_id else None
+                record = await self.c.events.read(record_of(run_id)) if run_id else None
                 if record and record.get("status") not in (None, "running"):
                     events = await engine.events(session["name"])
                     outcome = {"record": record, "output": record.get("result") or {}, "answer": answer_of(events)}

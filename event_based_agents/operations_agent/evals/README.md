@@ -52,10 +52,10 @@ with it: a workflow change that makes a tape stale fails there first.
 
 ## Add or refresh a case
 
-From a run of the development project (its job file under `events/jobs/` in the artifact bucket):
+From a run of the development project (its job file under `events/jobs/` in the events bucket):
 
 ```sh
-gcloud storage cp gs://<artifact bucket>/events/jobs/<run>-task.json .evals/jobs/
+gcloud storage cp gs://<events bucket>/events/jobs/<run>-task.json .evals/jobs/
 uv run python tools/record_ops_case.py .evals/jobs/<run>-task.json --id <case-id> --project <project>
 ```
 

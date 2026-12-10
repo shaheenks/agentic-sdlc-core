@@ -147,8 +147,8 @@ resource "google_storage_bucket" "config" {
   depends_on = [google_project_service.apis]
 }
 
-# Artifacts (FR-ART-003, DEC-0006): users' artifacts and encrypted connection secrets, the system's runs, the event
-# gateway's deliveries and the A2A router's tasks. Each component reaches only its own prefixes (IAM conditions in
+# Artifacts (FR-ART-003, DEC-0006): users' artifacts and encrypted connection secrets, the system's runs and the A2A
+# router's tasks. Each component reaches only its own prefixes (IAM conditions in
 # its own file).
 resource "google_storage_bucket" "artifacts" {
   name                        = "${var.project_id}-${local.prefix}-artifacts"
@@ -159,7 +159,7 @@ resource "google_storage_bucket" "artifacts" {
   lifecycle_rule {
     condition {
       age            = var.artifact_retention_days
-      matches_prefix = ["artifacts/users/", "artifacts/system/", "events/", "a2a/"]
+      matches_prefix = ["artifacts/users/", "artifacts/system/", "a2a/"]
     }
     action {
       type = "Delete"
@@ -169,6 +169,26 @@ resource "google_storage_bucket" "artifacts" {
     condition {
       age            = var.team_artifact_retention_days
       matches_prefix = ["artifacts/teams/"] # team artifacts, each version (DEC-0030)
+    }
+    action {
+      type = "Delete"
+    }
+  }
+  depends_on = [google_project_service.apis]
+}
+
+# The event gateway's bucket: deliveries, claims, jobs, run records, runs in progress and A2A tasks, under events/
+# (the same names as before they moved out of the artifact bucket), deleted after 7 days. The gateway and its event
+# runner are its only writers.
+resource "google_storage_bucket" "events" {
+  name                        = "${var.project_id}-${local.prefix}-events"
+  location                    = var.region
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+
+  lifecycle_rule {
+    condition {
+      age = var.artifact_retention_days
     }
     action {
       type = "Delete"

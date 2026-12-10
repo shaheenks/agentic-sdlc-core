@@ -28,6 +28,7 @@ flowchart TB
     subgraph Store["Storage"]
       B1[(config bucket)]
       B2[(artifacts bucket)]
+      B4[(events bucket)]
       B3[(knowledge bucket)]
       AR[(Artifact Registry sdlc-dev)]
       SM[(Secret Manager sdlc-dev-*)]
@@ -42,7 +43,7 @@ flowchart TB
 |---|---|
 | `main.tf` | APIs, one service account per component |
 | `iam.tf` | Project roles (Vertex AI, Agent Runtime, telemetry) |
-| `storage.tf` | Configuration and artifact buckets; per-prefix access of each MCP server |
+| `storage.tf` | Configuration, artifact and events buckets; per-prefix access of each MCP server |
 | `secrets.tf` | Secret containers and who reads each (values are added by hand) |
 | `registry.tf` | Artifact Registry repository |
 | `network.tf` | VPC, subnet, router and NAT (Direct VPC egress) |

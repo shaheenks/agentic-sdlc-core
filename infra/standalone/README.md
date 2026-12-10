@@ -11,7 +11,7 @@ own variable and applies.
 
 | File | Resources |
 |---|---|
-| `shared.tf` | APIs, one service account per component, telemetry roles, Artifact Registry, VPC with Cloud NAT, the configuration, artifact and knowledge buckets, Secret Manager secrets and their readers |
+| `shared.tf` | APIs, one service account per component, telemetry roles, Artifact Registry, VPC with Cloud NAT, the configuration, artifact, events and knowledge buckets, Secret Manager secrets and their readers |
 | `user_agent_mcp.tf` | user_agent_mcp (Cloud Run) and its bucket access and invokers |
 | `event_agent_mcp.tf` | event_agent_mcp (Cloud Run), with the system's and the teams' artifacts |
 | `knowledge_search.tf` | Knowledge Search (Cloud Run, internal) |

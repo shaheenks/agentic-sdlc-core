@@ -50,7 +50,7 @@ for operations_agent (see [`.github/workflows/evals.yml`](../../../.github/workf
 
 ## Add or refresh a case
 
-From a run's session on the event agents' engine (the run record `events/runs/<run>-run.json` in the artifact bucket
+From a run's session on the event agents' engine (the run record `events/runs/<run>-run.json` in the events bucket
 names it; sessions outlive the bucket's 7 days):
 
 ```sh

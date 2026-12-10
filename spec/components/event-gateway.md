@@ -112,3 +112,7 @@ notes on a tag, triage a new defect. This component turns schedules and events i
 - [DEC-0032](../decisions/DEC-0032.md): a simulated event comes from any surface that `surfaces.yaml` marks
   `simulates` (sdlc_ui, and `live_tasks`, the nightly [live tasks](live-tasks.md)), never from a system one; the rest
   of the checks are unchanged.
+- Its own bucket (2026-12-10, at the user's request): deliveries, claims, jobs, run records, runs in progress and A2A
+  tasks live in `<project>-<prefix>-events` (`EVENTS_BUCKET`), no longer under `events/` of the artifact bucket.
+  The object names keep their `events/` prefix; the bucket deletes them after 7 days. The gateway and its event
+  runner are its only writers; the live tasks read `events/runs/` there.

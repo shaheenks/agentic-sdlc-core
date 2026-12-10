@@ -53,7 +53,7 @@ Common to every Python service:
 | `AGENT_URLS` | `AGENT_URLS` or `AGENT_URL` | each event agent's engine URL | `ci_workflow_agent=<URL>,operations_agent=<URL>` (DEC-0030) |
 | `AGENT_URL` | - | ci_workflow_agent's engine URL, when `AGENT_URLS` does not name it | `https://<region>-aiplatform.googleapis.com/v1/<engine>` |
 | `AGENT_AUTH` | `google` | `google` | `none` only locally |
-| `EVENTS_BUCKET` | required on GCP | artifact bucket | Where `events/` lives |
+| `EVENTS_BUCKET` | required on GCP | events bucket | Where `events/` lives |
 | `EVENTS_DIR` | - | - | A folder instead of `EVENTS_BUCKET`, local only |
 | `TASKS_MODE` | `job` | `job` | `job` (an event runner execution per run) or `inline` (local only) |
 | `RUNNER_JOB` | required in `job` mode | `projects/<p>/locations/<r>/jobs/sdlc-dev-event-runner` | The event runner job |
@@ -164,7 +164,8 @@ The same image is the target service with `LIVE_TASKS_COMMAND=serve-target` (and
 | `GOOGLE_CLOUD_PROJECT`, `REGION` | required, `europe-west3` | Project and region |
 | `USER_AGENT_ENGINE`, `EVENT_AGENT_ENGINE`, `OPERATIONS_AGENT_ENGINE` | required | Agent Runtime resources |
 | `EVENT_GATEWAY_URL` | required | `/simulate`, as the `live_tasks` surface |
-| `ARTIFACT_BUCKET` | required | Run records (`events/runs/`) and results (`evaluations/live/`) |
+| `ARTIFACT_BUCKET` | required | Results (`evaluations/live/`) |
+| `EVENTS_BUCKET` | required | The event runner's run records (`events/runs/`) |
 | `TARGET_URL` | - | The target service; without it, the alert triage task cannot run |
 | `LIVE_USER_ID`, `LIVE_USER_EMAIL` | required | The test user |
 | `LIVE_GITHUB_TOKEN` | required (secret `live-tasks-github`) | A token limited to the two test repositories |
@@ -194,7 +195,7 @@ The same image is the target service with `LIVE_TASKS_COMMAND=serve-target` (and
 | Variable | Meaning |
 |---|---|
 | `project_id`, `env`, `region` | Project, environment name (`dev`), region (`europe-west3`) |
-| `artifact_retention_days`, `subnet_cidr` | Lifecycle of `artifacts/`, `events/`, `a2a/` (7 days); the platform subnet |
+| `artifact_retention_days`, `subnet_cidr` | Lifecycle of `artifacts/`, `a2a/` and the events bucket (7 days); the platform subnet |
 | `user_agent_mcp_image`, `user_agent_mcp_ingress` | Image; ingress (all until sdlc_ui is the only caller) |
 | `sdlc_ui_image`, `sdlc_ui_url`, `sdlc_ui_users`, `sdlc_ui_testers` | sdlc_ui; who passes IAP; who may impersonate it for testing |
 | `iap_oauth_client_id` | IAP's own OAuth client (its secret: Secret Manager `iap-oauth-client-secret`) |

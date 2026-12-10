@@ -22,7 +22,7 @@ variable "team_artifact_retention_days" {
 }
 
 variable "artifact_retention_days" {
-  description = "Days after which a user's and the system's artifacts (artifacts/users/, artifacts/system/) are deleted (FR-ART-003)."
+  description = "Days after which a user's and the system's artifacts (artifacts/users/, artifacts/system/), the A2A router's tasks and the events bucket's objects are deleted (FR-ART-003)."
   type        = number
   default     = 7
 }

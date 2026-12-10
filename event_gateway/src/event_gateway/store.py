@@ -1,6 +1,7 @@
-"""Deliveries and runs, under `events/` of a bucket (DEC-0003): one object per delivery, created only if absent, so a
-redelivered event starts at most one run (FR-TRIG-001); and one object per run with its session, so a retried task
-continues the same run. Deleted after 7 days by the bucket's lifecycle. The store itself is sdlc_service.objects."""
+"""Deliveries and runs, under `events/` of the gateway's own bucket (DEC-0003): one object per delivery, created
+only if absent, so a redelivered event starts at most one run (FR-TRIG-001); and one object per run with its
+session, so a retried task continues the same run. Deleted after 7 days by the bucket's lifecycle. The store itself
+is sdlc_service.objects."""
 
 from pathlib import Path
 

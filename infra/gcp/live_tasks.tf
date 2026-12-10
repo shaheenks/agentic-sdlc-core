@@ -6,7 +6,8 @@
 #   a trust kept to development and recorded in DEC-0032), and reads the event engines' sessions of the system user;
 # - calls the judge model (aiplatform.user);
 # - sends simulated events to the event gateway, which knows it as the `live_tasks` caller (identity.yaml);
-# - reads the event runner's records under events/runs/ and creates results under evaluations/live/;
+# - reads the event runner's records under events/runs/ of the event gateway's bucket and creates results under
+#   evaluations/live/ of the artifact bucket;
 # - deploys a new revision of the target service and invokes it, and nothing else on Cloud Run;
 # - reads two secrets: a GitHub token limited to the two test repositories and a Jira token of the test project.
 # Created once var.live_tasks_image is set; the schedule once var.live_tasks_schedule is too.
@@ -29,13 +30,13 @@ resource "google_project_iam_member" "live_tasks" {
 
 resource "google_storage_bucket_iam_member" "live_tasks_runs" {
   count  = local.live_on ? 1 : 0
-  bucket = google_storage_bucket.artifacts.name
+  bucket = google_storage_bucket.events.name
   role   = "roles/storage.objectViewer"
   member = "serviceAccount:${local.live_sa}"
   condition {
     title       = "live-tasks-runs"
     description = "Only the event runner's records under ${local.live_runs_prefix}"
-    expression  = "resource.name.startsWith(\"${local.artifact_objects}/${local.live_runs_prefix}\")"
+    expression  = "resource.name.startsWith(\"${local.events_objects}/${local.live_runs_prefix}\")"
   }
 }
 
@@ -130,6 +131,7 @@ resource "google_cloud_run_v2_job" "live_tasks" {
             OPERATIONS_AGENT_ENGINE = var.operations_agent_engine
             EVENT_GATEWAY_URL       = local.event_gateway_url
             ARTIFACT_BUCKET         = google_storage_bucket.artifacts.name
+            EVENTS_BUCKET           = google_storage_bucket.events.name
             TARGET_URL              = google_cloud_run_v2_service.live_target[0].uri
             LIVE_USER_ID            = var.live_user_id
             LIVE_USER_EMAIL         = var.live_user_email

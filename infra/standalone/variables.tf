@@ -39,7 +39,7 @@ variable "team_artifact_retention_days" {
 }
 
 variable "artifact_retention_days" {
-  description = "Days after which objects under artifacts/users/, artifacts/system/, events/ and a2a/ are deleted (FR-ART-003)."
+  description = "Days after which objects under artifacts/users/, artifacts/system/ and a2a/, and in the events bucket, are deleted (FR-ART-003)."
   type        = number
   default     = 7
 }

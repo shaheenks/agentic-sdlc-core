@@ -1,6 +1,6 @@
 """Records an operations_agent eval case from a real run (DEC-0031).
 
-    gcloud storage cp gs://<artifact bucket>/events/jobs/<run>-task.json .evals/jobs/
+    gcloud storage cp gs://<events bucket>/events/jobs/<run>-task.json .evals/jobs/
     uv run python tools/record_ops_case.py .evals/jobs/<run>-task.json --id a2a-router-rollout-failed --project <p>
 
 It replays the run as it happened: the event runner's job file gives the workflow, team, inputs and event; the

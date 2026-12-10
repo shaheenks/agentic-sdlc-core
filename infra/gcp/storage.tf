@@ -29,7 +29,7 @@ resource "google_storage_bucket" "artifacts" {
   lifecycle_rule {
     condition {
       age = var.artifact_retention_days
-      # events/: the event gateway (DEC-0015); a2a/: the A2A router (DEC-0017)
+      # a2a/: the A2A router (DEC-0017); events/: only what the event gateway wrote before it had its own bucket
       matches_prefix = ["artifacts/users/", "artifacts/system/", "events/", "a2a/"]
     }
     action {
@@ -57,10 +57,31 @@ resource "google_storage_bucket" "artifacts" {
   depends_on = [google_project_service.apis]
 }
 
+# The event gateway's bucket: deliveries, claims, jobs, run records, runs in progress and A2A tasks, under events/
+# (the same names as before they moved out of the artifact bucket), deleted after 7 days. The gateway and its event
+# runner are its only writers.
+resource "google_storage_bucket" "events" {
+  name                        = "${var.project_id}-${local.prefix}-events"
+  location                    = var.region
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+
+  lifecycle_rule {
+    condition {
+      age = var.artifact_retention_days
+    }
+    action {
+      type = "Delete"
+    }
+  }
+  depends_on = [google_project_service.apis]
+}
+
 locals {
   artifact_objects = "projects/_/buckets/${google_storage_bucket.artifacts.name}/objects"
   # Cloud Storage FUSE lists a mounted prefix as a folder (only-dir mounts), checked against this name.
   artifact_folders = "projects/_/buckets/${google_storage_bucket.artifacts.name}/folders"
+  events_objects   = "projects/_/buckets/${google_storage_bucket.events.name}/objects"
   store_prefixes = {
     user_agent_mcp  = ["artifacts/users/", "secrets/users/"]
     event_agent_mcp = ["artifacts/system/", "artifacts/teams/"] # team artifacts: incident and bug records (DEC-0030)

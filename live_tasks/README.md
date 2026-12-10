@@ -41,7 +41,8 @@ night's implementation pull request; those runs are not checked.
 | `GOOGLE_CLOUD_PROJECT`, `REGION` | The project and region (default `europe-west3`) |
 | `USER_AGENT_ENGINE`, `EVENT_AGENT_ENGINE`, `OPERATIONS_AGENT_ENGINE` | Agent Runtime resources (`projects/.../reasoningEngines/<id>`) |
 | `EVENT_GATEWAY_URL` | The event gateway; the job's ID token is minted for it |
-| `ARTIFACT_BUCKET` | Run records under `events/runs/`, results under `evaluations/live/` |
+| `ARTIFACT_BUCKET` | Results under `evaluations/live/` |
+| `EVENTS_BUCKET` | The event runner's run records under `events/runs/` (the event gateway's bucket) |
 | `TARGET_URL` | The target service; the job's ID token is minted for it |
 | `LIVE_USER_ID`, `LIVE_USER_EMAIL` | The test user (its Google account ID and email) |
 | `LIVE_GITHUB_TOKEN` | A fine-grained token limited to the two test repositories (contents and pull requests: write) |

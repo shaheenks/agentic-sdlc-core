@@ -26,7 +26,7 @@ flowchart LR
   RS -- "Agent Runtime API" --> CI[ci_workflow_agent engine]
   RS -- "Agent Runtime API" --> OPS[operations_agent engine]
   FO -- "jobs:run" --> J
-  Q & RS & FO -.-> EV[(Artifact bucket events/<br/>deliveries, claims, jobs,<br/>runs, active, a2a)]
+  Q & RS & FO -.-> EV[(Events bucket events/<br/>deliveries, claims, jobs,<br/>runs, active, a2a)]
   CFG[(Active bundle)] -.-> TR
 ```
 
@@ -80,7 +80,7 @@ with its metadata; payloads and secrets never are.
 | `AGENT_URLS` | `AGENT_URLS` or `AGENT_URL` | Each event agent's engine: `ci_workflow_agent=<URL>,operations_agent=<URL>`, a URL being `https://<region>-aiplatform.googleapis.com/v1/projects/<p>/locations/<r>/reasoningEngines/<id>`; a run of an agent without one is skipped |
 | `AGENT_URL` | - | ci_workflow_agent's engine, when `AGENT_URLS` does not name it (the one engine before DEC-0030) |
 | `AGENT_AUTH` | `google` | `google`, or `none` locally |
-| `EVENTS_BUCKET` | required | Bucket for `events/`; `EVENTS_DIR`, a folder, locally only |
+| `EVENTS_BUCKET` | required | The gateway's own bucket (`<project>-<prefix>-events`), objects under `events/`; `EVENTS_DIR`, a folder, locally only |
 | `TASKS_MODE` | `job` | `job` (an execution of `RUNNER_JOB` per run) or `inline` (in process, locally only) |
 | `RUNNER_JOB` | required in `job` mode | `projects/<p>/locations/<r>/jobs/<prefix>-event-runner` |
 | `MAX_RUNS_PER_TEAM` | `5` | Runs of one team in progress at once |
@@ -112,7 +112,7 @@ TASKS_MODE=inline AGENT_URL=<an event agents engine URL> uv run sdlc-event-gatew
 ## Deploy to Google Cloud
 
 Terraform: [infra/gcp/events.tf](../infra/gcp/events.tf). The service and the job run as `sdlc-dev-event-gateway`,
-which may start the job with overrides (on that job only), read `events/` and the configuration, and use the event
+which may start the job with overrides (on that job only), read and write its own events bucket, read the configuration, and use the event
 agents' engine. The service is public: webhooks carry no Google identity, and every other endpoint needs a declared
 caller's ID token.
 
@@ -129,8 +129,8 @@ The webhook URL is `terraform output -raw event_gateway_webhook_url`; set the sa
 
 ```sh
 gcloud run jobs executions list --job sdlc-dev-event-runner --region europe-west3 --limit 10
-gcloud storage ls gs://<artifact bucket>/events/active/ --recursive      # runs in progress
-gcloud storage cat gs://<artifact bucket>/events/runs/<run>.json         # a run's record and result
+gcloud storage ls gs://<events bucket>/events/active/ --recursive        # runs in progress
+gcloud storage cat gs://<events bucket>/events/runs/<run>.json           # a run's record and result
 gcloud logging read 'resource.labels.service_name="event-gateway" AND jsonPayload.log_type="sdlc_audit"'
 ```
 

@@ -59,7 +59,7 @@ terraform plan -var-file=dev.tfvars -out=dev.tfplan
 terraform apply dev.tfplan
 ```
 
-With no images set, this creates the APIs, one service account per component, the configuration, artifact and
+With no images set, this creates the APIs, one service account per component, the configuration, artifact, events and
 knowledge buckets, the Secret Manager secret containers, the Artifact Registry repository, the network and NAT.
 Each service and job appears once its image variable is set. `terraform output` lists what later steps need
 (`service_accounts`, `config_bucket`, `image_repository`, URLs).

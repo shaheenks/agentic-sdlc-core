@@ -7,7 +7,8 @@
   merges in place of the test team's person, and the cleanup.
 - `Jira`: resolving the night's tasks in the test project.
 - `CloudRun`: a new revision of the target service.
-- `Bucket`: the event runner's run records (`events/runs/`) and the results (`evaluations/live/`, create-only).
+- `Bucket`: the event runner's run records (`events/runs/` of the event gateway's bucket) and the results
+  (`evaluations/live/` of the artifact bucket, create-only).
 """
 
 import asyncio

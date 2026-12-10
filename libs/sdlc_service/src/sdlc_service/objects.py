@@ -1,5 +1,6 @@
-"""Small JSON records in the artifact bucket, under one prefix per component (DEC-0003): the event gateway's
-deliveries and runs under `events/`, the A2A router's tasks and conversations under `a2a/`. A folder stands in for
+"""Small JSON records in a bucket, under one prefix per component (DEC-0003): the event gateway's deliveries and
+runs under `events/` of its own bucket, the A2A router's tasks and conversations under `a2a/` of the artifact
+bucket. A folder stands in for
 the bucket in the local environment and in tests. The bucket's lifecycle deletes them."""
 
 import asyncio

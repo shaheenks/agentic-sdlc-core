@@ -24,7 +24,8 @@ identity of services and data location are decided once.
 - Region: every regional resource in europe-west3; production zone-redundant across europe-west3 zones.
 - Identity-Aware Proxy on sdlc_ui, the OAuth clients of [DEC-0001](../decisions/DEC-0001.md), and the system identity's service account.
 - Buckets: configuration (versioned), artifacts (7-day lifecycle on `artifacts/`, users' encrypted connection
-  secrets under `secrets/users/`, IAM conditions per MCP server), trigger deduplication; Secret Manager regional
+  secrets under `secrets/users/`, IAM conditions per MCP server), events (the event gateway's deliveries and runs,
+  7-day lifecycle); Secret Manager regional
   secrets for every other secret and the encryption key, wired to services as environment variables; audit records in the standard Cloud Logging bucket (30-day retention).
 - Artifact Registry for images; the Terraform that defines all of the above, in folder `infra/`.
 

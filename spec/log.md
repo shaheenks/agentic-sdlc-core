@@ -1,5 +1,6 @@
 ## 2026-12-10
 
+* **Changed**: [Event Gateway](components/event-gateway.md), [GCP Foundation](components/gcp-foundation.md) and [DEC-0015](decisions/DEC-0015.md) (amended): the event gateway's deliveries, claims, jobs, run records, runs in progress and A2A tasks move to its own bucket `<project>-<prefix>-events`, same object names, 7-day lifecycle; the live tasks read run records there.
 * **Changed**: [Event Gateway](components/event-gateway.md): its responsibility and interface name the surfaces that
   simulate (sdlc_ui, the live tasks) instead of sdlc_ui alone.
 * **Added**: [Live tasks](components/live-tasks.md) (phase 7 milestone 4, [DEC-0032](decisions/DEC-0032.md)): a nightly
