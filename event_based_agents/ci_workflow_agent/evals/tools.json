@@ -1,0 +1,141 @@
+[
+ {
+  "name": "control_read_file",
+  "description": "Read one file of the feature's folder on its branch, such as design.md or plan-<repo>.md.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "control_id": {
+     "type": "string",
+     "pattern": "^F-[0-9]{8}-[a-z0-9][a-z0-9-]{0,39}$",
+     "description": "The feature's control ID."
+    },
+    "file": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_.-]{1,100}\\.(md|yaml)$"
+    }
+   },
+   "required": [
+    "control_id",
+    "file"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "repo_list",
+  "description": "List a folder of one of the team's repositories.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "One of the team's repositories."
+    },
+    "path": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "ref": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Branch or commit; default the main one."
+    }
+   },
+   "required": [
+    "repo"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "repo_read_file",
+  "description": "Read a file of one of the team's repositories.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "One of the team's repositories."
+    },
+    "path": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "ref": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "Branch or commit; default the main one."
+    }
+   },
+   "required": [
+    "repo",
+    "path"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "workspace_run",
+  "description": "Apply whole-file changes to the implementation branch, run the repository's setup, build and tests in the Code Workspace and push the branch. Never include a lockfile the repository's lock step writes: it is regenerated when a manifest changes. Only for an approved plan; limited per run.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "control_id": {
+     "type": "string",
+     "pattern": "^F-[0-9]{8}-[a-z0-9][a-z0-9-]{0,39}$",
+     "description": "The feature's control ID."
+    },
+    "repo": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "description": "One of the team's repositories."
+    },
+    "changes": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 200,
+     "items": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+       },
+       "content": {
+        "type": "string",
+        "maxLength": 500000
+       },
+       "delete": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "message": {
+     "type": "string",
+     "maxLength": 500
+    }
+   },
+   "required": [
+    "control_id",
+    "repo",
+    "changes"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

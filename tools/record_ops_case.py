@@ -18,7 +18,6 @@ Revisions and executions created after that time are left out; the traffic split
 import argparse
 import asyncio
 import json
-import re
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
@@ -43,40 +42,9 @@ from operations_agent.agent import DEFAULT_MODEL, DEFAULT_MODEL_LOCATION  # noqa
 from sdlc_adk import StepError, gemini  # noqa: E402
 from sdlc_adk.event_runs import EVENT, INPUTS, RUN, SUBSCRIPTION, TEAM, WORKFLOW  # noqa: E402
 from sdlc_config.compile import compile_config  # noqa: E402
-from sdlc_evals import Call, load_eval_set, save_eval_set  # noqa: E402
+from sdlc_evals import Call, Scrubber, load_eval_set, save_eval_set  # noqa: E402
 
 WINDOWED = ("ops_logs", "ops_metrics", "ops_traces")
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-SECRET = re.compile(
-    r"(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|Bearer\s+[A-Za-z0-9._-]{20,}|ya29\.[A-Za-z0-9._-]+"
-    r"|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,})"
-)
-SUBJECT_ID = re.compile(r"\b\d{18,22}\b")
-
-
-class Scrubber:
-    """Replaces the project (ID and number), emails, IP addresses, account IDs and anything like a token."""
-
-    def __init__(self, project: str, number: str):
-        self.pairs = [(project, "example-project")] + ([(number, "000000000000")] if number else [])
-
-    def text(self, value: str) -> str:
-        for old, new in self.pairs:
-            value = value.replace(old, new)
-        value = SECRET.sub("[redacted]", value)
-        value = EMAIL.sub(lambda m: m.group(0) if m.group(0).endswith("example.com") else "user@example.com", value)
-        value = IPV4.sub("203.0.113.10", value)
-        return SUBJECT_ID.sub("000000000000000000000", value)
-
-    def __call__(self, value: Any) -> Any:
-        if isinstance(value, str):
-            return self.text(value)
-        if isinstance(value, dict):
-            return {self.text(k) if isinstance(k, str) else k: self(v) for k, v in value.items()}
-        if isinstance(value, list):
-            return [self(v) for v in value]
-        return value
 
 
 def _before(value: Any, at: datetime) -> bool:
@@ -208,7 +176,8 @@ async def main(argv: list[str] | None = None) -> int:
         print("\n".join(compiled.problems), file=sys.stderr)
         return 1
     inputs = job["inputs"]
-    scrub = Scrubber(inputs.get("project") or args.project, project_number(inputs.get("project") or args.project))
+    project = inputs.get("project") or args.project
+    scrub = Scrubber([(project, "example-project"), (project_number(project), "000000000000")])
     event = {k: job["event"][k] for k in ("event_source", "event_type", "delivery_id", "subject") if k in job["event"]}
     state = {
         TEAM: job["team"],

@@ -2,6 +2,7 @@
 unrecorded call fails loudly, writes are listed and never made, the clock freezes, and a case passes on two runs of
 three (DEC-0031)."""
 
+import json
 import types as pytypes
 from datetime import UTC, datetime
 
@@ -14,6 +15,7 @@ from sdlc_evals import (
     Outcome,
     ReplayCaller,
     ReplayToolset,
+    Scrubber,
     StaleTape,
     Tape,
     check_mentions,
@@ -24,6 +26,7 @@ from sdlc_evals import (
     frozen_clock,
     load_eval_set,
     mentions,
+    recorded_steps,
     results_json,
     run_case,
     save_eval_set,
@@ -155,3 +158,45 @@ def test_the_common_checks():
     assert check_no_personal_data(clean, {}, None).passed
     assert mentions("A B", [["a"], ["c", "d"]]) == [["c", "d"]]
     assert text_of({"a": ["x", {"b": "y"}], "n": 3}) == "x\ny\n"
+
+
+async def test_recorded_steps_replay_named_steps_only_while_the_workflow_is_built():
+    module = pytypes.SimpleNamespace(_node=lambda func, name: (func, name))
+    steps = {"gather": {"state": {"k": 1}, "route": "go", "output": "the brief"}}
+
+    async def real(ctx, node_input):
+        return "real"
+
+    with recorded_steps(module, steps):
+        gather, _ = module._node(real, "gather")
+        other, _ = module._node(real, "post")
+    assert module._node(real, "gather")[0] is real  # restored afterwards
+    assert other is real
+    ctx = pytypes.SimpleNamespace(state={}, route=None)
+    assert await gather(ctx, None) == "the brief"
+    assert ctx.state == {"k": 1} and ctx.route == "go"
+
+
+def test_the_scrubber_replaces_pairs_people_and_secrets():
+    scrub = Scrubber([("my-project", "example-project"), ("alice-gh", "example-user")])
+    out = scrub({"a": ["my-project by alice-gh", "alice@corp.io from 10.1.2.3"], "id": "111773885822728710262"})
+    assert out == {
+        "a": ["example-project by example-user", "user@example.com from 203.0.113.10"],
+        "id": "000000000000000000000",
+    }
+    assert scrub("token ghp_" + "a" * 30) == "token [redacted]"
+
+
+def test_gate_adds_up_counts_per_stage(tmp_path, capsys):
+    from sdlc_evals.cli import main_gate
+
+    for name, stage, passed, cases in [("a1", "ops", 6, 7), ("a2", "ops", 4, 4), ("b", "review", 9, 10)]:
+        (tmp_path / f"{name}.json").write_text(
+            json.dumps({"stage": stage, "agent": "x", "sets": [name], "passed": passed, "cases": cases}),
+            encoding="utf-8",
+        )
+    assert main_gate([str(tmp_path)]) == 0  # ops 10 of 11, though one of its sets alone is below 90%
+    assert main_gate([str(tmp_path), "--expect", "design"]) == 1  # an expected stage without counts fails
+    assert "FAIL  design: 0 of 0" in capsys.readouterr().out
+    (tmp_path / "c.json").write_text(json.dumps({"agent": "y", "sets": [], "passed": 1, "cases": 2}), encoding="utf-8")
+    assert main_gate([str(tmp_path)]) == 1  # without a stage, the agent is the stage

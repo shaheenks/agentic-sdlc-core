@@ -62,6 +62,9 @@ Which events start which workflow, and what each may write: `config/subscription
 cd event_based_agents/ci_workflow_agent && uv run pytest   # every workflow with a scripted model and a faked MCP server
 ```
 
+Recorded cases from real runs, replayed with the real models ([DEC-0031](../../spec/decisions/DEC-0031.md)):
+[evals/](evals/README.md).
+
 ## Run locally
 
 There is no local runtime: the event gateway starts runs on Agent Runtime. The tests run each workflow end to end in

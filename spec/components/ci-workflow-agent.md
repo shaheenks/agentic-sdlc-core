@@ -103,3 +103,11 @@ Picks up the work once a person merges a feature's pull request into main: imple
 - A Dockerfile in the same form as the other components, shipping the skills, so
   [Build Packaging](build-packaging.md) packages it ([DEC-0025](../decisions/DEC-0025.md)). Its image
   runs `main()`, which only logs that the agent runs on Agent Runtime.
+- Phase 7 milestone 3 ([DEC-0031](../decisions/DEC-0031.md)): recorded cases in `evals/`, one ADK eval set per
+  workflow (implement, security_review, quality_review), from the development engine's sessions of the starred-tasks
+  feature: its first implementation and three revisions, and the reviews of the same pull requests, a seeded
+  vulnerability among them. The first step gives its recorded output and state, since a session keeps what a step
+  handed on but not the calls it made; the implementer and the reviewers run with the real models, their tool calls
+  (`workspace_run` included) answered from the recording, and the posting steps' writes are listed, never made.
+  Checks: the skill's JSON, the result's status, a review's most severe finding, located findings, a build behind a
+  ready implementation, the expected writes, mentions, no personal data and a rubric.

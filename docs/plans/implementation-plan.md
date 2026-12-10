@@ -542,6 +542,21 @@ Accepted in [DEC-0031](../../spec/decisions/DEC-0031.md) (2026-12-08). In progre
   the agents too). `.github/workflows/evals.yml` runs the recorded cases on relevant pull requests and by hand,
   with the project's values as repository secrets because the repository is public; forks skip it. To finish: the
   repository secrets, a first run, and the check made required on main-v2.
+- Status (2026-12-10, milestone 3 done): recorded cases from the agents' Agent Runtime sessions, which keep the
+  model's tool calls and each step's output; the deterministic first steps replay their recorded state
+  (`recorded_steps`), the reads come from the tape, writes are listed, never made. ci_workflow_agent
+  (`tools/record_ci_case.py`): implementation 4 cases (a first implementation, three revisions), security review 6,
+  quality review 7. user_agent (`tools/record_ua_case.py`, from the user's own chats): features and stories 3,
+  design specification 2, implementation plan 3, each with its reviewers' first round. All replay offline in the
+  agents' tests. With `gemini-3.8-flash` (reviews `gemini-3.5-flash`), judged by `gemini-3.8-flash`, every stage
+  passes all its cases after three fixes: the security reviewer reported a hard-coded password the pull request's
+  description named but its patches no longer held (its skill now treats the description as a claim, not evidence);
+  a rubric wanted the seeded file removed where the findings asked for environment variables (either now passes);
+  and the judge saw only the first 20,000 characters of a design (now 200,000). Runs take as long as in
+  production (a review 10 s to 2 minutes, a plan about 3 minutes, a design about 6, an implementation 3 to 13)
+  when nothing else calls the model; beside the full ci run, the same runs took four to seven times longer, so
+  the CI jobs run one eval set each and the gate job applies the 90% per stage. Variance seen: one quality review
+  in three missed the deleted CSS of the list switcher; one readiness reviewer in 24 returned unreadable JSON.
 - Exit gate: the recorded cases pass at the agreed rate in CI (90% per stage, blocking a merge below it);
   the live tasks have run nightly for a week; every alert policy has fired once in a drill; the leaked-PAT
   rehearsal is recorded; the average response is under 5 s on development for a week; one run's trace is complete

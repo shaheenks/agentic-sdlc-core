@@ -1,6 +1,8 @@
 # Evaluation (DEC-0031): each agent's recorded cases with the real model on Vertex AI, on every pull request that can
-# change an agent's behaviour. Each case runs three times and passes on two; a stage fails below 90% of its cases,
-# which blocks the merge once the check is required. Results go to evaluations/ of the development artifact bucket.
+# change an agent's behaviour. Each case runs three times and passes on two. Each eval set runs in its own job, since
+# an agent's sets one after another take hours; the jobs keep only their case counts as artifacts (numbers, no
+# answers), and the gate job fails when a stage passes below 90% of its cases, which blocks the merge once `gate` is
+# a required check. Results go to evaluations/ of the development artifact bucket.
 #
 # CI reaches Google Cloud as the evaluation service account through Workload Identity Federation (infra/gcp/
 # evaluation.tf). Project-specific values are repository secrets, so they stay masked in this public repository's
@@ -32,16 +34,25 @@ env:
 jobs:
   recorded-cases:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    name: ${{ matrix.agent }} ${{ matrix.set }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     permissions:
       contents: read
       id-token: write
     strategy:
       fail-fast: false
       matrix:
-        agent:
-          - event_based_agents/operations_agent
+        include:
+          - { agent: operations_agent, path: event_based_agents/operations_agent, set: alert_triage, stage: operations }
+          - { agent: operations_agent, path: event_based_agents/operations_agent, set: deployment_check, stage: operations }
+          - { agent: operations_agent, path: event_based_agents/operations_agent, set: deployment_failed, stage: operations }
+          - { agent: ci_workflow_agent, path: event_based_agents/ci_workflow_agent, set: implement, stage: implementation }
+          - { agent: ci_workflow_agent, path: event_based_agents/ci_workflow_agent, set: security_review, stage: security-analysis }
+          - { agent: ci_workflow_agent, path: event_based_agents/ci_workflow_agent, set: quality_review, stage: quality-analysis }
+          - { agent: user_agent, path: interactive_agents/user_agent, set: features_and_stories, stage: features-and-stories }
+          - { agent: user_agent, path: interactive_agents/user_agent, set: design_specification, stage: design }
+          - { agent: user_agent, path: interactive_agents/user_agent, set: implementation_plan, stage: plan }
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -50,11 +61,35 @@ jobs:
         with:
           workload_identity_provider: ${{ secrets.GCP_EVAL_PROVIDER }}
           service_account: ${{ secrets.GCP_EVAL_SERVICE_ACCOUNT }}
-      - name: Recorded cases of ${{ matrix.agent }}
+      - name: Recorded cases of ${{ matrix.agent }}, ${{ matrix.set }}
         env:
           GOOGLE_CLOUD_PROJECT: ${{ secrets.GCP_EVAL_PROJECT }}
           EVAL_RESULTS_URI: ${{ secrets.GCP_EVAL_RESULTS }}
+        # The pass rate applies per stage in the gate; here only a stale tape or a crash fails the job.
         run: |
           set -o pipefail
-          uv run python ${{ matrix.agent }}/evals/run.py --judge gemini-3.8-flash --out .evals/results.json \
+          uv run python ${{ matrix.path }}/evals/run.py --set ${{ matrix.set }} --judge gemini-3.8-flash \
+            --pass-rate 0 --out .evals/results.json --counts .evals/counts.json --stage ${{ matrix.stage }} \
             | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: counts-${{ matrix.agent }}-${{ matrix.set }}
+          path: .evals/counts.json
+          retention-days: 7
+
+  gate:
+    needs: recorded-cases
+    if: always() && needs.recorded-cases.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: counts-*
+          path: counts
+      - name: 90% of each stage's cases
+        run: |
+          set -o pipefail
+          uv run --package sdlc-evals python -m sdlc_evals.cli counts | tee -a "$GITHUB_STEP_SUMMARY"
+          test "${{ needs.recorded-cases.result }}" = success  # a stale tape or a crashed job fails the gate too

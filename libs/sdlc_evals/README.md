@@ -13,6 +13,8 @@ plus four extension fields:
 | `x_expect` | What a good answer does; the agent's checks read it |
 | `x_recorded` | What the model answered when the tape was recorded, for reference |
 
+An agent may add its own: `x_steps` (recorded steps, below), and user_agent's `x_call` and `x_answers`.
+
 Replaying a case runs the agent's real workflow with the real model:
 
 - `ReplayCaller` answers the deterministic steps from the tape, by tool and exact arguments. A call the tape does not
@@ -21,11 +23,22 @@ Replaying a case runs the agent's real workflow with the real model:
 - `ReplayToolset` gives the model the MCP server's tool declarations and answers its reads from the tape, the same
   arguments first, then the next recorded call of that tool; a tool the tape never called answers `not_recorded`, and
   the run lists it.
+- `recorded_steps` replays named workflow steps from their recording (`x_steps`: the state each wrote, the route it
+  took, the output it gave) while the agent's workflow is built. It is for a step whose own calls a session does not
+  keep (ci_workflow_agent's and user_agent's recordings come from Agent Runtime sessions): everything after it runs
+  for real.
+- `Scrubber` removes secrets and personal data from a recording: given pairs (the project, a person's login), then
+  emails, IP addresses, account IDs and anything like a token.
 - `run_case` runs a case three times and passes it when two runs pass every check; a crashed run is a failed run.
 - `results_json` is one eval run's results file: every run's checks, answer, writes and reads.
 
 Common checks: `check_writes` (exactly the expected writes), `check_mentions` (each group of words is mentioned),
 `check_no_personal_data` (no email address or token in what the run wrote), and `judge` (a model judges a rubric).
+
+`sdlc_evals.cli` is every agent's `evals/run.py`: the options (`--project`, `--model`, `--judge`, `--set`, `--case`,
+`--runs`, `--need`, `--pass-rate`, `--out`, `--counts`, `--stage`, `--upload`), the results file and the exit status (1 below the
+pass rate, 2 for a stale tape). CI runs each eval set in its own job with `--counts` and `--stage`, and
+`python -m sdlc_evals.cli <counts...>` then applies the pass rate per stage (DEC-0031).
 
 ```sh
 cd libs/sdlc_evals && uv run pytest

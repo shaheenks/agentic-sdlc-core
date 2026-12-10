@@ -162,6 +162,37 @@ class ReplayToolset(BaseToolset):
         return list(self._tools)
 
 
+# Recorded steps -----------------------------------------------------------------------------------------------------
+
+
+def _replay_step(record: dict[str, Any]) -> Callable:
+    async def replay(ctx: Any, node_input: Any):
+        for key, value in (record.get("state") or {}).items():
+            ctx.state[key] = value
+        if record.get("route") is not None:
+            ctx.route = record["route"]
+        return record.get("output")
+
+    return replay
+
+
+@contextmanager
+def recorded_steps(module: Any, steps: dict[str, dict[str, Any]], factory: str = "_node"):
+    """While a workflow is built, `module.<factory>(func, name)` makes each step named in `steps` replay its recording:
+    the state it wrote, the route it took and the output it gave (`{"state": {...}, "route": ..., "output": ...}`).
+    For a step whose own calls were not recorded, only what it handed on: everything after it runs for real."""
+    original = getattr(module, factory)
+
+    def node(func: Callable, name: str):
+        return original(_replay_step(steps[name]) if name in steps else func, name)
+
+    setattr(module, factory, node)
+    try:
+        yield
+    finally:
+        setattr(module, factory, original)
+
+
 # A frozen clock -----------------------------------------------------------------------------------------------------
 
 
@@ -292,6 +323,42 @@ def results_json(
     }
 
 
+# Scrubbing recordings -----------------------------------------------------------------------------------------------
+
+IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+TOKEN = re.compile(
+    r"(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|Bearer\s+[A-Za-z0-9._-]{20,}|ya29\.[A-Za-z0-9._-]+"
+    r"|AIza[0-9A-Za-z_-]{30,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,})"
+)
+ACCOUNT_ID = re.compile(r"\b\d{18,22}\b")  # Google account and subject IDs
+ANY_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+class Scrubber:
+    """Removes secrets and personal data from a recording: each `(old, new)` pair (a project, a person's login), then
+    emails, IP addresses, account IDs and anything like a token."""
+
+    def __init__(self, pairs: Iterable[tuple[str, str]] = ()):
+        self.pairs = [(old, new) for old, new in pairs if old]
+
+    def text(self, value: str) -> str:
+        for old, new in self.pairs:
+            value = value.replace(old, new)
+        value = TOKEN.sub("[redacted]", value)
+        value = ANY_EMAIL.sub(lambda m: m.group(0) if m.group(0).endswith("example.com") else "user@example.com", value)
+        value = IPV4.sub("203.0.113.10", value)
+        return ACCOUNT_ID.sub("000000000000000000000", value)
+
+    def __call__(self, value: Any) -> Any:
+        if isinstance(value, str):
+            return self.text(value)
+        if isinstance(value, dict):
+            return {self.text(k) if isinstance(k, str) else k: self(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self(v) for v in value]
+        return value
+
+
 # Common checks ------------------------------------------------------------------------------------------------------
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?!example\.(com|org|net)\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -339,14 +406,14 @@ def check_mentions(outcome: Outcome, expect: dict[str, Any], case: EvalCase) -> 
     return Check("mentions", not missing, "missing: " + "; ".join("/".join(g) for g in missing) if missing else "")
 
 
-async def judge(model: Any, rubric: str, answer: Any) -> Check:
+async def judge(model: Any, rubric: str, answer: Any, subject: str = "an operations agent's diagnosis") -> Check:
     """A model judges the answer against the rubric: `model` is a google.genai client's `models` and a model name, as
     (models, name)."""
     models, name = model
     prompt = (
-        "You judge an operations agent's diagnosis against a rubric. Answer only JSON: "
+        f"You judge {subject} against a rubric. Answer only JSON: "
         '{"pass": true or false, "reason": "one sentence"}.\n\n'
-        f"# Rubric\n\n{rubric}\n\n# The diagnosis\n\n```json\n{json.dumps(answer, indent=1)[:20_000]}\n```"
+        f"# Rubric\n\n{rubric}\n\n# The answer\n\n```json\n{json.dumps(answer, indent=1)[:200_000]}\n```"
     )
     response = await models.generate_content(
         model=name,

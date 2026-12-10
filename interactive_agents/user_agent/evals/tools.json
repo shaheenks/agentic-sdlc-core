@@ -1,0 +1,192 @@
+[
+ {
+  "name": "team_systems",
+  "description": "The Jira projects, Confluence spaces, repositories (each list with its default) and control repository of your teams, or of this run's team.",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "jira_get_issue",
+  "description": "Read a Jira issue of your team's project with your own connection; a feature comes with its stories.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "A Jira issue key, such as PAY-12."
+    }
+   },
+   "required": [
+    "key"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "jira_search",
+  "description": "Find issues in your team's Jira project by words, issue type or status.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "issue_type": {
+     "type": "string",
+     "description": "For example Feature or User Story."
+    },
+    "status": {
+     "type": "string",
+     "description": "A status name, such as To Do."
+    },
+    "open_only": {
+     "type": "boolean",
+     "description": "Only issues not in a done status."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "repo_list",
+  "description": "List a folder of one of your team's repositories.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "owner/name of one of your team's repositories (team_systems)."
+    },
+    "path": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "repo"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "repo_read_file",
+  "description": "Read a file of one of your team's repositories.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "repo": {
+     "type": "string",
+     "description": "owner/name of one of your team's repositories (team_systems)."
+    },
+    "path": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "repo",
+    "path"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "knowledge_search",
+  "description": "Search the knowledge sources you may read (in a team's run: that team's sources) by meaning, keyword or both. Each result has its source, a link to the original and the matching text.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "What to look for, in words."
+    },
+    "mode": {
+     "type": "string",
+     "enum": [
+      "hybrid",
+      "vector",
+      "keyword"
+     ],
+     "description": "Default hybrid."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20,
+     "description": "Default 8."
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "knowledge_graph",
+  "description": "Explore the knowledge graph around an entity, found by name or ID: files, sections, code symbols and concepts, and how they link, within the sources you may read.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "One to three words of an entity's name, e.g. a concept, component or file (\u201ctask list\u201d, \u201crefund service\u201d). Every word must appear; fewer words find more."
+    },
+    "entity": {
+     "type": "string",
+     "description": "An entity ID, the id of a knowledge_search result, or a file path."
+    },
+    "depth": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2,
+     "description": "Default 1."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "knowledge_read",
+  "description": "Read a whole file, or the section around a knowledge_search result, when a result's text is not enough. Within the sources you may read.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The id of a knowledge_search result."
+    },
+    "path": {
+     "type": "string",
+     "description": "A file's path, as results show it."
+    },
+    "source": {
+     "type": "string",
+     "description": "With path: the source ID, when several have it."
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "knowledge_sources",
+  "description": "List the knowledge sources you may read here: what each holds, its tags and when it was last ingested.",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ }
+]

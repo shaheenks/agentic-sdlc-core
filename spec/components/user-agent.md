@@ -145,3 +145,10 @@ Elephant-Goldfish Model: it holds the whole conversation, and its documents are 
   tools come when the model loads it, and a scope change puts the previous team's loaded skills away. Workflow
   steps keep their stage skill inline. `set_team_scope` sets a team or `none` (broad search) after the user
   confirms.
+- Phase 7 milestone 3 ([DEC-0031](../decisions/DEC-0031.md)): recorded cases in `evals/`, one ADK eval set per stage
+  workflow (features_and_stories, design_specification, implementation_plan), from chat sessions on the development
+  engine. The chat agent's turn is scripted to call the workflow with the recorded arguments; the scope and source
+  steps give their recorded output and state; the drafter and the seven fresh-context reviewers run with the real
+  models, their reads answered from the recording, and each pause gets the user's recorded answer. Checks: a drafted
+  document with its template's sections, every reviewer's findings JSON, no writes, mentions, no personal data and a
+  rubric.

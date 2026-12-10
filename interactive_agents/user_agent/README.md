@@ -73,6 +73,9 @@ local server), `deploy.py` (deployment).
 cd interactive_agents/user_agent && uv run pytest   # workflows end to end with a scripted model and a faked MCP server
 ```
 
+Recorded cases from real runs, replayed with the real models ([DEC-0031](../../spec/decisions/DEC-0031.md)):
+[evals/](evals/README.md).
+
 ## Run locally
 
 The same operations as Agent Runtime, served at `http://localhost:8085/v1/local` (sdlc_ui's local `SDLC_AGENT_URL`):

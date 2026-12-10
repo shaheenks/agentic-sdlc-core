@@ -1,5 +1,11 @@
 ## 2026-12-09
 
+* **Changed**: phase 7 milestone 3 ([DEC-0031](decisions/DEC-0031.md)): recorded cases for
+  [user_agent](components/user-agent.md) (features and stories, design specification, implementation plan, each
+  with its fresh-context reviewers) and [ci_workflow_agent](components/ci-workflow-agent.md) (implementation and
+  revisions, security and quality reviews), taken from the agents' Agent Runtime sessions; CI runs each eval set in
+  its own job and gates the pass rate per stage. The security reviewer's skill now treats a pull request's
+  description as a claim, not evidence.
 * **Changed**: phase 7 milestone 2 ([DEC-0031](decisions/DEC-0031.md)): CI's evaluation identity in
   `infra/gcp/evaluation.tf` (Workload Identity Federation for one repository, a model-caller role, create-only
   results under `evaluations/`, a Vertex AI budget) and a workflow that runs the recorded cases on relevant pull
