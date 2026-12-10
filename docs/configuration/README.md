@@ -143,7 +143,8 @@ Locally: `uv run sdlc-config publish --env local --to .data/config --activate`.
     one group only; surfaces name existing groups;
   - each system list has exactly one `default` when it has more than one entry; no Jira project, space or
     repository is listed twice; a control repository is not also a product repository or another team's;
-  - `trusted_header` is used only in the local environment; a caller or client belongs to one surface;
+  - `trusted_header` is used only in the local environment; a caller or client belongs to one surface; a system
+    surface neither is an A2A surface nor `simulates`;
   - `system.yaml` names existing teams, sources and providers, its groups are on a `system: true` surface, and
     `simulation.teams` are among its teams;
   - subscriptions' branch filters are valid regular expressions and their `requesters` are user surfaces;

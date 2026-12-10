@@ -21,6 +21,9 @@ flowchart TB
       S6[knowledge-search · internal]
       J1[[sdlc-dev-event-runner job]]
       J2[[sdlc-dev-code-workspace job]]
+      J3[[sdlc-dev-knowledge-ingest job · scheduled]]
+      J4[[sdlc-dev-live-tasks job · nightly]]
+      S7[sdlc-dev-live-target]
     end
     subgraph Store["Storage"]
       B1[(config bucket)]
@@ -46,7 +49,7 @@ flowchart TB
 | `user_agent_mcp.tf` | user_agent_mcp and its invokers |
 | `sdlc_ui.tf` | sdlc_ui, IAP settings and IAP users |
 | `a2a_router.tf` | The A2A router |
-| `knowledge.tf` | Knowledge bucket, knowledge_search, the refresh's permissions |
+| `knowledge.tf` | Knowledge bucket, the knowledge_ingest job and its refresh schedule, knowledge_search |
 | `events.tf` | event_agent_mcp, the Code Workspace job, the event gateway and the event runner job |
 | `operations.tf` | operations_agent's reads, the alert policies and their webhook channel to the event gateway |
 | `evaluation.tf` | CI's evaluation identity (DEC-0031): a Workload Identity pool for one GitHub repository, the evaluation service account with a model-caller role and create-only access to `evaluations/`, a Vertex AI budget |

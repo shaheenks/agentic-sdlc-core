@@ -26,6 +26,10 @@ own variable and applies.
 | `build_images.sh` | Builds and pushes the Cloud Run components' images from the package folders |
 | `variables.tf`, `outputs.tf`, `versions.tf` | Inputs, outputs, provider (local state; `backend.tf.example` for a bucket) |
 
+Every package also stages `live_tasks/`, the nightly live tasks, which this Terraform does not deploy and
+`build_images.sh` does not build: they run in the development environment only, from `infra/gcp/live_tasks.tf`
+([DEC-0032](../../spec/decisions/DEC-0032.md)).
+
 ## Deploying a new project
 
 Stage a package from a clean commit, with the environment's configuration (`config/env/<env>/` names the service

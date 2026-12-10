@@ -1,5 +1,7 @@
 ## 2026-12-10
 
+* **Changed**: [Event Gateway](components/event-gateway.md): its responsibility and interface name the surfaces that
+  simulate (sdlc_ui, the live tasks) instead of sdlc_ui alone.
 * **Added**: [Live tasks](components/live-tasks.md) (phase 7 milestone 4, [DEC-0032](decisions/DEC-0032.md)): a nightly
   job in development that runs each stage from a fixed input on the test team, follows and checks each run, writes
   the results under `evaluations/live/` and cleans up, with a target service for the operations stages.

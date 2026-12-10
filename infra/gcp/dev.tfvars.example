@@ -45,3 +45,13 @@ sdlc_ui_url = ""
 ci_github_repository     = ""
 billing_account          = ""
 vertex_ai_monthly_budget = 100
+
+# Phase 7: the nightly live tasks (DEC-0032). The image is live_tasks/Dockerfile's (the job and its target service);
+# the test user is a member of the team live-tasks only. Empty image: neither is created.
+live_tasks_image     = "" # europe-west3-docker.pkg.dev/<project>/sdlc-dev/live-tasks:<commit>
+live_user_id         = "" # the test user's Google account ID
+live_user_email      = ""
+live_jira_url        = "" # the test project's Jira site, for the cleanup
+live_jira_email      = "" # the account of the live-tasks-jira secret
+live_tasks_schedule  = "0 2 * * *"
+live_tasks_runners   = [] # who may start a night by hand (user:...)

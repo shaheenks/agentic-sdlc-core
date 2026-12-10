@@ -84,6 +84,8 @@ printf '%s' "$VALUE" | gcloud secrets versions add sdlc-dev-<name> --data-file=-
 | `webhook-google-cloud` | A random password (`python -c "import secrets;print(secrets.token_urlsafe(32))"`) for Cloud Monitoring's webhook channel; add it before setting `ops_alerts_enabled` | event_gateway, Terraform (the channel) |
 | `system-pat-github` (and `-bitbucket`) | The machine user's token: contents and pull requests read/write on the teams' repositories | event_agent_mcp, code_workspace, event_gateway |
 | `system-pat-jira` | The system Jira account's API token (classic, unscoped; its email is `machine_users.jira_cloud`) | event_agent_mcp |
+| `live-tasks-github` | A fine-grained token limited to the test repositories `live-tasks-app` and `live-tasks-control` (contents and pull requests: write) | live_tasks |
+| `live-tasks-jira` | An API token of an account that works only in the test project (its email is `live_jira_email`) | live_tasks |
 
 Services read `latest`; adding a version takes effect on their next start (new revision or job execution).
 
@@ -95,8 +97,8 @@ cp -r config/env/example config/env/dev      # git-ignored
 
 In `config/env/dev/`, `identity.yaml` uses `mode: caller_token` and lists the service accounts from
 `terraform output service_accounts` as callers: `sdlc_ui` → the sdlc-ui account, `user_agent` → the
-interactive-agents account, `event_agents` → the event-agents account, and `clients.gemini_enterprise` → the OAuth
-client of the Gemini Enterprise agent. Fill in users, teams, sources and `system.yaml`
+interactive-agents account, `event_agents` → the event-agents account, `live_tasks` → the live-tasks account (step k),
+and `clients.gemini_enterprise` → the OAuth client of the Gemini Enterprise agent. Fill in users, teams, sources and `system.yaml`
 ([samples](configuration/samples.md)). Then:
 
 ```sh
@@ -122,6 +124,7 @@ docker build -f a2a_router/Dockerfile                  -t $REPO/a2a-router:$TAG 
 docker build -f code_workspace/Dockerfile              -t $REPO/code-workspace:$TAG  . && docker push $REPO/code-workspace:$TAG
 docker build -f knowledge_ingest/Dockerfile            -t $REPO/knowledge-ingest:$TAG . && docker push $REPO/knowledge-ingest:$TAG
 docker build -f knowledge_search/Dockerfile            -t $REPO/knowledge-search:$TAG . && docker push $REPO/knowledge-search:$TAG
+docker build -f live_tasks/Dockerfile                  -t $REPO/live-tasks:$TAG      . && docker push $REPO/live-tasks:$TAG
 docker build -t $REPO/sdlc-ui:$TAG sdlc_ui && docker push $REPO/sdlc-ui:$TAG   # its own folder is the context
 ```
 
@@ -145,6 +148,8 @@ dev.tfplan`.
 | g | `knowledge_ingest_image`, `knowledge_search_image` (then run step 7) | the knowledge ingest job and its schedule; knowledge_search; user_agent_mcp's knowledge settings |
 | h | (run `event_based_agents/operations_agent/deploy.py --env dev`) then `operations_agent_engine` | `AGENT_URLS` naming it on the gateway and the event runner; event_agent_mcp's read roles (logs, metrics, Cloud Run) |
 | i | (add `webhook-google-cloud`) then `ops_alerts_enabled = true` | Cloud Monitoring's webhook channel to the gateway, five alert policies (5xx ratio, p95 latency, revision ready, revision failed, job execution failed) and the gateway's `WEBHOOK_SECRET_GOOGLE_CLOUD` ([DEC-0030](../spec/decisions/DEC-0030.md)) |
+| j | `ci_github_repository`, optionally `billing_account` | CI's evaluation identity (a Workload Identity pool, the evaluation service account) and the Vertex AI budget; then the repository secrets of [`.github/workflows/evals.yml`](../.github/workflows/evals.yml) from `terraform output evaluation_ci` ([DEC-0031](../spec/decisions/DEC-0031.md)) |
+| k | (the test user, team and seed: [live_tasks](../live_tasks/README.md)) then `live_tasks_image`, `live_user_id`, `live_user_email`, `live_jira_url`, `live_jira_email` | The nightly live tasks job and its schedule, the target service `sdlc-dev-live-target` ([DEC-0032](../spec/decisions/DEC-0032.md)) |
 
 After the first time, a change to one service is one build, one tag in `dev.tfvars`, one plan and apply.
 
@@ -198,6 +203,9 @@ Until the first run has published a store, Knowledge Search finds nothing.
   and publish the configuration.
 - **Webhooks**: point the provider's webhook at `terraform output -raw event_gateway_webhook_url` with the secret in
   `webhook-github`. Until then, members of `simulation.teams` can send simulated events from sdlc_ui's Events page.
+- **Live tasks** (step k): the job sends simulated events as the `live_tasks` caller for the team `live-tasks`,
+  which must be in `simulation.teams`; start a night by hand with
+  `gcloud run jobs execute sdlc-dev-live-tasks --region europe-west3`.
 - **Cloud Monitoring** (step i): the alert policies cover every Cloud Run service and job of the project except the
   event runner (a failed operations run must not start another); the gateway keeps only the services and jobs a team
   in the environment's `system.yaml` declares in `systems.google_cloud`, and the system identity needs `ops_read` and

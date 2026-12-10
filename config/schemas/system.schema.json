@@ -51,7 +51,7 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_-]*$"
           },
-          "description": "The teams whose members may send simulated events from sdlc_ui; each must be one of `teams`."
+          "description": "The teams whose members may send simulated events, from a surface marked `simulates` (sdlc_ui, the live tasks); each must be one of `teams`."
         }
       },
       "required": [

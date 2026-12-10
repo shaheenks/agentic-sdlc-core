@@ -40,6 +40,7 @@ File: `config/surfaces.yaml`. Schema: [`config/schemas/surfaces.schema.json`](..
 | `surfaces.<id>.description` | string | yes |  |
 | `surfaces.<id>.tool_groups` | list of string (pattern `^[a-z][a-z0-9_-]*$`) | yes |  |
 | `surfaces.<id>.system` | boolean |  | true: a surface of unattended runs, used only by the system identity (env/<env>/system.yaml), never by users (DEC-0015). |
+| `surfaces.<id>.simulates` | boolean |  | true: its declared callers may send simulated events to the event gateway for a member of a team in system.simulation.teams (DEC-0016, DEC-0032). |
 | `surfaces.<id>.a2a` | boolean |  | true: a surface reached through the A2A router; its users' Google tokens are issued to the OAuth clients under identity.clients.<surface> and verified at the router (DEC-0017). |
 
 ## limits
@@ -252,5 +253,5 @@ File: `config/env/<env>/system.yaml`. Schema: [`config/schemas/system.schema.jso
 | `teams` | list of string (pattern `^[a-z][a-z0-9_-]*$`) |  | The teams whose systems unattended runs may act on. |
 | `machine_users` | map of string (pattern `^[A-Za-z0-9._@-]{1,100}$`) |  | Provider -> the login of the machine user whose system connection acts for unattended runs; a merge by it never approves. Optional: leave a provider out when its connection has no machine user, and the repository's branch rules decide who may merge (DEC-0029). |
 | `simulation` | object |  | Simulated events until the webhooks are set up (DEC-0016). Without it, every simulation is refused. |
-| `simulation.teams` | list of string (pattern `^[a-z][a-z0-9_-]*$`) | yes | The teams whose members may send simulated events from sdlc_ui; each must be one of `teams`. |
+| `simulation.teams` | list of string (pattern `^[a-z][a-z0-9_-]*$`) | yes | The teams whose members may send simulated events, from a surface marked `simulates` (sdlc_ui, the live tasks); each must be one of `teams`. |
 

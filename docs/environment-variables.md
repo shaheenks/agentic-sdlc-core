@@ -143,6 +143,36 @@ Set by [deploy.py](../interactive_agents/user_agent/deploy.py) from its flags an
 | `SDLC_MODEL_LOCATION` | `eu` | Vertex AI location |
 | `SDLC_SKILLS_DIR` | packaged | Skills folder override |
 
+## operations_agent (Agent Runtime, its own engine)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `SDLC_MCP_URL` | `http://127.0.0.1:8081/mcp` | event_agent_mcp |
+| `SDLC_MCP_AUDIENCE` | the URL without `/mcp` | Audience of the runtime's ID token |
+| `SDLC_CALLER_AUTH` | `id_token` | `none` only against a local event_agent_mcp |
+| `SDLC_MCP_TIMEOUT` | `60` (deploy: `120`) | Seconds per MCP call |
+| `SDLC_AGENT_MODEL`, `SDLC_MODEL_LOCATION` | `gemini-3.8-flash`, `eu` | The analysts' model and its Vertex AI location |
+| `SDLC_SKILLS_DIR` | packaged | Skills folder override |
+
+## live_tasks (Cloud Run job, nightly; DEC-0032)
+
+The same image is the target service with `LIVE_TASKS_COMMAND=serve-target` (and `PORT`).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `SDLC_ENV` | `dev` | Chooses the packaged `tasks/<env>.yaml` |
+| `GOOGLE_CLOUD_PROJECT`, `REGION` | required, `europe-west3` | Project and region |
+| `USER_AGENT_ENGINE`, `EVENT_AGENT_ENGINE`, `OPERATIONS_AGENT_ENGINE` | required | Agent Runtime resources |
+| `EVENT_GATEWAY_URL` | required | `/simulate`, as the `live_tasks` surface |
+| `ARTIFACT_BUCKET` | required | Run records (`events/runs/`) and results (`evaluations/live/`) |
+| `TARGET_URL` | - | The target service; without it, the alert triage task cannot run |
+| `LIVE_USER_ID`, `LIVE_USER_EMAIL` | required | The test user |
+| `LIVE_GITHUB_TOKEN` | required (secret `live-tasks-github`) | A token limited to the two test repositories |
+| `LIVE_JIRA_URL`, `LIVE_JIRA_EMAIL`, `LIVE_JIRA_TOKEN` | - (secret `live-tasks-jira`) | The cleanup of the test project's tasks |
+| `JUDGE_MODEL`, `MODEL_LOCATION` | -, `eu` | The rubrics' judge; without it, rubrics are skipped |
+| `LIVE_TASKS` | - | Only these tasks, comma-separated |
+| `SDLC_COMMIT` | `unknown` | The image's commit, in the results' names |
+
 ## sdlc_ui
 
 | Variable | Default | GCP | Meaning |
@@ -173,5 +203,15 @@ Set by [deploy.py](../interactive_agents/user_agent/deploy.py) from its flags an
 | `knowledge_search_image`, `knowledge_ingest_image` | Knowledge Search's image; the ingest job's image |
 | `knowledge_refreshers`, `knowledge_refresh_schedule`, `knowledge_refresh_time_zone` | Who may run the ingest job by hand; when it runs on its own (`""`: by hand only) |
 | `knowledge_refresh_seconds` | How often Knowledge Search checks for a new store (300) |
+| `team_artifact_retention_days` | Lifecycle of each team artifact version under `artifacts/teams/` (30; DEC-0030) |
+| `operations_agent_engine` | operations_agent's engine resource name (DEC-0030) |
+| `ops_alerts_enabled`, `ops_error_ratio_threshold`, `ops_latency_threshold_ms` | The alert policies and their webhook channel (off until `webhook-google-cloud` has a version); the 5xx share (0.05) and p95 latency (5000 ms) above which an alert opens |
+| `ci_github_repository` | The GitHub repository whose workflows run the recorded cases as the evaluation service account (DEC-0031); empty: no CI identity |
+| `billing_account`, `vertex_ai_monthly_budget` | The Vertex AI budget alert's billing account (empty: no budget) and monthly amount (100) |
+| `live_tasks_image` | The live tasks' job and target service (DEC-0032) |
+| `live_tasks_schedule`, `live_tasks_time_zone`, `live_tasks_runners` | When the night starts (`0 2 * * *`, Europe/Berlin; `""`: by hand only); who may start one by hand |
+| `live_user_id`, `live_user_email` | The test user, as whom the job opens user_agent sessions |
+| `live_jira_url`, `live_jira_email` | The test project's Jira site and the account of the `live-tasks-jira` secret |
+| `live_tasks_judge_model` | The rubrics' judge (`gemini-3.8-flash`) |
 
 An empty image or engine variable leaves that service out.
