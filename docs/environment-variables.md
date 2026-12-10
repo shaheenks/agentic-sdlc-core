@@ -177,6 +177,8 @@ The same image is the target service with `LIVE_TASKS_COMMAND=serve-target` (and
 
 | Variable | Default | GCP | Meaning |
 |---|---|---|---|
+| `PORT` | `8080` | set by Cloud Run | Port to listen on |
+| `BIND_HOST` | `0.0.0.0` | - | Address to listen on (not `HOSTNAME`, which shells and container runtimes set to the machine's name) |
 | `SDLC_AUTH` | `iap` | `iap` | `iap`, or `local` with the two variables below (local only) |
 | `SDLC_LOCAL_USER_ID`, `SDLC_LOCAL_USER_EMAIL` | - | - | The fixed local user |
 | `SDLC_IAP_AUDIENCE` | - | `/projects/<number>/locations/<region>/services/sdlc-ui` | IAP assertion audience |

@@ -7,7 +7,7 @@ exercise it, or the `gcp-dev` profile against the development project.
 
 ```mermaid
 flowchart LR
-  B[Browser<br/>localhost:3000] --> UI[sdlc-ui :3000<br/>SDLC_AUTH=local]
+  B[Browser<br/>localhost:3000] --> UI[sdlc-ui :8080<br/>host :3000<br/>SDLC_AUTH=local]
   UI -- AG-UI --> UA[user-agent :8085<br/>local runtime]
   UI -- HTTP API --> M[user-agent-mcp :8080<br/>identity: trusted_header]
   UA -- MCP --> M
