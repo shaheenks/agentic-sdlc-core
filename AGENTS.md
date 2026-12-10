@@ -97,7 +97,7 @@ Conventions: [spec/conventions.md](spec/conventions.md). Start at [spec/index.md
 ## Building components
 
 - Each deployable component lives in its own root folder (`sdlc_ui/`, `mcp_servers/user_agent_mcp/`,
-  `mcp_servers/event_agent_mcp/`, `a2a_router/`, `interactive_agents/`, `event_based_agents/`, `knowledge_search/`, `knowledge_ingest/`, `event_gateway/`, `code_workspace/`, `config/`, `infra/`; shared libraries in
+  `mcp_servers/event_agent_mcp/`, `a2a_router/`, `interactive_agents/`, `event_based_agents/`, `knowledge_search/`, `knowledge_ingest/`, `event_gateway/`, `code_workspace/`, `live_tasks/`, `config/`, `infra/`; shared libraries in
   `libs/`). No imports from another component's folder; code shared between components goes in a library.
 - Python components and libraries are members of one uv workspace (root `pyproject.toml`, one root `uv.lock`;
   add each new one to `members` and `[tool.uv.sources]` there). A component declares the `sdlc-*` libraries it

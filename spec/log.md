@@ -1,3 +1,20 @@
+## 2026-12-10
+
+* **Added**: [Live tasks](components/live-tasks.md) (phase 7 milestone 4, [DEC-0032](decisions/DEC-0032.md)): a nightly
+  job in development that runs each stage from a fixed input on the test team, follows and checks each run, writes
+  the results under `evaluations/live/` and cleans up, with a target service for the operations stages.
+* **Changed**: [Event Gateway](components/event-gateway.md): simulated events come from any surface marked
+  `simulates` (sdlc_ui and the live tasks), never from a system one.
+* **Changed**: [DEC-0032](decisions/DEC-0032.md) amended by the user: each night the live tasks job stands in for the
+  test team's person on the test repositories, adding an empty commit to the review pull request and merging a
+  feature pull request that carries the fixed plan, since the gateway names a run by its commit.
+* **Changed**: [DEC-0032](decisions/DEC-0032.md) accepted by the user, as proposed, with sessions on the user_agent
+  engine as the test user (option A) in development only.
+* **Added**: [DEC-0032](decisions/DEC-0032.md), proposed: phase 7's live tasks as a nightly Cloud Run job in
+  development, each stage from a fixed input as a test user on a test team with its own repositories and Jira
+  project; user_agent stages as engine sessions, the event agents' from simulated events, the operations stages on a
+  target service the job redeploys; results under `evaluations/live/`, tracked, never gating.
+
 ## 2026-12-09
 
 * **Changed**: phase 7 milestone 3 ([DEC-0031](decisions/DEC-0031.md)): recorded cases for

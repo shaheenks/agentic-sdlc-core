@@ -4,6 +4,7 @@
 surfaces:
   sdlc_ui:
     description: The platform's web UI and its backend; the only place connection secrets are entered.
+    simulates: true                  # the Events page (DEC-0016)
     tool_groups: [identity, artifacts, connections, connection_secrets, knowledge, jira, repositories, control,
       implementation]
   user_agent:
@@ -15,6 +16,12 @@ surfaces:
       issued to the client under identity.clients.gemini_enterprise, and forwards the user (DEC-0017).
     a2a: true
     tool_groups: [identity, artifacts, connections, knowledge, jira, repositories, control, implementation]
+  live_tasks:
+    description: >-
+      The nightly live tasks in development (DEC-0032): a job that sends simulated events for its test user and
+      opens that user's sessions on the user_agent engine. It calls no tool itself.
+    simulates: true
+    tool_groups: []
   event_agents:
     description: >-
       The event agents' deployment (ci_workflow_agent, operations_agent) acting as the system identity through

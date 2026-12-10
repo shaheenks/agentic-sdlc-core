@@ -28,6 +28,8 @@ locals {
     knowledge_ingest   = "${local.prefix}-knowledge-ingest"
     event_gateway      = "${local.prefix}-event-gateway"
     code_workspace     = "${local.prefix}-code-workspace"
+    live_tasks         = "${local.prefix}-live-tasks"  # DEC-0032
+    live_target        = "${local.prefix}-live-target" # DEC-0032: the target service; holds no role
   }
 }
 

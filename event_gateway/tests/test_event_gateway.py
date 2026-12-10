@@ -33,6 +33,7 @@ PUBLIC_URL = "https://gateway.example.test"
 INVOKER = "event-gateway@proj.iam.gserviceaccount.com"
 UI = "sdlc-ui@proj.iam.gserviceaccount.com"
 AGENT = "user-agent@proj.iam.gserviceaccount.com"
+LIVE = "live-tasks@proj.iam.gserviceaccount.com"
 ID = "F-20261126-refunds"
 FEATURE = f"agentic-sdlc/feature/{ID}"
 CONTROL = "org/payments-sdlc-control"
@@ -54,11 +55,17 @@ CONFIG = {
     "identity": {
         "mode": "caller_token",
         "allowed_domains": ["example.test"],
-        "callers": {"sdlc_ui": [UI], "user_agent": [AGENT], "event_agents": ["agents@proj.iam.gserviceaccount.com"]},
+        "callers": {
+            "sdlc_ui": [UI],
+            "user_agent": [AGENT],
+            "live_tasks": [LIVE],
+            "event_agents": ["agents@proj.iam.gserviceaccount.com"],
+        },
     },
     "surfaces": {
-        "sdlc_ui": {"tool_groups": []},
+        "sdlc_ui": {"simulates": True, "tool_groups": []},
         "user_agent": {"tool_groups": []},
+        "live_tasks": {"simulates": True, "tool_groups": []},
         "gemini_enterprise": {"a2a": True, "tool_groups": []},
         "event_agents": {"system": True, "tool_groups": []},
     },
@@ -676,7 +683,7 @@ def test_a_simulation_that_the_facts_do_not_support_starts_nothing(env):
     assert other.status_code == 400 and not queue.tasks
 
 
-def test_only_sdlc_ui_for_a_member_of_an_allowed_team_may_simulate(env):
+def test_only_a_simulating_surface_for_a_member_of_an_allowed_team_may_simulate(env):
     client, queue, *_ = env
     assert client.post("/simulate", json={"team": "payments"}).status_code == 401
     agents = as_user(caller="agents@proj.iam.gserviceaccount.com")
@@ -685,7 +692,15 @@ def test_only_sdlc_ui_for_a_member_of_an_allowed_team_may_simulate(env):
     assert simulate(client, headers=as_user(aud=f"{PUBLIC_URL}/run")).status_code == 401
     assert simulate(client, headers=as_user("eve@example.test")).status_code == 403  # not in payments
     assert simulate(client, team="risk").status_code == 403  # risk does not allow simulation
+    assert simulate(client, team="risk", headers=as_user(caller=LIVE)).status_code == 403
     assert not queue.tasks
+
+
+def test_the_live_tasks_job_simulates_like_sdlc_ui(env):
+    client, queue, *_ = env
+    response = simulate(client, headers=as_user(caller=LIVE))  # DEC-0032: a second surface that simulates
+    assert response.status_code == 202, response.text
+    assert queue.tasks
 
 
 # Runs requested over A2A (DEC-0018) ---------------------------------------------------------------------------------

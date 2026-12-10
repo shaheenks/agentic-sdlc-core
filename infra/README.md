@@ -50,6 +50,7 @@ flowchart TB
 | `events.tf` | event_agent_mcp, the Code Workspace job, the event gateway and the event runner job |
 | `operations.tf` | operations_agent's reads, the alert policies and their webhook channel to the event gateway |
 | `evaluation.tf` | CI's evaluation identity (DEC-0031): a Workload Identity pool for one GitHub repository, the evaluation service account with a model-caller role and create-only access to `evaluations/`, a Vertex AI budget |
+| `live_tasks.tf` | The nightly live tasks (DEC-0032): the job, its schedule, service account and grants, and the target service of the operations stages |
 | `outputs.tf`, `variables.tf`, `versions.tf` | Outputs, inputs, provider and backend |
 
 A service or job is created only once its image variable is set; empty means "not yet".

@@ -557,6 +557,15 @@ Accepted in [DEC-0031](../../spec/decisions/DEC-0031.md) (2026-12-08). In progre
   when nothing else calls the model; beside the full ci run, the same runs took four to seven times longer, so
   the CI jobs run one eval set each and the gate job applies the 90% per stage. Variance seen: one quality review
   in three missed the deleted CSS of the list switcher; one readiness reviewer in 24 returned unreadable JSON.
+- Status (2026-12-10, milestone 4 built, not deployed): [DEC-0032](../../spec/decisions/DEC-0032.md) accepted and
+  amended. The test repositories `agentic-sdlc-demo/live-tasks-app` (a copy of app-source) and `live-tasks-control`
+  exist, each with a `main` ruleset. `live_tasks/`: the night's tasks from `tasks/dev.yaml`, each run followed
+  through the engines' sessions and the event runner's records and checked with `libs/sdlc_evals`; tested with faked
+  systems. The event gateway accepts simulated events from any surface marked `simulates` (sdlc_ui, `live_tasks`).
+  `infra/gcp/live_tasks.tf`: the job, its 02:00 schedule, its service account and grants, two secrets, and the target
+  service. To finish: the test user and the Jira project `LIVE`, the test user's connections, publishing development's
+  configuration, seeding the fixed inputs, the secrets' versions, the image and `terraform apply`, then a first night
+  by hand.
 - Exit gate: the recorded cases pass at the agreed rate in CI (90% per stage, blocking a merge below it);
   the live tasks have run nightly for a week; every alert policy has fired once in a drill; the leaked-PAT
   rehearsal is recorded; the average response is under 5 s on development for a week; one run's trace is complete

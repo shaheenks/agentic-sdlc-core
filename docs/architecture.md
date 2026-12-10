@@ -113,6 +113,7 @@ Locally, Docker Compose runs the same services (see [Local development](local-de
 | ci_workflow_agent | Agent Runtime engine | [event_based_agents/ci_workflow_agent/](../event_based_agents/ci_workflow_agent/README.md) | Implementation, security review and quality review workflows |
 | operations_agent | Agent Runtime engine (its own) | [event_based_agents/operations_agent/](../event_based_agents/operations_agent/README.md) | Alert triage, deployment checks, incident and bug records (DEC-0030) |
 | event_agent_mcp | Cloud Run service | [mcp_servers/event_agent_mcp/](../mcp_servers/event_agent_mcp/README.md) | MCP server for unattended runs, as the system identity |
+| live_tasks | Cloud Run job (nightly) + target service | [live_tasks/](../live_tasks/README.md) | The nightly live tasks in development: each stage from a fixed input on the test team, checked (DEC-0032) |
 | code_workspace | Cloud Run job | [code_workspace/](../code_workspace/README.md) | Applies, builds, tests and pushes a change set |
 | config | Python package + YAML | [config/](../config/README.md) | The declared access model and the `sdlc-config` CLI |
 | skills | SKILL.md files | [skills/](../skills/README.md) | Instructions for every drafting, implementing and reviewing step |

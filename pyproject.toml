@@ -30,6 +30,7 @@ members = [
     "knowledge_search",
     "event_gateway",
     "knowledge_ingest",
+    "live_tasks",
     "code_workspace",
     "interactive_agents/user_agent",
     "event_based_agents/ci_workflow_agent",
@@ -57,6 +58,7 @@ sdlc-a2a-router = { workspace = true }
 sdlc-knowledge-search = { workspace = true }
 sdlc-event-gateway = { workspace = true }
 sdlc-knowledge-ingest = { workspace = true }
+sdlc-live-tasks = { workspace = true }
 sdlc-code-workspace = { workspace = true }
 sdlc-user-agent = { workspace = true }
 sdlc-ci-workflow-agent = { workspace = true }

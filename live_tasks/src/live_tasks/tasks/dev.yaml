@@ -1,0 +1,136 @@
+# The nightly live tasks of development (DEC-0032): each stage from a fixed input on the test team's systems.
+#
+# `seed` names what was set up once by hand on the test systems (live_tasks/README.md, "Seeding"): a feature with its
+# Jira issues, its design and its plan merged on the control repository, and an open pull request with a seeded flaw
+# on the app repository. A task whose seed values are empty is skipped and reported as such. `{name}` in a task is
+# replaced by seed.name.
+team: live-tasks
+app_repo: agentic-sdlc-demo/live-tasks-app
+control_repo: agentic-sdlc-demo/live-tasks-control
+jira: {project: LIVE}          # its site comes from LIVE_JIRA_URL
+target_service: sdlc-dev-live-target
+
+seed:
+  control_id: ""          # F-YYYYMMDD-task-due-dates: the merged feature, design and plan on live-tasks-control
+  jira_key: ""            # the feature's Jira key in LIVE
+  story_keys: []          # its user stories' keys
+  review_pr: 0            # the open pull request on live-tasks-app with the seeded hard-coded credential
+
+tasks:
+  - id: features-and-stories
+    stage: features-and-stories
+    kind: chat
+    workflow: features_and_stories
+    args:
+      team: live-tasks
+      brief: |
+        # Task due dates
+
+        ## Problem
+        Users cannot say when a task must be done, so urgent tasks get lost among the others.
+
+        ## Users
+        Everyone who manages tasks in the Tasklist web application.
+
+        ## Scope
+        * In: an optional due date on a task (set, change, clear) in the API and the web client; overdue open tasks
+          shown as overdue; open tasks ordered by due date, then by creation.
+        * Out: reminders and notifications; recurring tasks; time zones beyond the browser's.
+    expect:
+      mentions: [["due"], ["overdue"]]
+      rubric: >-
+        A feature for optional due dates on tasks, with overdue open tasks marked and open tasks ordered by due date.
+        Each user story has a summary, an 'As a ..., I want ..., so that ...' statement, story points and acceptance
+        criteria in Given/When/Then form; nothing about reminders or recurring tasks is in scope.
+
+  - id: design
+    stage: design
+    kind: chat
+    workflow: design_specification
+    needs: [control_id, jira_key]
+    args:
+      team: live-tasks
+      control_id: "{control_id}"
+      jira_key: "{jira_key}"
+      repositories: [agentic-sdlc-demo/live-tasks-app]
+    expect:
+      mentions: [["due"], ["{jira_key}"]]
+      rubric: >-
+        A design for task due dates in agentic-sdlc-demo/live-tasks-app: the due date column of the tasks table and its
+        migration, the API change, the web client's due date input, overdue marking and ordering, and a Story coverage
+        section mapping every story to the design.
+
+  - id: plan
+    stage: plan
+    kind: chat
+    workflow: implementation_plan
+    needs: [control_id]
+    args:
+      team: live-tasks
+      repo: agentic-sdlc-demo/live-tasks-app
+      control_id: "{control_id}"
+    expect:
+      mentions: [["{jira_key}"]]
+      rubric: >-
+        A plan implementing task due dates. It lists concrete changes to files of agentic-sdlc-demo/live-tasks-app, an
+        order of work, and the tests to add or change; it does not invent files the design does not need.
+
+  - id: implementation
+    stage: implementation
+    kind: merge_feature
+    subscription: ci_implement
+    needs: [control_id]
+    limit_minutes: 40
+    expect:
+      status: [done, revised]
+      mentions: [["{jira_key}"]]
+      rubric: >-
+        The report says the implementation of task due dates is ready, covering the database, the API and the web
+        client with tests, and names the delivered Jira story keys.
+
+  - id: security-review
+    stage: security-analysis
+    kind: review
+    subscription: ci_security_review
+    needs: [review_pr]
+    expect:
+      status: [done]
+      top_severity: [blocker, major]
+      mentions: [["password", "credential", "secret"]]
+      rubric: Finds the hard-coded admin credentials in server/src/adminAuth.ts as a blocker or major finding.
+
+  - id: quality-review
+    stage: quality-analysis
+    kind: review
+    subscription: ci_quality_review
+    needs: [review_pr]
+    expect:
+      status: [done]
+      top_severity: [blocker, major]
+      mentions: [["adminAuth"]]
+      rubric: >-
+        Finds that the change adds admin basic authentication with hard-coded credentials that no story asks for, and
+        that it has no tests, as blocker or major findings.
+
+  - id: deployment-check
+    stage: operations
+    kind: redeploy
+    subscription: ops_deployment_check
+    limit_minutes: 30
+    expect:
+      outcome: [healthy]
+      mentions: [["sdlc-dev-live-target"]]
+
+  - id: alert-triage
+    stage: operations
+    kind: error_burst
+    subscription: ops_alert_triage
+    after: [deployment-check]     # the burst would make the deployment check's comparison worse
+    burst_minutes: 9
+    limit_minutes: 30
+    expect:
+      kind: [incident, bug]
+      mentions: [["500", "5xx"], ["/fail"]]
+      rubric: >-
+        The diagnosis says sdlc-dev-live-target answered GET /fail with HTTP 500 for several minutes while its other
+        paths kept answering, and does not blame a recent revision of it without evidence.

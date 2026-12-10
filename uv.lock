@@ -26,6 +26,7 @@ members = [
     "sdlc-knowledge",
     "sdlc-knowledge-ingest",
     "sdlc-knowledge-search",
+    "sdlc-live-tasks",
     "sdlc-logging",
     "sdlc-operations-agent",
     "sdlc-policy",
@@ -2229,6 +2230,29 @@ requires-dist = [
     { name = "sdlc-knowledge", editable = "libs/sdlc_knowledge" },
     { name = "sdlc-logging", editable = "libs/sdlc_logging" },
     { name = "sdlc-service", editable = "libs/sdlc_service" },
+]
+
+[[package]]
+name = "sdlc-live-tasks"
+version = "0.1.0"
+source = { editable = "live_tasks" }
+dependencies = [
+    { name = "google-auth" },
+    { name = "google-genai" },
+    { name = "httpx" },
+    { name = "pyyaml" },
+    { name = "sdlc-evals" },
+    { name = "sdlc-logging" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "google-auth", specifier = ">=2.40" },
+    { name = "google-genai", specifier = ">=1.20" },
+    { name = "httpx", specifier = ">=0.28" },
+    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "sdlc-evals", editable = "libs/sdlc_evals" },
+    { name = "sdlc-logging", editable = "libs/sdlc_logging" },
 ]
 
 [[package]]

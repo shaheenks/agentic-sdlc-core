@@ -109,3 +109,6 @@ notes on a tag, triage a new defect. This component turns schedules and events i
   event runner waits until then. Each agent runs on its own engine (`AGENT_URLS`; `AGENT_URL` stays
   ci_workflow_agent's), and a run of an agent without one is skipped. `/a2a` takes `confirm` for an incident or bug
   record's pull request merged on the control repository by a person (`ops_confirm`).
+- [DEC-0032](../decisions/DEC-0032.md): a simulated event comes from any surface that `surfaces.yaml` marks
+  `simulates` (sdlc_ui, and `live_tasks`, the nightly [live tasks](live-tasks.md)), never from a system one; the rest
+  of the checks are unchanged.

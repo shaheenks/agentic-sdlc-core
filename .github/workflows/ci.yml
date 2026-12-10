@@ -49,6 +49,7 @@ jobs:
           - knowledge_search
           - event_gateway
           - knowledge_ingest
+          - live_tasks
           - code_workspace
           - interactive_agents/user_agent
           - event_based_agents/ci_workflow_agent
@@ -127,6 +128,7 @@ jobs:
           - knowledge_search
           - event_gateway
           - knowledge_ingest
+          - live_tasks
           - code_workspace
           - interactive_agents/user_agent
     steps:

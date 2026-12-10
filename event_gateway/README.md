@@ -45,7 +45,8 @@ flowchart LR
   subscription, and what a request added (`repo`, `feedback`, `revision`). Each run is claimed once under
   `events/claims/`, so a webhook, a simulation and a request for the same facts start one run. `ci_implement` runs
   once per `features/<id>/plan-<repo>.md` in the merged feature.
-- **Simulated events** (`GET|POST /simulate`, sdlc_ui only, [DEC-0016](../spec/decisions/DEC-0016.md)): sdlc_ui
+- **Simulated events** (`GET|POST /simulate`, [DEC-0016](../spec/decisions/DEC-0016.md)): only a surface marked
+  `simulates` in `surfaces.yaml` (sdlc_ui, and the nightly live tasks, [DEC-0032](../spec/decisions/DEC-0032.md))
   proves itself with its ID token and forwards the user, who must be in a team in `simulation.teams`. `POST` takes
   `{team, subscription, repository, number}`; the gateway reads the pull request from the provider and the event
   takes the webhook's path, marked `simulated`.

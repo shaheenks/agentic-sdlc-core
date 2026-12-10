@@ -95,6 +95,7 @@ The full picture is in [docs/architecture.md](docs/architecture.md).
 | `event_gateway/` | Webhooks, requests and the event runner | [event_gateway](event_gateway/README.md) |
 | `code_workspace/` | Build-and-test job | [code_workspace](code_workspace/README.md) |
 | `knowledge_ingest/`, `knowledge_search/` | Knowledge pipeline and search | [ingest](knowledge_ingest/README.md), [search](knowledge_search/README.md) |
+| `live_tasks/` | Nightly live tasks in development | [live_tasks](live_tasks/README.md) |
 | `config/` | The declared access model and `sdlc-config` | [config](config/README.md) |
 | `skills/` | SKILL.md instructions for every step | [skills](skills/README.md) |
 | `libs/` | Shared Python libraries | [list](docs/architecture.md#components) |

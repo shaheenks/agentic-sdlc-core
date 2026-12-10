@@ -173,6 +173,11 @@ def test_missing_environment_warns_but_validates(config_dir, capsys):
             "gemini_enterprise: an A2A surface is used by people; it cannot be a system one",
         ),
         (
+            "surfaces.yaml",
+            lambda d: d["surfaces"]["event_agents"].update({"simulates": True}),
+            "event_agents: a system surface never speaks for a user, so it cannot simulate",
+        ),
+        (
             "env/example/identity.yaml",
             lambda d: d["clients"].update({"sdlc_ui": ["111-x.apps.googleusercontent.com"]}),
             "clients: 'sdlc_ui' is not an A2A surface (a2a: true)",

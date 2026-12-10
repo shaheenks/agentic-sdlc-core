@@ -95,6 +95,7 @@ nav:
       - Platform:
           - "Build Packaging": components/build-packaging.md
           - "GCP Foundation": components/gcp-foundation.md
+          - "Live tasks": components/live-tasks.md
           - "Observability": components/observability.md
           - "Secrets": components/secrets.md
   - Requirements:
@@ -274,6 +275,7 @@ nav:
       - "DEC-0029 Who may merge is the provider's branch rules' to enforce; declaring the system connection's account is optional": decisions/DEC-0029.md
       - "DEC-0030 Phase 6: operations_agent on its own engine, Google Cloud alerts as webhooks to the event gateway, read-only diagnosis tools, incident records as team artifacts, and a Jira issue only after a team member confirms and the record is merged on the control repository": decisions/DEC-0030.md
       - "DEC-0031 Phase 7: agents evaluated in two layers, recorded cases with the real model on every change that can alter their behaviour and live tasks nightly in development, with hardening from what phases 5 and 6 showed": decisions/DEC-0031.md
+      - "DEC-0032 Live tasks: a nightly job in development runs each stage from a fixed input as a test user on a test team with its own repositories and Jira project, checks what it produced, and cleans up": decisions/DEC-0032.md
   - Traceability: traceability.md
   - Change log: log.md
   - Docs:

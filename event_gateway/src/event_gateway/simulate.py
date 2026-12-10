@@ -1,7 +1,8 @@
 """Simulated events from sdlc_ui, until the webhooks are set up (FR-TRIG-006, DEC-0016).
 
-Only sdlc_ui may send one, proven like every call it makes for a user (a declared caller of its surface,
-DEC-0010), and only for a team that is both in the environment's `simulation.teams` and one of the user's teams.
+Only a surface marked `simulates` may send one (sdlc_ui's Events page, DEC-0016; the nightly live tasks,
+DEC-0032), proven like every call it makes for a user (a declared caller of its surface, DEC-0010), and only for a
+team that is both in the environment's `simulation.teams` and one of the user's teams.
 The user names the subscription and the subject; for a pull request the gateway reads the base and head branches,
 the merge and who merged it from the provider, with the machine user's connection, so the event carries facts and
 not what the form claims. The event then goes through the same triage, claim and hand-off as a verified webhook.
@@ -19,7 +20,6 @@ from sdlc_identity import Identity, IdentitySettings, Rejected, identify
 
 from event_gateway.triage import Event
 
-SIMULATING_SURFACE = "sdlc_ui"  # DEC-0016: the only surface that may send a simulated event
 PULL_REQUEST = "pull_request"
 ACTION = re.compile(r"^[a-z_]{1,40}$")
 REPO = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$")
@@ -32,15 +32,16 @@ class Refused(Exception):
 
 
 async def simulating_user(headers: Mapping[str, str], config: Mapping[str, Any], tokens, *, env: str, audience: str):
-    """The user sdlc_ui sends a simulation for, or `Refused`."""
+    """The user a simulating surface sends a simulation for, or `Refused`."""
     try:
         identity: Identity = await identify(
             headers, IdentitySettings.from_config(config), tokens, env=env, audiences=[audience]
         )
     except Rejected as exc:
         raise Refused(401, "unauthorized", exc.reason) from None
-    if identity.surface != SIMULATING_SURFACE:
-        raise Refused(403, "wrong_surface", "simulated events come from sdlc_ui only")
+    surface = (config.get("surfaces") or {}).get(identity.surface) or {}
+    if not surface.get("simulates") or surface.get("system"):
+        raise Refused(403, "wrong_surface", "simulated events come only from a surface that simulates")
     return identity
 
 

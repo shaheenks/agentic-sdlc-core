@@ -28,6 +28,10 @@
             "type": "boolean",
             "description": "true: a surface of unattended runs, used only by the system identity (env/<env>/system.yaml), never by users (DEC-0015)."
           },
+          "simulates": {
+            "type": "boolean",
+            "description": "true: its declared callers may send simulated events to the event gateway for a member of a team in system.simulation.teams (DEC-0016, DEC-0032)."
+          },
           "a2a": {
             "type": "boolean",
             "description": "true: a surface reached through the A2A router; its users' Google tokens are issued to the OAuth clients under identity.clients.<surface> and verified at the router (DEC-0017)."

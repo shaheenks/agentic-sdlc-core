@@ -192,3 +192,58 @@ variable "vertex_ai_monthly_budget" {
   type        = number
   default     = 100
 }
+
+# Phase 7: the nightly live tasks (DEC-0032) ---------------------------------------------------------------------------
+
+variable "live_tasks_image" {
+  description = "The live tasks' image (live_tasks/Dockerfile): the nightly job and its target service. Empty: neither is created."
+  type        = string
+  default     = ""
+}
+
+variable "live_tasks_schedule" {
+  description = "When the live tasks run (cron, in live_tasks_time_zone). Empty: by hand only."
+  type        = string
+  default     = "0 2 * * *"
+}
+
+variable "live_tasks_time_zone" {
+  type    = string
+  default = "Europe/Berlin"
+}
+
+variable "live_tasks_runners" {
+  description = "Who may start a night by hand (user:, group: members)."
+  type        = list(string)
+  default     = []
+}
+
+variable "live_user_id" {
+  description = "The test user's Google account ID (the `sub` sdlc_ui sees), as whom the job opens user_agent sessions."
+  type        = string
+  default     = ""
+}
+
+variable "live_user_email" {
+  description = "The test user's email, a member of the team live-tasks only (config/env/<env>/users.yaml)."
+  type        = string
+  default     = ""
+}
+
+variable "live_jira_url" {
+  description = "The Jira site of the test project, for the cleanup."
+  type        = string
+  default     = ""
+}
+
+variable "live_jira_email" {
+  description = "The account of the live-tasks-jira token."
+  type        = string
+  default     = ""
+}
+
+variable "live_tasks_judge_model" {
+  type    = string
+  default = "gemini-3.8-flash"
+}
+

@@ -15,6 +15,8 @@ locals {
     "system-pat-github"       = ["event_agent_mcp", "code_workspace", "event_gateway"] # the gateway: simulated events (DEC-0016)
     "system-pat-bitbucket"    = ["event_agent_mcp", "code_workspace"]
     "system-pat-jira"         = ["event_agent_mcp"]
+    "live-tasks-github"       = ["live_tasks"] # DEC-0032: a token limited to the two test repositories
+    "live-tasks-jira"         = ["live_tasks"] # DEC-0032: a token whose account works only in the test project
   }
   secret_access = merge([
     for secret, readers in local.secrets : { for r in readers : "${secret}/${r}" => { secret = secret, reader = r } }

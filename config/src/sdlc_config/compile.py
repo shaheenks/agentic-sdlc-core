@@ -438,6 +438,10 @@ def _cross_check(config: dict, users: dict, problems: list[str], warnings: list[
 
     identity, where = config["identity"], f"env/{env}/identity.yaml"
     for surface_id, entry in surfaces.items():
+        if entry.get("simulates") and entry.get("system"):
+            problems.append(
+                f"surfaces.yaml: {surface_id}: a system surface never speaks for a user, so it cannot simulate"
+            )
         if entry.get("a2a") and entry.get("system"):
             problems.append(f"surfaces.yaml: {surface_id}: an A2A surface is used by people; it cannot be a system one")
         elif entry.get("a2a") and not identity["clients"].get(surface_id):
