@@ -1,4 +1,4 @@
-// Runs once when a server instance starts (next dev, next start, the standalone image), before any request: the
+// Runs once when a server instance starts (next dev, npm start, the image), before any request: the
 // CopilotKit runtime reads its telemetry switch from the environment when it is first loaded, on the first request.
 //
 // CopilotKit's telemetry is off. This service talks to its own backends only (the browser to this origin only);

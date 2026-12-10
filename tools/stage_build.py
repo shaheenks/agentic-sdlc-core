@@ -428,7 +428,7 @@ def copy_terraform(folder: Path) -> None:
 
 def copy_as_is(component: Path, folder: Path) -> Path:
     """A component that already builds from its own folder, copied unchanged: every file git sees there (tracked, or
-    new and not ignored), so local output such as node_modules/ and .next/ stays out."""
+    new and not ignored), so local output such as node_modules/ and dist/ stays out."""
     if folder.exists():
         shutil.rmtree(folder)
     source = component.relative_to(ROOT).as_posix()

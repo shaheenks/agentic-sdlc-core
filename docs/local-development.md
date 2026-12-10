@@ -101,7 +101,7 @@ mounted.
 
 | Service | Port | Notes |
 |---|---|---|
-| sdlc-ui | 3000 | `SDLC_AUTH=local`: a fixed user stands in for IAP |
+| sdlc-ui | 3000 (8080 in the container) | `SDLC_AUTH=local`: a fixed user stands in for IAP |
 | user-agent-mcp | 8080 | `curl -H "X-SDLC-Surface: sdlc_ui" -H "X-SDLC-User-Id: 1001" -H "X-SDLC-User-Email: you@example.test" localhost:8080/api/me` |
 | a2a-router | 8082 | Needs `CONFIG_SOURCE`, `PUBLIC_URL`, `AGENT_URL` and `STORE_DIR`; not part of the default local flow |
 | knowledge-search | 8083 | Reads `.data/knowledge` |

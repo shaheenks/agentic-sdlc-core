@@ -34,7 +34,7 @@ flowchart LR
 - **Font**: Roboto (variable, Latin, OFL-1.1) from the pinned `@fontsource-variable/roboto` package through
   `next/font/local`, so the build fetches nothing beyond npm.
 - **No telemetry** (`instrumentation.ts`): CopilotKit's usage telemetry is off. `register()` sets
-  `COPILOTKIT_TELEMETRY_DISABLED=true` when a server instance starts (dev, `next start`, the image), before any
+  `COPILOTKIT_TELEMETRY_DISABLED=true` when a server instance starts (dev, `npm start`, the image), before any
   request; the runtime passes it on to CopilotKit's browser code (`telemetryDisabled` in `/api/copilotkit/info`).
   Nothing to set per environment.
 - **Artifact comments** (`lib/artifactComments.ts`): the user comments on a selection or lines of an artifact and
@@ -65,7 +65,8 @@ reaches a backend except in a message the user sends:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PORT` | `3000` | Port (Cloud Run sets it) |
+| `PORT` | `8080` | Port (Cloud Run sets it) |
+| `BIND_HOST` | `0.0.0.0` | Address to listen on (not `HOSTNAME`, which shells and container runtimes set to the machine's name) |
 | `SDLC_ENV` | - | Environment; `local` allows the local settings below |
 | `SDLC_AUTH` | `iap` | `iap`, or `local` with `SDLC_LOCAL_USER_ID` and `SDLC_LOCAL_USER_EMAIL` |
 | `SDLC_IAP_AUDIENCE` | - | `/projects/<number>/locations/<region>/services/sdlc-ui` |
@@ -82,8 +83,15 @@ reaches a backend except in a message the user sends:
 cd sdlc_ui
 npm ci
 npm run typecheck && npm test && npm run build
+npm start                        # serves the build on http://localhost:8080
 docker build -t sdlc-ui .        # this folder is the build context
 ```
+
+No Next.js CLI outside `npm run dev`: [index.js](index.js) (CommonJS, the package's `main`) builds with Next's build
+function when run (`npm run build` is `node index.js`, output in `dist/`) and exports `start()`, a server through
+Next's `next()` API (`npm start` and the image run `node -e "require('./index.js').start()"`). The image holds
+`/app/index.js`, `/app/dist`, `/app/next.config.ts` (Next's router reads `distDir` from it) and the production
+`node_modules`.
 
 ## Run locally
 

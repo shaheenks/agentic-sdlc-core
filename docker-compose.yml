@@ -118,7 +118,7 @@ services:
     <<: *common
     environment:
       <<: *common-env
-      PORT: "3000"
+      PORT: "8080"
       # Locally a fixed user stands in for IAP (SDLC_ENV=local only).
       SDLC_AUTH: ${SDLC_AUTH:-local}
       SDLC_LOCAL_USER_ID: ${SDLC_LOCAL_USER_ID:-}
@@ -130,4 +130,4 @@ services:
       SDLC_EVENTS_URL: ${SDLC_EVENTS_URL:-}
       SDLC_EVENTS_AUTH: ${SDLC_EVENTS_AUTH:-none}
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3000:8080"  # host 3000: user-agent-mcp has 8080
