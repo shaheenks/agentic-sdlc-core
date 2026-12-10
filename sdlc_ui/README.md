@@ -67,6 +67,7 @@ reaches a backend except in a message the user sends:
 |---|---|---|
 | `PORT` | `8080` | Port (Cloud Run sets it) |
 | `BIND_HOST` | `0.0.0.0` | Address to listen on (not `HOSTNAME`, which shells and container runtimes set to the machine's name) |
+| `KEEP_ALIVE_TIMEOUT` | - | Milliseconds an idle connection is kept open (Next's default when unset) |
 | `SDLC_ENV` | - | Environment; `local` allows the local settings below |
 | `SDLC_AUTH` | `iap` | `iap`, or `local` with `SDLC_LOCAL_USER_ID` and `SDLC_LOCAL_USER_EMAIL` |
 | `SDLC_IAP_AUDIENCE` | - | `/projects/<number>/locations/<region>/services/sdlc-ui` |
@@ -87,11 +88,12 @@ npm start                        # serves the build on http://localhost:8080
 docker build -t sdlc-ui .        # this folder is the build context
 ```
 
-No Next.js CLI outside `npm run dev`: [index.js](index.js) (CommonJS, the package's `main`) builds with Next's build
-function when run (`npm run build` is `node index.js`, output in `dist/`) and exports `start()`, Next's standalone
-server (`npm start` and the image run `node -e "require('./index.js').start()"`). The image holds
-`/app/index.js`, `/app/dist` and the standalone output's traced `node_modules` (`output: "standalone"`); `start()`
-runs Next's standalone server with the configuration the build saved in `dist/required-server-files.json`.
+No `next` command outside `npm run dev`, and no Next.js telemetry (`NEXT_TELEMETRY_DISABLED=1`): `npm run build`
+runs Next's build from its package (`node` on `next/dist/bin/next build`, output in `dist/`), and
+[index.js](index.js) (CommonJS, the package's `main`) is the server: `npm start` and the image run `node index.js`. The
+image holds `/app/index.js`, `/app/dist` and the standalone output's traced `node_modules` (`output: "standalone"`);
+index.js runs Next's standalone server with the configuration the build saved in `dist/required-server-files.json`,
+and exits 1 with a message if it cannot start (no build in `dist/`, the port in use).
 
 ## Run locally
 

@@ -15,7 +15,7 @@ const csp = [
   "form-action 'self'",
 ].join("; ");
 
-// Build output in dist/: index.js builds and serves it without the Next.js CLI. `standalone` adds dist/standalone/
+// Build output in dist/ (npm run build); index.js serves it without the Next.js CLI. `standalone` adds dist/standalone/
 // with only the files the server needs; the image takes its dist/ and node_modules/ to /app.
 const nextConfig: NextConfig = {
   distDir: "dist",

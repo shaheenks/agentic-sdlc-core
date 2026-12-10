@@ -6,8 +6,8 @@
   "description": "sdlc_ui: the custom web UI and its backend-for-frontend in one container (phase 0 skeleton)",
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "node index.js",
-    "start": "node -e \"require('./index.js').start()\"",
+    "build": "node -e \"process.env.NODE_ENV='production'; process.env.NEXT_TELEMETRY_DISABLED='1'; require('child_process').execFileSync(process.execPath, [require.resolve('next/dist/bin/next'), 'build'], { stdio: 'inherit' })\"",
+    "start": "node index.js",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.ts"
   },
