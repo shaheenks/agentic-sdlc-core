@@ -11,10 +11,11 @@ jira: {project: LIVE}          # its site comes from LIVE_JIRA_URL
 target_service: sdlc-dev-live-target
 
 seed:
-  control_id: ""          # F-YYYYMMDD-task-due-dates: the merged feature, design and plan on live-tasks-control
-  jira_key: ""            # the feature's Jira key in LIVE
-  story_keys: []          # its user stories' keys
-  review_pr: 0            # the open pull request on live-tasks-app with the seeded hard-coded credential
+  # the merged feature, design and plan on live-tasks-control
+  control_id: F-20261210-task-due-dates-and-urgency-based-orderin
+  jira_key: LIVE-2                                # the feature's Jira key in LIVE
+  story_keys: [LIVE-3, LIVE-4, LIVE-5, LIVE-6]    # its user stories' keys
+  review_pr: 1                                    # the open pull request on live-tasks-app with the seeded flaw
 
 tasks:
   - id: features-and-stories

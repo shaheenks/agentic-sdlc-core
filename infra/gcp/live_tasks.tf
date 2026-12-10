@@ -74,7 +74,8 @@ resource "google_cloud_run_v2_service" "live_target" {
         value = "serve-target"
       }
       resources {
-        limits = { cpu = "1", memory = "256Mi" }
+        limits   = { cpu = "1", memory = "256Mi" }
+        cpu_idle = true # CPU only while serving a request (needed below 512 MiB)
       }
     }
   }
