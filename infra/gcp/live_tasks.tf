@@ -102,6 +102,15 @@ resource "google_service_account_iam_member" "live_tasks_deploys_target" {
   member             = "serviceAccount:${local.live_sa}"
 }
 
+# A deployment resolves the revision's image, so the job must be able to read it.
+resource "google_artifact_registry_repository_iam_member" "live_tasks_reads_images" {
+  count      = local.live_on ? 1 : 0
+  location   = google_artifact_registry_repository.images.location
+  repository = google_artifact_registry_repository.images.name
+  role       = "roles/artifactregistry.reader"
+  member     = "serviceAccount:${local.live_sa}"
+}
+
 resource "google_cloud_run_v2_job" "live_tasks" {
   count               = local.live_on ? 1 : 0
   name                = local.live_job_name

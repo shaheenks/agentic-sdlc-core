@@ -94,11 +94,12 @@ async def run(argv: list[str]) -> int:
                 return 0
 
         judge = None
+        genai = None  # kept for the whole night: a collected Client closes the HTTP client its models use
         if os.environ.get("JUDGE_MODEL"):
             from google.genai import Client
 
-            location = os.environ.get("MODEL_LOCATION", "eu")
-            judge = (Client(vertexai=True, project=project, location=location).aio.models, os.environ["JUDGE_MODEL"])
+            genai = Client(vertexai=True, project=project, location=os.environ.get("MODEL_LOCATION", "eu"))
+            judge = (genai.aio.models, os.environ["JUDGE_MODEL"])
         jira = None
         if os.environ.get("LIVE_JIRA_TOKEN"):
             jira = Jira(http, need("LIVE_JIRA_URL"), need("LIVE_JIRA_EMAIL"), os.environ["LIVE_JIRA_TOKEN"])

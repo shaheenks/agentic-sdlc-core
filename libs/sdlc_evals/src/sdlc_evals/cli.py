@@ -70,10 +70,12 @@ async def main(
     from sdlc_adk import gemini
 
     judge = None
+    genai = None  # kept for the whole run: a collected Client closes the HTTP client its models use
     if args.judge:
         from google.genai import Client
 
-        judge = (Client(vertexai=True, project=args.project, location=args.location).aio.models, args.judge)
+        genai = Client(vertexai=True, project=args.project, location=args.location)
+        judge = (genai.aio.models, args.judge)
 
     def model(name: str | None = None):
         return gemini(name or args.model, args.location, args.project)
