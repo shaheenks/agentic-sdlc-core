@@ -14,9 +14,10 @@
 import asyncio
 import base64
 import json
+import math
 import re
 from collections.abc import AsyncIterator, Awaitable, Callable
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -231,7 +232,9 @@ class Jira:
 
     async def resolve_created_since(self, project: str, since: datetime) -> list[str]:
         """Moves the project's open issues created since `since` to a done status; returns their keys."""
-        jql = f'project = "{project}" AND created >= "{since:%Y-%m-%d %H:%M}" AND statusCategory != Done'
+        # A relative time: Jira reads an absolute one in the account's own time zone, not UTC.
+        minutes = math.ceil((datetime.now(UTC) - since).total_seconds() / 60) + 1
+        jql = f'project = "{project}" AND created >= -{minutes}m AND statusCategory != Done'
         response = await self.http.get(
             f"{self.base}/rest/api/3/search/jql",
             headers=self.headers,

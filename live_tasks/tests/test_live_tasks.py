@@ -5,11 +5,13 @@ import asyncio
 import threading
 import urllib.error
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from http.server import ThreadingHTTPServer
 
+import httpx
 import pytest
 from live_tasks.checks import top_severity
+from live_tasks.clients import Jira
 from live_tasks.night import Clients, Night, Settings, answer_of, fill, record_of
 from live_tasks.target import Handler
 
@@ -219,6 +221,7 @@ def test_the_implementation_merges_a_fresh_feature_pull_request_and_follows_its_
     assert n.c.gateway.sent == [("ci_implement", CONTROL, 21, "closed")]
     assert result.run["subject"] == f"{CONTROL}#21"
     assert n.c.jira.since == NOW  # the cleanup resolves the night's Jira tasks
+    assert n.cleaned == {"implementation": "closed", "jira": ["LIVE-9"]}  # and the report keeps what it did
 
 
 def test_both_reviews_share_one_new_commit_on_the_seeded_pull_request():
@@ -247,6 +250,8 @@ def test_a_run_that_never_ends_times_out_as_an_error():
 def test_helpers():
     assert record_of("ci_implement:abc") == "events/runs/ci_implement-abc-run.json"
     assert fill({"a": ["{x}-y", "{missing}"]}, {"x": 1}) == {"a": ["1-y", "{missing}"]}
+    keys = {"jira_key": "LIVE-2", "story_keys": ["LIVE-3", "LIVE-4"]}
+    assert fill([["{jira_key}", "{story_keys}"]], keys) == [["LIVE-2", "LIVE-3", "LIVE-4"]]
     events = [
         {"author": "user", "content": {"parts": [{"text": '{"no": 1}'}]}},
         {"author": "a", "content": {"parts": [{"text": "thinking", "thought": True}, {"text": '{"ok": 2}'}]}},
@@ -269,3 +274,25 @@ def test_the_target_fails_only_on_purpose(target):
     with pytest.raises(urllib.error.HTTPError) as failed:
         urllib.request.urlopen(f"{target}/fail")
     assert failed.value.code == 500
+
+
+def test_the_jira_cleanup_searches_by_a_relative_time_and_resolves_what_it_finds():
+    seen = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        seen.append((request.method, request.url.path, request.url.params.get("jql")))
+        if request.url.path.endswith("/search/jql"):
+            return httpx.Response(200, json={"issues": [{"key": "LIVE-9"}]})
+        if request.method == "GET":
+            return httpx.Response(200, json={"transitions": [{"id": "31", "to": {"statusCategory": {"key": "done"}}}]})
+        return httpx.Response(204)
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as http:
+            jira = Jira(http, "https://jira.example.test/", "a@example.test", "t")
+            return await jira.resolve_created_since("LIVE", datetime.now(UTC) - timedelta(minutes=42, seconds=10))
+
+    assert asyncio.run(go()) == ["LIVE-9"]
+    # Jira reads an absolute time in the account's time zone: a relative one covers the night wherever it is.
+    assert seen[0][2] == 'project = "LIVE" AND created >= -44m AND statusCategory != Done'
+    assert seen[-1][:2] == ("POST", "/rest/api/3/issue/LIVE-9/transitions")

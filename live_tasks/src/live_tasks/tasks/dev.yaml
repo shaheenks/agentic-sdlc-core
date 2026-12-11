@@ -84,7 +84,7 @@ tasks:
     limit_minutes: 40
     expect:
       status: [done, revised]
-      mentions: [["{jira_key}"]]
+      mentions: [["{jira_key}", "{story_keys}"]]   # an agent pull request carries its stories' or feature's keys
       rubric: >-
         The report says the implementation of task due dates is ready, covering the database, the API and the web
         client with tests, and names the delivered Jira story keys.

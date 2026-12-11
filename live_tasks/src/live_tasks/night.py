@@ -72,11 +72,19 @@ def record_of(run_id: str) -> str:
 
 
 def fill(value: Any, seed: dict[str, Any]) -> Any:
-    """`{name}` in every string of a task replaced by seed[name]."""
+    """`{name}` in every string of a task replaced by seed[name]; a list item that is only `{name}` of a list seed
+    value becomes that list's items."""
     if isinstance(value, str):
         return re.sub(r"\{(\w+)\}", lambda m: str(seed.get(m.group(1), m.group(0))), value)
     if isinstance(value, list):
-        return [fill(v, seed) for v in value]
+        filled: list[Any] = []
+        for v in value:
+            whole = re.fullmatch(r"\{(\w+)\}", v) if isinstance(v, str) else None
+            if whole and isinstance(seed.get(whole.group(1)), list):
+                filled.extend(seed[whole.group(1)])
+            else:
+                filled.append(fill(v, seed))
+        return filled
     if isinstance(value, dict):
         return {k: fill(v, seed) for k, v in value.items()}
     return value
@@ -96,6 +104,7 @@ class Night:
         self.done: dict[str, asyncio.Event] = {t["id"]: asyncio.Event() for t in plan["tasks"]}
         self._review_push: asyncio.Task | None = None
         self.implementation_branch = ""
+        self.cleaned: dict[str, Any] = {}
 
     # The night -------------------------------------------------------------------------------------------------------
 
@@ -105,7 +114,7 @@ class Night:
             if t not in tasks:
                 self.done[t["id"]].set()
         results = await asyncio.gather(*(self._task(t) for t in tasks))
-        await self.cleanup()
+        self.cleaned = await self.cleanup()
         return list(results)
 
     async def _task(self, task: dict[str, Any]) -> TaskResult:
@@ -335,4 +344,5 @@ def report(results: list[TaskResult], night: Night, commit: str) -> dict[str, An
         "passed": sum(r.status == "passed" for r in results),
         "ran": len(ran),
         "tasks": [r.__dict__ for r in results],
+        "cleanup": night.cleaned,
     }
