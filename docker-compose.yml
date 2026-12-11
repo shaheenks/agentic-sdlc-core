@@ -1,6 +1,7 @@
 # Local stack (NFR-OPS-002). Profiles are environment files:
 #   docker compose --env-file compose/local.env up --build     everything local
 #   docker compose --env-file compose/gcp-dev.env up --build   Google Cloud dependencies in the development project
+# a2a-router, event-gateway and event-agent-mcp are in the `events` profile (--profile events), off by default.
 # Services publish on 127.0.0.1 only. Copy compose/gcp-dev.env.example to compose/gcp-dev.env and fill it in;
 # that file is git-ignored.
 name: agentic-sdlc-v2
@@ -39,6 +40,7 @@ services:
       - "127.0.0.1:8080:8080"
 
   event-agent-mcp:
+    profiles: [events]  # not started by a plain `up`: it needs settings compose does not give it
     build:
       context: .
       dockerfile: mcp_servers/event_agent_mcp/Dockerfile
@@ -53,6 +55,7 @@ services:
       - "127.0.0.1:8081:8081"
 
   a2a-router:
+    profiles: [events]  # not started by a plain `up`: it needs settings compose does not give it
     build:
       context: .
       dockerfile: a2a_router/Dockerfile
@@ -83,6 +86,7 @@ services:
       - "127.0.0.1:8083:8083"
 
   event-gateway:
+    profiles: [events]  # not started by a plain `up`: it needs settings compose does not give it
     build:
       context: .
       dockerfile: event_gateway/Dockerfile

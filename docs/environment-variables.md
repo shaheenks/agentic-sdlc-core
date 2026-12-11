@@ -51,7 +51,7 @@ Common to every Python service:
 | `CONFIG_SOURCE` | required | `gs://<config bucket>` | Published bundles |
 | `PUBLIC_URL` | required | service URL | Audience of callers' ID tokens (`/simulate`, `/a2a`) |
 | `AGENT_URLS` | `AGENT_URLS` or `AGENT_URL` | each event agent's engine URL | `ci_workflow_agent=<URL>,operations_agent=<URL>` (DEC-0030) |
-| `AGENT_URL` | - | ci_workflow_agent's engine URL, when `AGENT_URLS` does not name it | `https://<region>-aiplatform.googleapis.com/v1/<engine>` |
+| `AGENT_URL` | - | - | ci_workflow_agent's engine (`https://<region>-aiplatform.googleapis.com/v1/<engine>`) when `AGENT_URLS` does not name it, as for a gateway started by hand |
 | `AGENT_AUTH` | `google` | `google` | `none` only locally |
 | `EVENTS_BUCKET` | required on GCP | events bucket | Where `events/` lives |
 | `EVENTS_DIR` | - | - | A folder instead of `EVENTS_BUCKET`, local only |
@@ -109,7 +109,7 @@ Common to every Python service:
 |---|---|---|---|
 | `STORE_MOUNT_PATH` | required | `/data/store` | Mount of the artifact bucket |
 | `REQUEST_PATH` | set per execution | by event_agent_mcp | `artifacts/system/runs/<run>/workspace-<n>` |
-| `WORKSPACE_MODE` | `system` | `system` | The only mode |
+| `WORKSPACE_MODE` | `system` | default | The only mode |
 | `SYSTEM_TOKEN_<PROVIDER>` | - | `SYSTEM_TOKEN_GITHUB` | Machine user's token, given to git as an HTTP header only |
 | `WORKSPACE_TIMEOUT_SECONDS` | `1100` | set | All commands of one execution |
 | `WORKSPACE_GIT_NAME`, `WORKSPACE_GIT_EMAIL` | `ci_workflow_agent` | defaults | Commit author |
@@ -121,7 +121,7 @@ Set by [deploy.py](../interactive_agents/user_agent/deploy.py) from its flags an
 | Variable | Default | Meaning |
 |---|---|---|
 | `SDLC_MCP_URL` | `http://127.0.0.1:8080/mcp` | user_agent_mcp's MCP endpoint |
-| `SDLC_MCP_AUDIENCE` | `SDLC_MCP_URL` | Audience of the runtime's ID token |
+| `SDLC_MCP_AUDIENCE` | the URL without `/mcp` | Audience of the runtime's ID token |
 | `SDLC_CALLER_AUTH` | `id_token` | `none` against a local user_agent_mcp in `trusted_header` mode |
 | `SDLC_MCP_TIMEOUT` | `30` (deploy: `60`) | Seconds per MCP call |
 | `SDLC_EVENTS_URL`, `SDLC_EVENTS_AUDIENCE` | - | The event gateway, for implementation and review requests over A2A; unset: requests answer `unavailable` |
@@ -138,7 +138,7 @@ Set by [deploy.py](../interactive_agents/user_agent/deploy.py) from its flags an
 | `SDLC_MCP_URL` | `http://127.0.0.1:8081/mcp` | event_agent_mcp |
 | `SDLC_MCP_AUDIENCE` | the URL without `/mcp` | Audience of the runtime's ID token |
 | `SDLC_CALLER_AUTH` | `id_token` | `none` only against a local event_agent_mcp |
-| `SDLC_MCP_TIMEOUT` | `30` (deploy: `1300`) | Seconds per MCP call (a Code Workspace run takes minutes) |
+| `SDLC_MCP_TIMEOUT` | `60` (deploy: `1300`) | Seconds per MCP call (a Code Workspace run takes minutes) |
 | `SDLC_AGENT_MODEL`, `SDLC_REVIEW_MODEL` | `gemini-3.8-flash`, `gemini-3.5-flash` | Implementing and reviewing models |
 | `SDLC_MODEL_LOCATION` | `eu` | Vertex AI location |
 | `SDLC_SKILLS_DIR` | packaged | Skills folder override |
@@ -180,6 +180,7 @@ The same image is the target service with `LIVE_TASKS_COMMAND=serve-target` (and
 |---|---|---|---|
 | `PORT` | `8080` | set by Cloud Run | Port to listen on |
 | `BIND_HOST` | `0.0.0.0` | - | Address to listen on (not `HOSTNAME`, which shells and container runtimes set to the machine's name) |
+| `KEEP_ALIVE_TIMEOUT` | Next's default | - | Milliseconds an idle connection is kept open |
 | `SDLC_AUTH` | `iap` | `iap` | `iap`, or `local` with the two variables below (local only) |
 | `SDLC_LOCAL_USER_ID`, `SDLC_LOCAL_USER_EMAIL` | - | - | The fixed local user |
 | `SDLC_IAP_AUDIENCE` | - | `/projects/<number>/locations/<region>/services/sdlc-ui` | IAP assertion audience |

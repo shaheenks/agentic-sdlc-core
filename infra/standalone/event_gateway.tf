@@ -19,8 +19,7 @@ locals {
     PUBLIC_URL    = local.event_gateway_url
     EVENTS_BUCKET = google_storage_bucket.events.name
     RUNNER_JOB    = local.event_runner_job
-    AGENT_URL     = "${local.agent_api}/${local.ci_workflow_agent_name}"
-    # One engine per agent (DEC-0030); AGENT_URL stays ci_workflow_agent's.
+    # One engine per agent (DEC-0030).
     AGENT_URLS = join(",", concat(
       ["ci_workflow_agent=${local.agent_api}/${local.ci_workflow_agent_name}"],
       local.operations_agent_on ? ["operations_agent=${local.agent_api}/${local.operations_agent_name}"] : [],

@@ -56,7 +56,7 @@ local server), `deploy.py` (deployment).
 | Variable | Default | Meaning |
 |---|---|---|
 | `SDLC_MCP_URL` | `http://127.0.0.1:8080/mcp` | user_agent_mcp's MCP endpoint |
-| `SDLC_MCP_AUDIENCE` | `SDLC_MCP_URL` | Audience of the runtime's ID token (user_agent_mcp's `PUBLIC_URL`) |
+| `SDLC_MCP_AUDIENCE` | the URL without `/mcp` | Audience of the runtime's ID token (user_agent_mcp's `PUBLIC_URL`) |
 | `SDLC_CALLER_AUTH` | `id_token` | `none`: no ID token, for a local user_agent_mcp in `trusted_header` mode |
 | `SDLC_MCP_TIMEOUT` | `30` | Seconds per MCP call (deploy sets `60`) |
 | `SDLC_EVENTS_URL`, `SDLC_EVENTS_AUDIENCE` | - | The event gateway, for implementation and review requests; unset: those workflows answer `unavailable` |

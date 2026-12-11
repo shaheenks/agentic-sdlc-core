@@ -103,11 +103,11 @@ mounted.
 |---|---|---|
 | sdlc-ui | 3000 (8080 in the container) | `SDLC_AUTH=local`: a fixed user stands in for IAP |
 | user-agent-mcp | 8080 | `curl -H "X-SDLC-Surface: sdlc_ui" -H "X-SDLC-User-Id: 1001" -H "X-SDLC-User-Email: you@example.test" localhost:8080/api/me` |
-| a2a-router | 8082 | Needs `CONFIG_SOURCE`, `PUBLIC_URL`, `AGENT_URL` and `STORE_DIR`; not part of the default local flow |
+| a2a-router | 8082 | Profile `events` (off by default); needs `CONFIG_SOURCE`, `PUBLIC_URL`, `AGENT_URL` and `STORE_DIR` |
 | knowledge-search | 8083 | Reads `.data/knowledge` |
-| event-gateway | 8084 | Needs `CONFIG_SOURCE`, `PUBLIC_URL`, `AGENT_URL`, `EVENTS_DIR` and `TASKS_MODE=inline`; exits otherwise (fail closed) |
+| event-gateway | 8084 | Profile `events` (off by default); needs `CONFIG_SOURCE`, `PUBLIC_URL`, `AGENT_URLS`, `EVENTS_DIR` and `TASKS_MODE=inline`, and exits otherwise (fail closed) |
 | user-agent | 8085 | Agent Runtime's request shape at `/v1/local` |
-| event-agent-mcp | 8081 | Needs `CONFIG_SOURCE` and `STORE_MOUNT_PATH`; exits otherwise |
+| event-agent-mcp | 8081 | Profile `events` (off by default); needs `CONFIG_SOURCE`, and exits otherwise |
 
 All services publish on `127.0.0.1` only. `.data/` is git-ignored.
 

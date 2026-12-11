@@ -84,7 +84,8 @@ def test_id_tokens_are_cached():
 
 def test_caller_auth_setting():
     assert tokens_from_env("https://m/mcp", {"SDLC_CALLER_AUTH": "none"}) is None
-    assert tokens_from_env("https://m/mcp", {}).audience == "https://m/mcp"
+    assert tokens_from_env("https://m/mcp", {}).audience == "https://m"  # user_agent_mcp's PUBLIC_URL
+    assert tokens_from_env("https://m/mcp", {"SDLC_MCP_AUDIENCE": "https://a"}).audience == "https://a"
     with pytest.raises(ValueError):
         tokens_from_env("https://m/mcp", {"SDLC_CALLER_AUTH": "magic"})
 

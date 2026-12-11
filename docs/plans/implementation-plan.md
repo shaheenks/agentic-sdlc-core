@@ -557,15 +557,23 @@ Accepted in [DEC-0031](../../spec/decisions/DEC-0031.md) (2026-12-08). In progre
   when nothing else calls the model; beside the full ci run, the same runs took four to seven times longer, so
   the CI jobs run one eval set each and the gate job applies the 90% per stage. Variance seen: one quality review
   in three missed the deleted CSS of the list switcher; one readiness reviewer in 24 returned unreadable JSON.
-- Status (2026-12-10, milestone 4 built, not deployed): [DEC-0032](../../spec/decisions/DEC-0032.md) accepted and
+- Status (2026-12-11, milestone 4 deployed on development): [DEC-0032](../../spec/decisions/DEC-0032.md) accepted and
   amended. The test repositories `agentic-sdlc-demo/live-tasks-app` (a copy of app-source) and `live-tasks-control`
-  exist, each with a `main` ruleset. `live_tasks/`: the night's tasks from `tasks/dev.yaml`, each run followed
-  through the engines' sessions and the event runner's records and checked with `libs/sdlc_evals`; tested with faked
-  systems. The event gateway accepts simulated events from any surface marked `simulates` (sdlc_ui, `live_tasks`).
-  `infra/gcp/live_tasks.tf`: the job, its 02:00 schedule, its service account and grants, two secrets, and the target
-  service. To finish: the test user and the Jira project `LIVE`, the test user's connections, publishing development's
-  configuration, seeding the fixed inputs, the secrets' versions, the image and `terraform apply`, then a first night
-  by hand.
+  exist, each with a `main` ruleset, and the Jira project `LIVE`. `live_tasks/`: the night's tasks from
+  `tasks/dev.yaml`, each run followed through the engines' sessions and the event runner's records and checked with
+  `libs/sdlc_evals`. The event gateway accepts simulated events from any surface marked `simulates` (sdlc_ui,
+  `live_tasks`). `infra/gcp/live_tasks.tf`: the job, its 02:00 schedule, its service account and grants, two secrets,
+  and the target service. Seeded: the feature *Task due dates* (LIVE-2, stories LIVE-3 to LIVE-6) merged with its
+  design and plan, and review pull request #1. The first night (2026-12-11, by hand after three fixes: the judge's
+  google-genai client kept, the gateway rolled, the job allowed to read the images) passed three of seven tasks:
+  - features and stories, and both reviews, passed;
+  - the plan answered that the plan exists: it needs a second seeded feature, merged through its design only;
+  - the implementation's report named the story keys, not the feature's: either now counts;
+  - the design had one reviewer answer invalid JSON and one answer nothing: user_agent now runs such a reviewer once
+    more;
+  - the deployment check was not started (the alert's 5-minute notification limit, used by a roll a minute before);
+  - the alert triage blamed a recent revision without evidence, a signal for the operations skills;
+  - the Jira cleanup missed the night's tasks (a time zone), now searched by a relative time and reported.
 - Exit gate: the recorded cases pass at the agreed rate in CI (90% per stage, blocking a merge below it);
   the live tasks have run nightly for a week; every alert policy has fired once in a drill; the leaked-PAT
   rehearsal is recorded; the average response is under 5 s on development for a week; one run's trace is complete

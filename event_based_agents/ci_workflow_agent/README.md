@@ -48,7 +48,7 @@ needs (never the event's payload). Reading budgets cap file reads per run.
 | `SDLC_MCP_URL` | `http://127.0.0.1:8081/mcp` | event_agent_mcp |
 | `SDLC_MCP_AUDIENCE` | the URL without `/mcp` | Audience of the runtime's ID token |
 | `SDLC_CALLER_AUTH` | `id_token` | `none` only against a local event_agent_mcp |
-| `SDLC_MCP_TIMEOUT` | `30` | Seconds per MCP call (deploy sets `1300`: a Code Workspace run takes minutes) |
+| `SDLC_MCP_TIMEOUT` | `60` | Seconds per MCP call (deploy sets `1300`: a Code Workspace run takes minutes) |
 | `SDLC_AGENT_MODEL`, `SDLC_REVIEW_MODEL` | `gemini-3.8-flash`, `gemini-3.5-flash` | Implementing and reviewing models |
 | `SDLC_MODEL_LOCATION` | `eu` | Vertex AI location of the models |
 | `SDLC_SKILLS_DIR` | packaged, else the repository's `skills/` | Skills |

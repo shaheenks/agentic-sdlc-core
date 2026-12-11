@@ -55,4 +55,4 @@ def tokens_from_env(mcp_url: str, environ: Mapping[str, str] | None = None) -> I
         return None
     if auth != "id_token":
         raise ValueError("SDLC_CALLER_AUTH must be id_token or none")
-    return IdTokens(e.get("SDLC_MCP_AUDIENCE") or mcp_url)
+    return IdTokens(e.get("SDLC_MCP_AUDIENCE") or mcp_url.removesuffix("/mcp"))  # user_agent_mcp's PUBLIC_URL

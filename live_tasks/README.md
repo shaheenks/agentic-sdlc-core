@@ -4,7 +4,7 @@ The nightly live tasks in development ([DEC-0031](../spec/decisions/DEC-0031.md)
 [DEC-0032](../spec/decisions/DEC-0032.md); concept [Live tasks](../spec/components/live-tasks.md)). Each night a
 Cloud Run job runs every SDLC stage from a fixed input on the test team `live-tasks`, as its test user, follows each
 run to its end, checks it as the recorded cases are checked, and writes the results to `evaluations/live/` of the
-artifact bucket. Tracked, never gating.
+artifact bucket, with what the cleanup did. Tracked, never gating.
 
 | Task | Stage | How it starts | What is checked |
 |---|---|---|---|
@@ -20,14 +20,17 @@ A user_agent stage answers each review round "keep" and any other question "no",
 test user's own artifacts. The event agents' runs are found among their engine's sessions of the system user, by the
 team and subscription in the session's state and the event's subject, and followed until the event runner's record
 (`events/runs/`) says they ended. Afterwards the job closes the night's implementation pull request, deletes its
-branch, and resolves the Jira tasks created since the night began. The gateway also starts both reviews of the
+branch, and resolves the Jira tasks created since the night began (searched by a relative time, `created >= -Nm`,
+which Jira does not read in the account's time zone). The gateway also starts both reviews of the
 night's implementation pull request; those runs are not checked.
 
 ## Layout
 
 - `src/live_tasks/tasks/<env>.yaml`: the team, its repositories, the target service, the seed values and the tasks,
-  with their expectations. `{name}` in a task is replaced by `seed.name`; a task whose `needs` are not seeded is
-  skipped.
+  with their expectations. `{name}` in a task is replaced by `seed.name`, and a list item that is
+  only `{name}` takes every item of a list seed (`{story_keys}`); a task whose `needs` are not seeded is skipped.
+  The plan task needs a feature whose design is merged and whose plan is not: on a planned feature the workflow
+  answers that the plan exists.
 - `night.py` runs and follows the tasks, `checks.py` checks them (with `libs/sdlc_evals`), `clients.py` holds the
   small REST clients, `target.py` is the target service.
 - One image (`Dockerfile`, built from the repository root): the job by default, the target service with

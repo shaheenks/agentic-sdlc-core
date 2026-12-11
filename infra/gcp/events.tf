@@ -353,11 +353,7 @@ resource "google_cloud_run_v2_service" "event_gateway" {
         value = local.event_runner_job
       }
       env {
-        name  = "AGENT_URL"
-        value = "https://${var.region}-aiplatform.googleapis.com/v1/${var.event_agent_engine}"
-      }
-      env {
-        name  = "AGENT_URLS" # one engine per agent (DEC-0030); AGENT_URL stays ci_workflow_agent's
+        name  = "AGENT_URLS" # one engine per agent (DEC-0030)
         value = local.agent_urls
       }
       env {
@@ -458,11 +454,7 @@ resource "google_cloud_run_v2_job" "event_runner" {
           value = local.event_runner_job # the reviews that follow an implementation start the same way
         }
         env {
-          name  = "AGENT_URL"
-          value = "https://${var.region}-aiplatform.googleapis.com/v1/${var.event_agent_engine}"
-        }
-        env {
-          name  = "AGENT_URLS" # one engine per agent (DEC-0030); AGENT_URL stays ci_workflow_agent's
+          name  = "AGENT_URLS" # one engine per agent (DEC-0030)
           value = local.agent_urls
         }
         env {
