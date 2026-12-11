@@ -1,3 +1,7 @@
+## 2026-12-11
+
+* **Changed**: [User Agent](components/user-agent.md): a reviewer whose answer is empty or not findings JSON runs once more before it counts as an unreadable review (the first live night); a clean round ends the review, as the code has done since 2026-11-25.
+
 ## 2026-12-10
 
 * **Changed**: [Event Gateway](components/event-gateway.md), [GCP Foundation](components/gcp-foundation.md) and [DEC-0015](decisions/DEC-0015.md) (amended): the event gateway's deliveries, claims, jobs, run records, runs in progress and A2A tasks move to its own bucket `<project>-<prefix>-events`, same object names, 7-day lifecycle; the live tasks read run records there.

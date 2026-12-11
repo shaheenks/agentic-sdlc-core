@@ -38,6 +38,8 @@ class Script(BaseLlm):
     model: str = "script"
     calls: dict[str, tuple[str, dict]] = {}
     design_findings: list[list[dict]] = []  # per review round, review-design's findings
+    design_raw: list[str] = []  # review-design's raw answers, in order, before design_findings
+    raw_used: int = 0
     seen: list[tuple[str, list[str]]] = []
 
     def role(self, instruction: str) -> str:
@@ -68,8 +70,11 @@ class Script(BaseLlm):
             part = types.Part(text="```markdown\n# Feature: Refunds\n\n## User stories\n```")
         elif role == "reviser":
             part = types.Part(text="# Feature: Refunds (revised)")
+        elif role == "review-design" and self.design_raw:
+            self.raw_used += 1
+            part = types.Part(text=self.design_raw.pop(0))
         elif role == "review-design":
-            n = sum(1 for r, _ in self.seen if r == "review-design")
+            n = sum(1 for r, _ in self.seen if r == "review-design") - self.raw_used
             findings = self.design_findings[n - 1] if n <= len(self.design_findings) else []
             part = types.Part(text=json.dumps({"findings": findings}))
         else:
@@ -302,6 +307,33 @@ async def test_review_findings_are_chosen_by_the_user_and_reviewers_never_see_th
     assert all(SECRET not in " ".join(texts) for role, texts in script.seen if role in ("drafter", "reviser"))
     reviser = next(texts for role, texts in script.seen if role == "reviser")
     assert "F1" in reviser[-1] and "keep it short" in reviser[-1]
+
+
+async def test_a_reviewer_whose_answer_is_not_findings_json_runs_once_more(world):
+    script, _, runner = world
+    script.calls["go"] = FEATURES
+    major = {"severity": "major", "location": "Stories", "problem": "No refund limit.", "suggestion": "Add one."}
+    unescaped = '{"findings": [{"problem": "an <input type="date"> breaks it"}]}'  # the first night's answer
+    script.design_raw = [unescaped, json.dumps({"findings": [major]})]
+    session = await start(runner)
+
+    ((_, request),) = (await turn(runner, session, text="go"))["requests"]
+    findings = request["payload"]["findings"]
+    assert [(f["reviewer"], f["problem"]) for f in findings] == [("review-design", "No refund limit.")]
+    assert sum(1 for role, _ in script.seen if role == "review-design") == 2  # the first answer was retried
+
+
+async def test_a_reviewer_that_answers_nothing_twice_becomes_an_unreadable_review(world):
+    script, _, runner = world
+    script.calls["go"] = FEATURES
+    script.design_raw = ["", "   "]
+    session = await start(runner)
+
+    done = await turn(runner, session, text="go")
+    assert done["requests"] == []  # only a nit: the round is clean and the workflow goes on
+    assert sum(1 for role, _ in script.seen if role == "review-design") == 2
+    result = done["results"]["features_and_stories"]
+    assert result["status"] == "drafted" and result["rounds"] == 1
 
 
 async def test_a_clean_round_finishes_without_asking(world):

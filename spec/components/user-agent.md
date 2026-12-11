@@ -98,7 +98,8 @@ Elephant-Goldfish Model: it holds the whole conversation, and its documents are 
     team's control repository and recorded in Jira.
   - The review loop: the seven reviewers run in parallel as single-turn agents that receive only the document (and
     the stories it must satisfy), never the conversation, with read-only tools; their JSON findings are merged and
-    numbered. A round without blockers or majors repeats until two in a row; otherwise the user chooses which
+    numbered. A reviewer whose answer is empty or not findings JSON runs once more; a second such answer becomes an
+    "unreadable review" nit. A round without blockers or majors ends the review; otherwise the user chooses which
     findings to apply (`adk_request_input`), a reviser applies them, and the next round starts; from round five the
     question says so ([FR-SDLC-004](../requirements/functional/FR-SDLC-004.md)).
   - `publish_feature`, `hand_off_design` and `hand_off_plan`, only when the user asks: the user's approval in chat

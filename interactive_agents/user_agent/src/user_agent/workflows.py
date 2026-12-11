@@ -23,7 +23,7 @@ from typing import Any
 from google.adk.agents import LlmAgent
 from google.adk.agents.context import Context
 from google.adk.events import RequestInput
-from google.adk.workflow import START, FunctionNode, JoinNode, Workflow
+from google.adk.workflow import START, FunctionNode, JoinNode, RetryConfig, Workflow
 from pydantic import BaseModel, Field
 
 from user_agent import team as team_context
@@ -85,6 +85,9 @@ SERIOUS = ("blocker", "major")
 CLEAN_ROUNDS = 1  # stop after one clean round (the user's choice, 2026-11-25)
 REVIEWERS_AT_ONCE = 3  # parallel reviewer calls, to soften bursts against the model's capacity
 ASK_AT_ROUND = 5  # from the fifth round, ask whether to go on
+# A reviewer whose answer is empty or not findings JSON runs once more; a second such answer becomes an
+# "unreadable review" finding (the first live night, 2026-12-11: invalid JSON from one reviewer, nothing from another).
+REVIEW_ATTEMPTS = 2
 FENCE = re.compile(r"^```[a-zA-Z]*\n(.*)\n```\s*$", re.S)
 # A drafter's reading budget per draft (the user's choice, 2026-11-25): exploring the code took minutes.
 READ_LIMITS = {"repo_read_file": 10, "repo_list": 5}
@@ -276,13 +279,58 @@ You review the document in the message, and nothing else: you do not see, and mu
 that produced it. Return only the JSON your instructions describe."""
 
 
-def _findings(name: str, text: Any) -> list[dict[str, Any]]:
+def _found(text: Any) -> list | None:
+    """A reviewer's findings list, or None when its answer is not findings JSON."""
     try:
         data = json.loads(_strip(text))
-        found = data.get("findings") if isinstance(data, dict) else None
     except (ValueError, TypeError):
-        found = None
-    if not isinstance(found, list):
+        return None
+    found = data.get("findings") if isinstance(data, dict) else None
+    return found if isinstance(found, list) else None
+
+
+class UnreadableReview(Exception):
+    """A reviewer's final answer was empty or not findings JSON: its node runs once more."""
+
+
+def review_check(round_key: str) -> Callable[[Any, Any], None]:
+    """A reviewer's after-model callback: a final answer that is not findings JSON fails the attempt, so the node
+    runs again, unless it was the reviewer's last attempt in this round, whose answer the merge turns into an
+    unreadable-review finding. The callback does not see the node's attempt number, so it counts the failures per
+    run, reviewer and round itself (a retry runs in the same process, right away)."""
+    failures: dict[tuple[str, str, int], int] = {}
+
+    def check(callback_context: Any, llm_response: Any) -> None:
+        if getattr(llm_response, "partial", False) or getattr(llm_response, "error_code", None) not in (
+            None,
+            "MODEL_RETURNED_NO_CONTENT",
+        ):
+            return None
+        parts = (llm_response.content.parts if llm_response.content else None) or []
+        if any(p.function_call for p in parts):
+            return None  # still working with its tools
+        text = "".join(p.text or "" for p in parts if not p.thought)
+        if _found(text) is not None:
+            return None
+        key = (
+            str(getattr(callback_context, "invocation_id", "")),
+            str(getattr(callback_context, "agent_name", "")),
+            int(callback_context.state.get(round_key, 0) or 0),
+        )
+        failures[key] = failures.get(key, 0) + 1
+        if len(failures) > 1000:  # a long-running process: forget the oldest
+            for old in list(failures)[:500]:
+                del failures[old]
+        if failures[key] >= REVIEW_ATTEMPTS:
+            return None
+        raise UnreadableReview(f"{key[1]}: {len(text)} characters, attempt {failures[key]}")
+
+    return check
+
+
+def _findings(name: str, text: Any) -> list[dict[str, Any]]:
+    found = _found(text)
+    if found is None:
         return [
             {"reviewer": name, "severity": "nit", "location": "-", "problem": "unreadable review", "suggestion": "-"}
         ]
@@ -327,6 +375,10 @@ def review_workflow(kit: Kit, kind: str, drafting_skill: str, reviewers_of: tupl
                 lambda n=name: kit.skill(n), skill=name, reviewer=True, rules=REVIEWER_RULES
             ),
             tools=step_tools(kit),
+            after_model_callback=review_check(f"{k}:round"),
+            retry_config=RetryConfig(
+                max_attempts=REVIEW_ATTEMPTS, initial_delay=1.0, jitter=0.0, exceptions=[UnreadableReview]
+            ),
         )
         for name in reviewers_of
     )
