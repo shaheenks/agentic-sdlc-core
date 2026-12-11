@@ -31,6 +31,9 @@ Common to every Python service:
 | `DATA_ENCRYPTION_KEY_VERSION` | `1` | - | Recorded with each encrypted secret |
 | `KNOWLEDGE_SEARCH_URL` | - | knowledge_search URL | Empty: knowledge tools answer `knowledge_unavailable` |
 | `KNOWLEDGE_AUTH` | `id_token` | `id_token` | `none` only locally |
+| `VERGILIUS_SEARCH_URL` | - | - (not set yet) | The Vergilius search backend, operated outside this platform; empty: `vergilius_search` answers `vergilius_unavailable` ([DEC-0033](../spec/decisions/DEC-0033.md)) |
+| `VERGILIUS_AUTH` | `id_token` | `id_token` | `none` only locally (for example through `gcloud run services proxy`) |
+| `VERGILIUS_MCP_PROTOCOL` | `2025-11-25` | - | The MCP revision sent to the backend (Vergilius's server accepts up to 2025-11-25) |
 
 ## event_agent_mcp
 

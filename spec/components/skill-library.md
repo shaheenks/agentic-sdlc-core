@@ -78,3 +78,6 @@ separate from workflow structure and from access rules.
   `knowledge_graph`, `knowledge_read`, `knowledge_sources`), which ADK's `SkillToolset` makes available once the
   skill is loaded. The stage skills point to it instead of naming tools; `design-specification` adds a
   `Knowledge tags` row to the design's header.
+- `vergilius-lookup` ([DEC-0033](../decisions/DEC-0033.md), proposed): global; brings `vergilius_search`
+  (`metadata.adk_additional_tools`) and explains Vergilius's filters (namespaced tags, `tagsAny`, `tagsAll`, `tagsNot`,
+  `preferTags`, `untagged`, `sources`): they narrow or boost results and are not access control.

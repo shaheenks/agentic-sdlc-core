@@ -31,7 +31,7 @@ def skills():
 
 
 CODE_REVIEWERS = {"review-security-code", "review-quality-code"}  # ci_workflow_agent's (DEC-0018)
-KNOWLEDGE = {"knowledge-lookup"}  # global, brings the knowledge tools (DEC-0022)
+KNOWLEDGE = {"knowledge-lookup", "vergilius-lookup"}  # global, bring the knowledge tools (DEC-0022, DEC-0033)
 OPS = {"ops-alert-triage", "ops-alert-closed", "ops-deployment-check", "ops-deployment-failed", "ops-job-failure"}
 
 

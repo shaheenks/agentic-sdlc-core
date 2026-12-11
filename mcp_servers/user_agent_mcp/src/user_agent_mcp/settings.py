@@ -19,6 +19,9 @@ class Settings:
     config_refresh_seconds: float = 30.0
     knowledge_search_url: str | None = None
     knowledge_auth: str = "id_token"  # or none, in the local environment only
+    vergilius_search_url: str | None = None  # Vergilius search (DEC-0033); empty: vergilius_search is unavailable
+    vergilius_auth: str = "id_token"  # or none, in the local environment only
+    vergilius_protocol: str = "2025-11-25"  # the MCP revision Vergilius's server accepts
 
     @classmethod
     def from_env(cls, environ: dict[str, str] | None = None) -> "Settings":
@@ -41,6 +44,12 @@ class Settings:
             knowledge_auth == "none" and env != "local" and knowledge_url
         ):
             raise SystemExit("KNOWLEDGE_AUTH must be id_token, or none in the local environment (fail closed)")
+        vergilius_auth = e.get("VERGILIUS_AUTH", "id_token")
+        vergilius_url = (e.get("VERGILIUS_SEARCH_URL") or "").rstrip("/") or None
+        if vergilius_auth not in ("id_token", "none") or (
+            vergilius_auth == "none" and env != "local" and vergilius_url
+        ):
+            raise SystemExit("VERGILIUS_AUTH must be id_token, or none in the local environment (fail closed)")
         return cls(
             env=env,
             config_source=e["CONFIG_SOURCE"],
@@ -52,4 +61,7 @@ class Settings:
             config_refresh_seconds=float(e.get("CONFIG_REFRESH_SECONDS", "30")),
             knowledge_search_url=knowledge_url,
             knowledge_auth=knowledge_auth,
+            vergilius_search_url=vergilius_url,
+            vergilius_auth=vergilius_auth,
+            vergilius_protocol=e.get("VERGILIUS_MCP_PROTOCOL") or "2025-11-25",
         )

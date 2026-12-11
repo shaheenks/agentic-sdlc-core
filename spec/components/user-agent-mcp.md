@@ -39,6 +39,11 @@ The MCP server for user calls ([DEC-0002](../decisions/DEC-0002.md), accepted; [
   connection; a tool classed as a write runs only after its required approval.
 - Knowledge tools: proxy search and graph queries to [Knowledge Search](knowledge-search.md) with a filter
   attribute built from the user's data scope; the user's token is not forwarded.
+- Vergilius search ([DEC-0033](../decisions/DEC-0033.md), proposed): `vergilius_search`, in the tool group
+  `vergilius`, relays to the `search` tool of the Vergilius search backend, which is operated outside the platform
+  (`VERGILIUS_SEARCH_URL`), with this service's ID token. The agent's filters pass as given; they are not access
+  control, and no knowledge tag of the user is added, so the tool group alone decides who may search. It stores no
+  Vergilius data.
 - Workflow tools for coding harnesses (parked): list and describe workflows, start and cancel runs, get a run, list and
   answer the user's tasks.
 - The plan ([DEC-0018](../decisions/DEC-0018.md)): `plan_publish` commits `plan-<repo>.md`, approved in chat, to the
@@ -53,7 +58,8 @@ The MCP server for user calls ([DEC-0002](../decisions/DEC-0002.md), accepted; [
 
 # Out of scope
 
-- Running knowledge queries: [Knowledge Search](knowledge-search.md).
+- Running knowledge queries: [Knowledge Search](knowledge-search.md), and the Vergilius search backend, which is
+  operated outside the platform ([DEC-0033](../decisions/DEC-0033.md)).
 - Running workflows: the [Workflow Engine](workflow-engine.md).
 
 # Interfaces
@@ -61,7 +67,8 @@ The MCP server for user calls ([DEC-0002](../decisions/DEC-0002.md), accepted; [
 - Provides: a remote MCP server over streamable HTTP, with OAuth protected-resource metadata naming Google as the
   authorization server; an HTTP API with the same operations for sdlc_ui; the secure secret-entry page.
 - Consumes: token verification, the configuration bucket, the artifact bucket mount (`STORE_MOUNT_PATH`), connectors, the
-  knowledge search service, the workflow catalog, the run API and human tasks; service URLs from environment variables.
+  knowledge search service, the Vergilius search backend, the workflow catalog, the run API and human tasks; service
+  URLs from environment variables.
 
 # Depends on
 

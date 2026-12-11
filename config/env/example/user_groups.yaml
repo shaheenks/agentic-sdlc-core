@@ -6,4 +6,5 @@
 user_groups:
   early-adopters:
     description: People who try new workflows and tools first.
+    # tool_groups: [vergilius]  # Vergilius search (DEC-0033): only for people who may read all it holds
     teams: [payments:lead]

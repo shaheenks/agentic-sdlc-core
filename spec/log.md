@@ -1,5 +1,12 @@
 ## 2026-12-11
 
+* **Added**: [DEC-0033](decisions/DEC-0033.md), proposed: Vergilius search as its own tool group `vergilius`.
+  Its tool `vergilius_search` is served by [user_agent_mcp](components/user-agent-mcp.md), which relays each call to
+  the `search` tool of the Vergilius search backend. The backend and Vergilius ingest are operated outside the
+  platform, and user_agent_mcp stores no Vergilius data. Vergilius's tag filters are relevance only. A global
+  skill, `vergilius-lookup`, explains them ([Skill Library](components/skill-library.md),
+  [User Agent](components/user-agent.md)).
+
 * **Changed**: [User Agent](components/user-agent.md): a reviewer whose answer is empty or not findings JSON runs once more before it counts as an unreadable review (the first live night); a clean round ends the review, as the code has done since 2026-11-25.
 
 ## 2026-12-10

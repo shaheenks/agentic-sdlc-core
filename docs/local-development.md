@@ -120,6 +120,38 @@ cp compose/gcp-dev.env.example compose/gcp-dev.env   # git-ignored; fill in the 
 docker compose --env-file compose/gcp-dev.env up --build user-agent-mcp user-agent sdlc-ui
 ```
 
+## 4. Vergilius search (optional)
+
+`vergilius_search` ([DEC-0033](../spec/decisions/DEC-0033.md)) searches a Vergilius graph of code, documentation and
+Jira issues. Vergilius ingest and its search backend are deployed and operated outside this platform; user-agent-mcp
+only relays the tool's calls to the backend's MCP `search` tool and stores no Vergilius data.
+
+```mermaid
+flowchart LR
+  UA[user-agent<br/>vergilius-lookup skill] -- vergilius_search --> M[user-agent-mcp]
+  M -- "MCP tools/call search<br/>(ID token; none locally)" --> P[gcloud run services proxy<br/>host :8086]
+  P -- your identity token --> VS[Vergilius search backend<br/>Cloud Run, operated separately]
+```
+
+1. Reach the backend from your workstation. `gcloud run services proxy` adds your own identity token, so you need
+   the invoker role on that service:
+
+   ```sh
+   gcloud run services proxy <vergilius search service> --project <project> --region europe-west3 --port 8086
+   ```
+
+2. In `compose/local.env`, set `VERGILIUS_SEARCH_URL=http://host.docker.internal:8086`. `VERGILIUS_AUTH` defaults to
+   `none` in Compose, allowed only with `SDLC_ENV=local`.
+
+3. Give yourself the tool group: `config/env/local/user_groups.yaml` gives `vergilius` to `early-adopters`. List
+   yourself there in `users.yaml`, publish and activate the configuration (step 1), then start the stack (step 3).
+
+4. Try it in the chat: "Where is the ledger client implemented? Use Vergilius." The agent loads `vergilius-lookup`
+   and calls `vergilius_search`.
+
+Vergilius's tags narrow or boost results; they are not access control. Anyone given `vergilius` can find everything
+the backend holds, so give the group only to people who may read all of it.
+
 ## Working on a component
 
 | Component | Run it on its own |

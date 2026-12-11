@@ -50,6 +50,7 @@ flowchart LR
 | `connection_save` | HTTP API only (`PUT /api/connections/{provider}`): AES-256-GCM encrypted under `secrets/users/<user ID>/` |
 | `team_context`, `skill_get` | The run's team's instructions addendum, skill extensions, templates and skill catalog, and a team skill's package; only the call's own team, in its context (DEC-0020, DEC-0023) |
 | `knowledge_search`, `knowledge_graph`, `knowledge_read`, `knowledge_sources` | Search, explore and read the sources the user (or the team run) may read: relayed to knowledge_mcp with the readable knowledge tags as the filter (DEC-0022) |
+| `vergilius_search` | Search Vergilius's code, documentation and Jira graph: relayed to the Vergilius search backend's `search` tool (operated outside this platform) with the agent's own filters (tags, sources, domain, label, path) and this service's ID token; its tags are not access control and no knowledge tag of the user is added: only those given the `vergilius` tool group may search ([DEC-0033](../../spec/decisions/DEC-0033.md)) |
 | `team_systems` | The run's team's Jira projects, Confluence spaces, repositories and control repository |
 | `jira_get_issue`, `jira_search`, `jira_create_feature`, `jira_link_design` | The team's Jira as the user; a feature and its stories from an approved artifact |
 | `repo_list`, `repo_read_file`, `repo_pull_requests` | The team's repositories as the user |
@@ -78,6 +79,9 @@ HTTP API for sdlc_ui, same identity, policy and audit: `GET /api/me`, `GET /api/
 | `DATA_ENCRYPTION_KEY_VERSION` | `1` | Recorded with each encrypted secret |
 | `KNOWLEDGE_SEARCH_URL` | - | Empty: knowledge tools answer `knowledge_unavailable` |
 | `KNOWLEDGE_AUTH` | `id_token` | `none` only locally |
+| `VERGILIUS_SEARCH_URL` | - | The Vergilius search backend (operated outside this platform); empty: `vergilius_search` answers `vergilius_unavailable` |
+| `VERGILIUS_AUTH` | `id_token` | `none` only locally |
+| `VERGILIUS_MCP_PROTOCOL` | `2025-11-25` | The MCP revision sent to the backend |
 | `LOG_LEVEL` | `INFO` | Minimum log level |
 
 Access itself (tool groups, surfaces, callers, teams) is in [config/](../../config/README.md).

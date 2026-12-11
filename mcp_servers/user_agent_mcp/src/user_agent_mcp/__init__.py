@@ -5,7 +5,9 @@ they are with their service account's Google ID token (DEC-0010). The server che
 user's teams and effective policy from the active configuration bundle, lists and allows only the tools
 that the user and the calling surface may use, and audits every list and call without argument values.
 Artifacts and connection secrets live under the user's own prefix of the mounted artifact bucket (DEC-0006).
-Knowledge queries are proxied to Knowledge Search with the sources the user may read (DEC-0011).
+Knowledge queries are proxied to Knowledge Search with the sources the user may read (DEC-0011); Vergilius
+searches are relayed to the Vergilius search backend as the agent asks them, for those given its tool group
+(DEC-0033).
 """
 
 from sdlc_config_store import ConfigStore, source_from_url
@@ -19,6 +21,7 @@ from user_agent_mcp.http import build_app
 from user_agent_mcp.knowledge import KnowledgeClient
 from user_agent_mcp.platform import Platform
 from user_agent_mcp.settings import Settings
+from user_agent_mcp.vergilius import VergiliusClient
 
 SERVICE = "user_agent_mcp"
 DEFAULT_PORT = 8080
@@ -36,6 +39,13 @@ def create_platform(settings: Settings, **overrides) -> Platform:
         "knowledge": (
             KnowledgeClient(settings.knowledge_search_url, settings.knowledge_auth)
             if settings.knowledge_search_url
+            else None
+        ),
+        "vergilius": (
+            VergiliusClient(
+                settings.vergilius_search_url, settings.vergilius_auth, protocol=settings.vergilius_protocol
+            )
+            if settings.vergilius_search_url
             else None
         ),
         **overrides,

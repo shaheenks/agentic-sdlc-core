@@ -22,6 +22,11 @@ tool_groups:
     everyone: true
     description: Search the knowledge sources you may read, by meaning, keyword or graph (FR-KNOW-002).
     tools: [knowledge_search, knowledge_graph, knowledge_read, knowledge_sources]
+  vergilius:
+    description: >-
+      Search Vergilius, a graph of code, documentation and Jira issues (DEC-0033). Its tags narrow or boost results;
+      they are not access control, so give it only to people who may read everything Vergilius holds.
+    tools: [vergilius_search]
   jira:
     everyone: true
     description: Read and, in a team's run, create issues from approved artifacts in the team's Jira projects as the user

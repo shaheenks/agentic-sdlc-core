@@ -212,3 +212,16 @@ def test_no_surface_can_set_the_team_context():
     from user_agent.runtime import ALLOWED_STATE
 
     assert team_context.CONTEXT_KEY not in ALLOWED_STATE  # only the agent writes it (FR-SKILL-002)
+
+
+def test_vergilius_search_comes_with_its_skill_not_the_main_toolset():
+    """vergilius-lookup is in the chat's catalog and brings vergilius_search when loaded (DEC-0033)."""
+    from types import SimpleNamespace
+
+    from user_agent.knowledge import SKILL_TOOLS, VERGILIUS_SKILL
+
+    assert VERGILIUS_SKILL in CHAT_SKILLS and "vergilius_search" in SKILL_TOOLS
+    assert not not_knowledge(SimpleNamespace(name="vergilius_search"))
+    skill = global_skill(VERGILIUS_SKILL)
+    assert skill.frontmatter.metadata["adk_additional_tools"] == ["vergilius_search"]
+    assert "not access control" in skill.instructions.lower()

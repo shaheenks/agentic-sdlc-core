@@ -178,6 +178,78 @@ async def knowledge_sources(platform: "Platform", caller: "Caller", args: dict[s
     return {"team": caller.policy.team, **await _knowledge(platform, caller, "knowledge_sources", {})}
 
 
+# Vergilius (DEC-0033) -------------------------------------------------------------------------------------
+
+VERGILIUS_MODES = ("hybrid", "semantic", "keyword")
+VERGILIUS_DOMAINS = ("all", "code", "doc", "plm")
+VERGILIUS_LISTS = ("sources", "tagsAny", "tagsAll", "tagsNot", "preferTags")
+VERGILIUS_TEXT = ("label", "repo", "pathPrefix")
+VERGILIUS_FILTERING = (
+    "Vergilius tags and sources narrow or boost results only; they are not access control, and the results are not "
+    "limited to the knowledge sources you may read with knowledge_search."
+)
+
+
+def _str_list(args: dict[str, Any], key: str, most: int = 20) -> list[str] | None:
+    value = args.get(key)
+    if value is None:
+        return None
+    if (
+        not isinstance(value, list)
+        or len(value) > most
+        or not all(isinstance(x, str) and 0 < len(x) <= 300 for x in value)
+    ):
+        raise ToolError("invalid_argument", f"{key} must be a list of at most {most} non-empty strings")
+    return value
+
+
+async def vergilius_search(platform: "Platform", caller: "Caller", args: dict[str, Any]) -> dict[str, Any]:
+    """Vergilius's `search` on its backend, with the agent's own filters and nothing of the caller's added
+    (DEC-0033). The backend checks the tags themselves; a refusal comes back as invalid_argument."""
+    if platform.vergilius is None:
+        raise ToolError("vergilius_unavailable", "Vergilius search is not configured here")
+    query = _str(args, "query")
+    if len(query) > 2000:
+        raise ToolError("invalid_argument", "query must be at most 2,000 characters")
+    mode, domain = args.get("mode", "hybrid"), args.get("domain", "all")
+    if mode not in VERGILIUS_MODES:
+        raise ToolError("invalid_argument", f"mode must be one of {', '.join(VERGILIUS_MODES)}")
+    if domain not in VERGILIUS_DOMAINS:
+        raise ToolError("invalid_argument", f"domain must be one of {', '.join(VERGILIUS_DOMAINS)}")
+    body: dict[str, Any] = {"query": query, "mode": mode, "domain": domain, "limit": _int_arg(args, "limit", 8, 1, 20)}
+    for key in VERGILIUS_LISTS:
+        found = _str_list(args, key)
+        if found is not None:
+            body[key] = found
+    untagged = args.get("untagged")
+    if untagged is not None:
+        if untagged not in ("include", "exclude", "only"):
+            raise ToolError("invalid_argument", "untagged must be include, exclude or only")
+        body["untagged"] = untagged
+    for key in VERGILIUS_TEXT:
+        found = _str(args, key, required=False)
+        if found is not None:
+            body[key] = found
+    found = await platform.vergilius.search(body)
+    results = [
+        {k: item[k] for k in ("nodeId", "score", "domain", "label", "properties") if k in item}
+        for item in found.get("results") or []
+        if isinstance(item, dict)
+    ]
+    out: dict[str, Any] = {
+        "engine": "vergilius",
+        "filtering": VERGILIUS_FILTERING,
+        "query": query,
+        "mode": found.get("mode", mode),
+        "total": found.get("total", len(results)),
+        "results": results,
+    }
+    for key, name in (("appliedScope", "applied_scope"), ("diagnostic", "diagnostic"), ("truncated", "truncated")):
+        if found.get(key) not in (None, "", False):
+            out[name] = found[key]
+    return out
+
+
 # Artifacts -----------------------------------------------------------------------------------------------
 
 
@@ -729,6 +801,56 @@ TOOLS: dict[str, Tool] = {
             "List the knowledge sources you may read here: what each holds, its tags and when it was last ingested.",
             _schema({}),
             knowledge_sources,
+        ),
+        Tool(
+            "vergilius_search",
+            "Search Vergilius, a graph of code (files, symbols, modules), documentation and Jira issues, by meaning, "
+            "keyword or both. Its tags and sources narrow or boost results only: they are not access control, and "
+            "results are not limited to the knowledge sources you may read. Each result has its node ID, domain, "
+            "label, score and properties (name, file path, lines, summary, snippet).",
+            _schema(
+                {
+                    "query": {"type": "string", "description": "What to look for: words, a symbol or a question."},
+                    "mode": {"type": "string", "enum": list(VERGILIUS_MODES), "description": "Default hybrid."},
+                    "domain": {"type": "string", "enum": list(VERGILIUS_DOMAINS), "description": "Default all."},
+                    "limit": {"type": "integer", "minimum": 1, "maximum": 20, "description": "Default 8."},
+                    "sources": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Only these Vergilius source IDs.",
+                    },
+                    "tagsAny": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Only results with any of these tags, e.g. team:payments, scope:docs.",
+                    },
+                    "tagsAll": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Only results with all of these tags.",
+                    },
+                    "tagsNot": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "No results with any of these tags.",
+                    },
+                    "preferTags": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Rank results with these tags higher, without dropping others.",
+                    },
+                    "untagged": {
+                        "type": "string",
+                        "enum": ["include", "exclude", "only"],
+                        "description": "Results without tags: include (default), exclude or only.",
+                    },
+                    "label": {"type": "string", "description": "One node label: Symbol, File, Document, Issue..."},
+                    "repo": {"type": "string", "description": "One repository identifier."},
+                    "pathPrefix": {"type": "string", "description": "A file or repository path prefix."},
+                },
+                ("query",),
+            ),
+            vergilius_search,
         ),
     )
 }

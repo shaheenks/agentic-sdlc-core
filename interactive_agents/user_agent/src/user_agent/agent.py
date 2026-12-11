@@ -13,7 +13,14 @@ from sdlc_adk import A2AClient, gemini
 
 from user_agent import team as team_context
 from user_agent.identity import TITLE_KEY, header_provider, mcp_headers, tokens_from_env
-from user_agent.knowledge import CHAT_SKILLS, KNOWLEDGE_TOOLS, STEP_SKILLS, global_skill, not_knowledge
+from user_agent.knowledge import (
+    CHAT_SKILLS,
+    KNOWLEDGE_TOOLS,
+    SKILL_TOOLS,
+    STEP_SKILLS,
+    global_skill,
+    not_knowledge,
+)
 from user_agent.mcp_client import McpCaller
 from user_agent.skills import skill
 from user_agent.workflows import Kit, build_workflows
@@ -161,7 +168,8 @@ def build_agent() -> Agent:
     # knowledge-lookup, and a team's own skills join the catalog in its context.
     caller = kit.caller
     knowledge_tools = tools(KNOWLEDGE_TOOLS)
-    chat_skills = team_context.TeamSkills([global_skill(n) for n in CHAT_SKILLS], [knowledge_tools], caller.call)
+    skill_tools = tools(SKILL_TOOLS)  # the chat's skills also bring vergilius_search (DEC-0033)
+    chat_skills = team_context.TeamSkills([global_skill(n) for n in CHAT_SKILLS], [skill_tools], caller.call)
     step_skills = team_context.TeamSkills([global_skill(n) for n in STEP_SKILLS], [knowledge_tools], caller.call)
     kit.skills = lambda: step_skills
 

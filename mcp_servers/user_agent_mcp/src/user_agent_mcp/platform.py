@@ -19,6 +19,7 @@ from user_agent_mcp.errors import ToolError
 from user_agent_mcp.knowledge import KnowledgeClient
 from user_agent_mcp.settings import Settings
 from user_agent_mcp.tools import TOOLS, Tool
+from user_agent_mcp.vergilius import VergiliusClient
 
 LABEL = re.compile(r"^[A-Za-z0-9._:/-]{1,128}$")
 RUN_HEADER, STEP_HEADER = "x-sdlc-run-id", "x-sdlc-step"
@@ -73,6 +74,7 @@ class Platform:
         connections: ConnectionStore,
         knowledge: KnowledgeClient | None = None,
         team_artifacts: TeamArtifacts | None = None,
+        vergilius: VergiliusClient | None = None,
     ) -> None:
         self.settings = settings
         self.store = store
@@ -84,6 +86,7 @@ class Platform:
         self.team_artifacts = team_artifacts or TeamArtifacts(settings.store_root)  # read only here (DEC-0030)
         self.connections = connections
         self.knowledge = knowledge
+        self.vergilius = vergilius  # Vergilius search (DEC-0033); None where it is not configured
 
     async def identify(self, headers: Mapping[str, str]) -> tuple[Identity, Bundle]:
         """The user of a request under the active bundle's identity mode (DEC-0010). `headers` must look

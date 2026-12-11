@@ -141,11 +141,14 @@ Elephant-Goldfish Model: it holds the whole conversation, and its documents are 
   `team_context` when a scope is set and again when it is older than 5 minutes or of another team, and removed
   in broad scope. Each instruction is composed at each model call: the global skill, the team's extension, the
   team's template (drafters), the team's instructions (not reviewers), the fixed rules last. `TeamSkills` lists
-  the global skills offered (chat: `knowledge-lookup`, `brainstorm`; steps: `knowledge-lookup`) and the team's
+  the global skills offered (chat: `knowledge-lookup`, `vergilius-lookup`, `brainstorm`; steps: `knowledge-lookup`) and the team's
   own, by name and description, one ADK `SkillToolset` per team and configuration version; a skill's text and
   tools come when the model loads it, and a scope change puts the previous team's loaded skills away. Workflow
   steps keep their stage skill inline. `set_team_scope` sets a team or `none` (broad search) after the user
   confirms.
+- Vergilius ([DEC-0033](../decisions/DEC-0033.md), proposed): `vergilius_search` comes only with the `vergilius-lookup`
+  skill in the chat's catalog, as the knowledge tools come with theirs; user_agent_mcp lists it only to those given
+  the `vergilius` tool group, and the skill tells the model that Vergilius's filters are not access control.
 - Phase 7 milestone 3 ([DEC-0031](../decisions/DEC-0031.md)): recorded cases in `evals/`, one ADK eval set per stage
   workflow (features_and_stories, design_specification, implementation_plan), from chat sessions on the development
   engine. The chat agent's turn is scripted to call the workflow with the recorded arguments; the scope and source
